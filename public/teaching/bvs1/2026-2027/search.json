@@ -944,7 +944,7 @@
     "href": "downloads.html#lecture-slides",
     "title": "Downloads",
     "section": "Lecture Slides",
-    "text": "Lecture Slides\n\n01 — Introduction\n02 — From Source to Executables: Toward Processes\n03 — First Process: Stop and Continue\n04 — Where Our Code Runs\n05 — Entering the OS\n06 — Timer and Preemption\n07 — Scheduling Several Processes",
+    "text": "Lecture Slides\n\n01 — Introduction\n02 — From Source to Executables: Toward Processes\n03 — First Process: Stop and Continue\n04 — Where Our Code Runs\n05 — Entering the OS\n06 — Timer and Preemption\n07 — Scheduling Several Processes\n08 — Review: From Traps to Scheduling · interactive HTML slides (open in a browser; the PDF shows the last step of each diagram)",
     "crumbs": [
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
     ]
@@ -984,7 +984,7 @@
     "href": "downloads.html#handouts",
     "title": "Downloads",
     "section": "Handouts",
-    "text": "Handouts\n\nDevelopment Environment\nEditing Source Files in Ubuntu — nano and Vim\nUbuntu Shell — Command-Line Cheat Sheet\nLab Organization",
+    "text": "Handouts\n\nDevelopment Environment\nEditing Source Files in Ubuntu — nano and Vim\nUbuntu Shell — Command-Line Cheat Sheet\nRISC-V Cheat Sheet — Registers and Instructions\nLab Organization",
     "crumbs": [
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
     ]
