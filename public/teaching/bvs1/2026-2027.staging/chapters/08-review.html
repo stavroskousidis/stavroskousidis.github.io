@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Stavros Kousidis">
+
+<title>8&nbsp; Review: From Traps to Scheduling – BVS1 – Betriebssysteme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/glossary.html" rel="next">
+<link href="../chapters/07-scheduling.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d1ce83cbcf7f21d8208077a0fee83aa1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-review.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review: From Traps to Scheduling</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">BVS1 – Betriebssysteme</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BVS1 – Betriebssysteme</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">From Executing Code to Operating Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-source-to-executables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">From Source to Executables: Toward Processes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-first-process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">First Process: Stop and Continue</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-memory-and-execution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Where Our Code Runs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-entering-the-os.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Entering the OS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-timer-and-preemption.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Timer and Preemption</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-scheduling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scheduling Several Processes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-review.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review: From Traps to Scheduling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Downloads</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#where-we-stand-a-loop-that-never-yields" id="toc-where-we-stand-a-loop-that-never-yields" class="nav-link active" data-scroll-target="#where-we-stand-a-loop-that-never-yields"><span class="header-section-number">8.1</span> Where we stand: a loop that never yields</a></li>
+  <li><a href="#the-os-is-entered-not-called" id="toc-the-os-is-entered-not-called" class="nav-link" data-scroll-target="#the-os-is-entered-not-called"><span class="header-section-number">8.2</span> The OS is entered, not called</a>
+  <ul class="collapse">
+  <li><a href="#cp1-the-os-was-a-program-that-called-the-process" id="toc-cp1-the-os-was-a-program-that-called-the-process" class="nav-link" data-scroll-target="#cp1-the-os-was-a-program-that-called-the-process"><span class="header-section-number">8.2.1</span> CP1: the OS was a program that called the process</a></li>
+  <li><a href="#since-lecture-5-code-that-runs-when-an-event-occurs" id="toc-since-lecture-5-code-that-runs-when-an-event-occurs" class="nav-link" data-scroll-target="#since-lecture-5-code-that-runs-when-an-event-occurs"><span class="header-section-number">8.2.2</span> Since Lecture 5: code that runs when an event occurs</a></li>
+  <li><a href="#three-entries" id="toc-three-entries" class="nav-link" data-scroll-target="#three-entries"><span class="header-section-number">8.2.3</span> Three entries</a></li>
+  <li><a href="#the-context-grows-from-14-values-to-the-full-frame" id="toc-the-context-grows-from-14-values-to-the-full-frame" class="nav-link" data-scroll-target="#the-context-grows-from-14-values-to-the-full-frame"><span class="header-section-number">8.2.4</span> The context grows: from 14 values to the full frame</a></li>
+  </ul></li>
+  <li><a href="#one-trap-step-by-step" id="toc-one-trap-step-by-step" class="nav-link" data-scroll-target="#one-trap-step-by-step"><span class="header-section-number">8.3</span> One trap, step by step</a>
+  <ul class="collapse">
+  <li><a href="#the-trap-cycle" id="toc-the-trap-cycle" class="nav-link" data-scroll-target="#the-trap-cycle"><span class="header-section-number">8.3.1</span> The trap cycle</a></li>
+  <li><a href="#pending-enabled-taken-three-switches-in-series" id="toc-pending-enabled-taken-three-switches-in-series" class="nav-link" data-scroll-target="#pending-enabled-taken-three-switches-in-series"><span class="header-section-number">8.3.2</span> Pending, enabled, taken: three switches in series</a></li>
+  <li><a href="#trap-pc-and-continuation-address" id="toc-trap-pc-and-continuation-address" class="nav-link" data-scroll-target="#trap-pc-and-continuation-address"><span class="header-section-number">8.3.3</span> Trap <code>pc</code> and continuation address</a></li>
+  </ul></li>
+  <li><a href="#the-handler-decides" id="toc-the-handler-decides" class="nav-link" data-scroll-target="#the-handler-decides"><span class="header-section-number">8.4</span> The handler decides</a>
+  <ul class="collapse">
+  <li><a href="#mcause-decides-the-branch-every-branch-returns-a-frame" id="toc-mcause-decides-the-branch-every-branch-returns-a-frame" class="nav-link" data-scroll-target="#mcause-decides-the-branch-every-branch-returns-a-frame"><span class="header-section-number">8.4.1</span> <code>mcause</code> decides the branch, every branch returns a frame</a></li>
+  <li><a href="#round-robin-the-next-ready-after-the-current-one" id="toc-round-robin-the-next-ready-after-the-current-one" class="nav-link" data-scroll-target="#round-robin-the-next-ready-after-the-current-one"><span class="header-section-number">8.4.2</span> Round robin: the next <code>READY</code> after the current one</a></li>
+  </ul></li>
+  <li><a href="#intermediate-wrap-up" id="toc-intermediate-wrap-up" class="nav-link" data-scroll-target="#intermediate-wrap-up"><span class="header-section-number">8.5</span> Intermediate wrap-up</a>
+  <ul class="collapse">
+  <li><a href="#the-whole-run-of-two-spinners" id="toc-the-whole-run-of-two-spinners" class="nav-link" data-scroll-target="#the-whole-run-of-two-spinners"><span class="header-section-number">8.5.1</span> The whole run of two spinners</a></li>
+  <li><a href="#diagnose-by-symptom" id="toc-diagnose-by-symptom" class="nav-link" data-scroll-target="#diagnose-by-symptom"><span class="header-section-number">8.5.2</span> Diagnose by symptom</a></li>
+  <li><a href="#what-cp2-asks-you-to-explain" id="toc-what-cp2-asks-you-to-explain" class="nav-link" data-scroll-target="#what-cp2-asks-you-to-explain"><span class="header-section-number">8.5.3</span> What CP2 asks you to explain</a></li>
+  </ul></li>
+  <li><a href="#your-picture-of-the-machine" id="toc-your-picture-of-the-machine" class="nav-link" data-scroll-target="#your-picture-of-the-machine"><span class="header-section-number">8.6</span> Your picture of the machine</a></li>
+  <li><a href="#key-ideas" id="toc-key-ideas" class="nav-link" data-scroll-target="#key-ideas"><span class="header-section-number">8.7</span> Key ideas</a></li>
+  <li><a href="#related-checkpoint" id="toc-related-checkpoint" class="nav-link" data-scroll-target="#related-checkpoint">Related Checkpoint</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review: From Traps to Scheduling</span></h1>
+<p class="subtitle lead">Winter Semester 2026/2027</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Stavros Kousidis </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            ICCT
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Lectures 5 to 7 built the mechanism of CP2 in three steps: a way into the OS, an event that no process can prevent, and a choice of which process continues. This chapter introduces nothing new. It looks back at the three lectures and asks one question: <strong>what is the one mechanism behind them?</strong> The answer fits in a sentence: after start-up, every entry into the OS is a trap; the CPU traps and returns, and the OS saves the interrupted execution as a frame, decides, and returns a frame. The rest of the chapter takes that sentence apart, one picture at a time, so that you can explain each part at CP2 with the mechanism, not by reading your code aloud.</p>
+<p>The slides of this lecture are HTML slides with step-by-step diagrams; the downloads page offers them both interactively and as a PDF.</p>
+<section id="where-we-stand-a-loop-that-never-yields" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="where-we-stand-a-loop-that-never-yields"><span class="header-section-number">8.1</span> Where we stand: a loop that never yields</h2>
+<p>Lecture 4 ended with a process that loops forever and never calls <code>process_yield()</code>. In CP1 such a process keeps the CPU: the OS runs only when the process calls it. The three lectures since then answered this loop in three steps:</p>
+<pre class="text"><code>CP1        call   loop ........................  OS never runs again
+Lecture 5  ecall  loop ........................  no ecall in the loop
+Lecture 6  timer  loop |T| loop |T| loop |T| ..  same frame
+Lecture 7  timer  A    |T| B    |T| A    |T| ..  another frame</code></pre>
+<p>Lecture 5 gave the OS a new way in, the trap, but <code>ecall</code> is still an instruction that the process must execute, so for this loop nothing changed yet. Lecture 6 added the timer interrupt: the OS now gets control at every tick (<code>|T|</code>), whatever the process does, and returns the same frame. Lecture 7 let the handler return a different frame, and two processes that never yield take turns. The ticks are not to scale: a handler run is a few hundred instructions, a time slice 10 ms.</p>
+</section>
+<section id="the-os-is-entered-not-called" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="the-os-is-entered-not-called"><span class="header-section-number">8.2</span> The OS is entered, not called</h2>
+<section id="cp1-the-os-was-a-program-that-called-the-process" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="cp1-the-os-was-a-program-that-called-the-process"><span class="header-section-number">8.2.1</span> CP1: the OS was a program that called the process</h3>
+<p>In CP1, <code>main()</code> played the OS. It created the process and called <code>process_run()</code>, which jumped into <code>context_switch()</code>. <code>context_switch()</code> saved <code>main()</code>’s <code>ra</code>, <code>sp</code> and <code>s0</code>–<code>s11</code> in <code>os_context</code>, loaded the process’s context and returned into the process. From then on, <code>main()</code> was paused in the middle of a call: the call of <code>context_switch()</code> returned only when the process yielded and <code>context_switch()</code> loaded <code>os_context</code> again. Until then, <code>main()</code>’s stack frame, with the process <code>p</code> in it, stayed on its stack.</p>
+<pre class="text"><code>main() (OS)  call context_switch ... paused in the call ...&gt; continues
+process                         runs ... process_yield()
+                                         call context_switch</code></pre>
+<p>Two executions took turns, and the OS was managed exactly like a process: a suspended execution with its own registers and call chain, waiting to be continued.</p>
+</section>
+<section id="since-lecture-5-code-that-runs-when-an-event-occurs" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="since-lecture-5-code-that-runs-when-an-event-occurs"><span class="header-section-number">8.2.2</span> Since Lecture 5: code that runs when an event occurs</h3>
+<p>Since Lecture 5 there is no paused OS execution any more. The OS runs only when the CPU traps: each handler run starts fresh at <code>trap_entry</code> on the top of the OS stack and ends with <code>mret</code>. Between two handler runs, no OS code is waiting inside a call. What stays is the OS’s data in memory, for example the process table, not an execution.</p>
+<p>The CPU in this picture is not a third participant with its own lifeline. It is the mechanism inside instruction execution that both sides rely on, and it does exactly two things: it traps, and it returns.</p>
+</section>
+<section id="three-entries" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="three-entries"><span class="header-section-number">8.2.3</span> Three entries</h3>
+<p>The OS is entered in three ways, each with its own frequency:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entry</th>
+<th>How often</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>_start</code></td>
+<td>once, at reset</td>
+<td>sets up the OS stack and calls <code>main()</code></td>
+</tr>
+<tr class="even">
+<td><code>main()</code>, <code>os_run()</code></td>
+<td>once, at start-up</td>
+<td>create the processes, install <code>mtvec</code>, arm the timer, choose the first process, call <code>os_start()</code></td>
+</tr>
+<tr class="odd">
+<td><code>trap_entry</code></td>
+<td>at every trap</td>
+<td>save the frame, call <code>trap_handler()</code>, continue in <code>os_start()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>os_start()</code> ends with <code>mret</code>, and that <code>mret</code> is the first return into a process. Even the first start of a process is a return into a prepared frame. From then on the OS is entered only at <code>trap_entry</code>, and <code>main()</code> never gets control back: if <code>main()</code> returned after <code>os_run()</code>, <code>os_start()</code> would have returned, which it never does, and no process would have been started. <code>main()</code> is where the OS begins, not where it lives.</p>
+</section>
+<section id="the-context-grows-from-14-values-to-the-full-frame" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="the-context-grows-from-14-values-to-the-full-frame"><span class="header-section-number">8.2.4</span> The context grows: from 14 values to the full frame</h3>
+<p>CP1’s context held 14 values: <code>ra</code>, <code>sp</code> and <code>s0</code>–<code>s11</code>. That was enough because <code>context_switch()</code> is entered by a call. At a call boundary the calling convention guarantees that only <code>sp</code> and <code>s0</code>–<code>s11</code> must survive; the caller has already given up the temporaries <code>t*</code> and the argument registers <code>a*</code>, and the call itself puts the continuation in <code>ra</code>.</p>
+<p>A trap is not a call. An interrupt can arrive between any two instructions, with a live intermediate value in any register, for example in <code>t0</code>, and there is no <code>ra</code> that says where to continue. Even an <code>ecall</code> needs more than the CP1 subset: <code>a7</code> selects the system call and <code>a0</code>, <code>a1</code> carry its arguments. One entry path serves every trap, so it saves all 31 writable integer registers, <code>x1</code> to <code>x31</code>, plus the trap <code>pc</code>. <code>x0</code> is always zero and is never saved; in the frame, <code>regs[i]</code> holds <code>xi</code>, and the trap <code>pc</code> lies behind the 32 register slots, at byte offset 256.</p>
+<p>The <code>pc</code> is not one of the 32 registers: it is the address that the CPU recorded in <code>mepc</code> on the trap, stored in the frame field <code>pc</code>. The CSRs of our trap path (<code>mtvec</code>, <code>mepc</code>, <code>mcause</code>, <code>mstatus</code>, <code>mscratch</code>, <code>mie</code>, <code>mip</code>) are CPU state, not frame content: the trap rule and <code>os_start</code> set them. The CPU has more registers than these, for example floating-point registers and CSRs for other privilege modes, counters and memory protection. Our OS does not use them.</p>
+</section>
+</section>
+<section id="one-trap-step-by-step" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="one-trap-step-by-step"><span class="header-section-number">8.3</span> One trap, step by step</h2>
+<section id="the-trap-cycle" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="the-trap-cycle"><span class="header-section-number">8.3.1</span> The trap cycle</h3>
+<p>Every trap runs through the same cycle of five stations. Two of them belong to the CPU, three to the OS:</p>
+<pre class="text"><code>   process runs
+        |
+        v
+   [CPU: trap]        mepc &lt;- trap pc, mcause &lt;- reason,
+        |             MPIE &lt;- MIE, MIE &lt;- 0, pc &lt;- mtvec
+        v
+   [trap.S: save]     trap_entry saves x1-x31 and the trap pc into
+        |             the frame, switches to the OS stack, calls
+        v             trap_handler()
+   [C: decide]        trap_handler() reads mcause, changes states,
+        |             chooses a frame
+        v
+   [trap.S: restore]  os_start loads the chosen frame, writes its
+        |             pc into mepc
+        v
+   [CPU: return]      mret: pc &lt;- mepc, MIE &lt;- MPIE
+        |
+        v
+   process runs (the same one or another)</code></pre>
+<p>The trap changes no general-purpose register: <code>sp</code> still points into the process’s stack when <code>trap_entry</code> begins, which is why <code>trap_entry</code> must save before it can use a register or the stack. After the return, the OS is gone until the next trap. In short: <strong>the CPU traps and returns; the OS saves, decides, and restores.</strong> At CP2 you write the decision in C, together with <code>process_create()</code> and <code>os_run()</code>; the save and restore in <code>trap.S</code> are provided.</p>
+</section>
+<section id="pending-enabled-taken-three-switches-in-series" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="pending-enabled-taken-three-switches-in-series"><span class="header-section-number">8.3.2</span> Pending, enabled, taken: three switches in series</h3>
+<p>A timer interrupt is taken only when three conditions hold at once, like three switches in series:</p>
+<pre class="text"><code>  mip.MTIP  --/--  mie.MTIE  --/--  mstatus.MIE  --/--  taken
+  pending          enabled          enabled globally
+  (CLINT)          (os_run())       (0 in the OS, 1 in a process)</code></pre>
+<ul>
+<li><strong>Pending</strong>: the CLINT keeps <code>mip.MTIP</code> set while <code>mtime &gt;= mtimecmp</code>. <code>mtime</code> counts at 10 MHz, so a 10 ms slice is 100,000 counts. The request stays pending until the OS re-arms the timer by writing a new <code>mtimecmp</code>. A handler that forgets to re-arm returns with the request still pending, and the interrupt is taken again right after <code>mret</code>.</li>
+<li><strong>Enabled</strong>: <code>mie.MTIE</code> is the timer’s own switch, set by <code>os_run()</code>. In Exercise 4 exactly this bit was missing: QEMU starts with <code>mtimecmp</code> at 0, so the request was pending from reset, but never taken.</li>
+<li><strong>Globally enabled</strong>: <code>mstatus.MIE</code> is 0 while the OS runs, because the trap rule clears it, and 1 while a process runs, because <code>mret</code> copies <code>MPIE</code> into it. A request that becomes pending while the OS runs waits and is taken right after <code>mret</code>, before the process’s next instruction. Nothing interrupts the OS while it saves the process’s state.</li>
+</ul>
+<p>Always say <code>mie.MTIE</code> or <code>mstatus.MIE</code>, never <code>MIE</code> alone: the two bits are different switches.</p>
+</section>
+<section id="trap-pc-and-continuation-address" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="trap-pc-and-continuation-address"><span class="header-section-number">8.3.3</span> Trap <code>pc</code> and continuation address</h3>
+<p>Three addresses must be kept apart. The <strong>live <code>pc</code></strong> is where execution is now. The <strong>trap <code>pc</code></strong> is what the CPU recorded in <code>mepc</code> at the trap. The <strong>continuation address</strong> is the saved <code>frame-&gt;pc</code>, where the execution resumes when its frame is restored.</p>
+<ul>
+<li>After an <code>ecall</code>, the trap <code>pc</code> is the <code>ecall</code> itself. The OS must set the continuation to trap <code>pc</code> + 4; without the <code>+4</code>, the same <code>ecall</code> traps again, and the process makes no progress.</li>
+<li>After an interrupt, the trap <code>pc</code> is the instruction that was about to execute and has not executed yet. The continuation is the trap <code>pc</code> itself. A <code>+4</code> here skips instructions: in our build the spinner’s loop instructions are 2 bytes long, so a wrong <code>+4</code> skips two of them, and the counter ends with a wrong value.</li>
+</ul>
+</section>
+</section>
+<section id="the-handler-decides" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="the-handler-decides"><span class="header-section-number">8.4</span> The handler decides</h2>
+<section id="mcause-decides-the-branch-every-branch-returns-a-frame" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="mcause-decides-the-branch-every-branch-returns-a-frame"><span class="header-section-number">8.4.1</span> <code>mcause</code> decides the branch, every branch returns a frame</h3>
+<p><code>trap_handler()</code> reads <code>mcause</code> and branches. It tests the interrupt bit, bit 63, first: the code 7 alone is ambiguous, because exception 7 is a store or AMO access fault, while interrupt 7 is the machine timer.</p>
+<pre class="text"><code>mcause
+ |-- interrupt (bit 63 set)
+ |     |-- code 7, timer:  re-arm; current RUNNING -&gt; READY; choose
+ |     `-- other:          unexpected: current -&gt; FINISHED; choose
+ `-- exception
+       |-- code 11, ecall: system call in a7; exit:
+       |                   current RUNNING -&gt; FINISHED; choose
+       `-- other (e.g. 2): fault: current -&gt; FINISHED; choose
+
+every branch returns a frame</code></pre>
+<p>Whatever the event, the handler ends by returning a frame. With one process, in Lectures 5 and 6, that was the same frame or the idle process. In Exercise 6 and at CP2, <code>exit</code> is the only system call.</p>
+</section>
+<section id="round-robin-the-next-ready-after-the-current-one" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="round-robin-the-next-ready-after-the-current-one"><span class="header-section-number">8.4.2</span> Round robin: the next <code>READY</code> after the current one</h3>
+<p>The choice is a separate decision: <code>schedule()</code> answers only which process runs next and changes no state. Round robin takes the next <code>READY</code> process after the current one, in table order, wrapping around at the end of the table. If no process is <code>READY</code>, it answers with <code>NULL</code>, and the handler returns the frame of the idle process instead: a frame that may always run, waits with <code>wfi</code>, and runs with interrupts on, so that ticks still enter the handler.</p>
+<p>The alternatives show why the idle frame is needed. Returning a <code>FINISHED</code> frame would continue an execution that has ended. Waiting inside the handler would never see a tick, because <code>mstatus.MIE</code> is 0 there. Halting would end the OS, and <code>main()</code> has no frame to return to.</p>
+</section>
+</section>
+<section id="intermediate-wrap-up" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="intermediate-wrap-up"><span class="header-section-number">8.5</span> Intermediate wrap-up</h2>
+<section id="the-whole-run-of-two-spinners" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="the-whole-run-of-two-spinners"><span class="header-section-number">8.5.1</span> The whole run of two spinners</h3>
+<p>The two spinners of Lecture 7 put everything together. Neither yields; every switch is a decision of the handler at a tick:</p>
+<pre class="text"><code>        tick  tick  tick        exit A  exit B
+A     RUN | RDY | RUN | RDY ... RUN | FIN . . . . . .
+B     RDY | RUN | RDY | RUN ... RDY | RUN   | FIN
+idle                                        | runs
+
+RUN = RUNNING, RDY = READY, FIN = FINISHED</code></pre>
+<p>Before B’s first turn, its row shows <code>READY</code> with a prepared frame: created, never run. Every tick and every exit is one trap with one transition and one decision:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Transition</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>tick</td>
+<td>current: <code>RUNNING</code> → <code>READY</code></td>
+<td>the next <code>READY</code> after it</td>
+</tr>
+<tr class="even">
+<td>exit</td>
+<td>current: <code>RUNNING</code> → <code>FINISHED</code></td>
+<td>the next <code>READY</code>, else idle</td>
+</tr>
+</tbody>
+</table>
+<p>In the recorded run of the reference, ticks 1 to 16 alternate between process 1 and process 2; then <code>spinner A: done</code>, <code>os: process 1 exited 7</code>, <code>spinner B: done</code>, <code>os: process 2 exited 7</code>. The diagram does not claim how many ticks fall between the two exits.</p>
+</section>
+<section id="diagnose-by-symptom" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="diagnose-by-symptom"><span class="header-section-number">8.5.2</span> Diagnose by symptom</h3>
+<p>Each row below is a diagnosis case from the exercises and lectures. Read the symptom, give the cause, and only then read the right column.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 49%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What went wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>os: process 1 yielded</code>, again and again</td>
+<td>no <code>pc += 4</code> after the <code>ecall</code>: the same <code>ecall</code> traps again</td>
+</tr>
+<tr class="even">
+<td>ticks without progress, always at the same address</td>
+<td>timer not re-armed: still pending after <code>mret</code></td>
+</tr>
+<tr class="odd">
+<td>no <code>os: tick</code> line at all</td>
+<td><code>mie.MTIE</code> never set: the timer switch is off</td>
+</tr>
+<tr class="even">
+<td>the run ends, but the counter is wrong</td>
+<td><code>pc += 4</code> after an interrupt: instructions skipped</td>
+</tr>
+<tr class="odd">
+<td><code>schedule() returned process 1 in state FINISHED</code></td>
+<td>a <code>FINISHED</code> frame chosen: an ended execution would continue</td>
+</tr>
+<tr class="even">
+<td><code>trap: cause 2 at 0x… in process 1</code>, the others go on</td>
+<td>not an OS bug: an illegal instruction; that process ends</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-cp2-asks-you-to-explain" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="what-cp2-asks-you-to-explain"><span class="header-section-number">8.5.3</span> What CP2 asks you to explain</h3>
+<p>At CP2 you explain six things. Each has a picture in this chapter:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 63%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>At CP2, explain …</th>
+<th>Picture in this chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>why cooperative yielding is not enough for a loop that never yields</td>
+<td>the loop through four stages</td>
+</tr>
+<tr class="even">
+<td>why every entry after start-up is a trap, and <code>main()</code> never gets control back</td>
+<td>three entries, the trap cycle</td>
+</tr>
+<tr class="odd">
+<td>when a timer interrupt is taken, which <code>pc</code> it records, why the handler re-arms</td>
+<td>three switches, trap <code>pc</code>, the <code>mcause</code> tree</td>
+</tr>
+<tr class="even">
+<td>what makes a process <code>READY</code>, <code>RUNNING</code> or <code>FINISHED</code></td>
+<td>the <code>mcause</code> tree, round robin, the whole run</td>
+</tr>
+<tr class="odd">
+<td>which decision the scheduler makes, and why it is “return a different frame”</td>
+<td>round robin, the whole run</td>
+</tr>
+<tr class="even">
+<td>why the context grows from CP1’s 14 values to the full trap frame</td>
+<td>the context grows</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="your-picture-of-the-machine" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="your-picture-of-the-machine"><span class="header-section-number">8.6</span> Your picture of the machine</h2>
+<p>The lecture ends with a drawing task: a picture of the machine, CPU and RAM, at two moments. Draw it yourself before you look anything up, with boxes, boxes inside boxes, and arrows. No addresses.</p>
+<ul>
+<li><strong>Picture A, CP1</strong> (Exercise 2): <code>main()</code> has started the process, <code>worker()</code> runs.</li>
+<li><strong>Picture B, CP2</strong> (Exercise 6): spinner A runs; then a timer trap is handled.</li>
+</ul>
+<p>In each picture: which registers of the CPU matter here? Which regions does the RAM have, what lies in each, and what lies inside what? Where do these registers point? Then check your picture against what you know: where the linker places code, constants and global data (Lecture 2 and Lecture 4), where <code>main()</code>’s stack frame and the process’s stack lie in CP1, where the process table and the frames lie in CP2, and what <code>sp</code> and <code>mepc</code> hold while the handler runs.</p>
+</section>
+<section id="key-ideas" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="key-ideas"><span class="header-section-number">8.7</span> Key ideas</h2>
+<ul>
+<li><strong>Trap</strong>: after start-up, every entry into the OS is a trap: <code>ecall</code>, timer, or fault.</li>
+<li><strong>Trap cycle</strong>: the CPU traps and returns; the OS saves, decides, and restores.</li>
+<li><strong>Trap frame</strong>: 31 registers plus the continuation address; the context of an execution that can stop anywhere.</li>
+<li><strong>Timer</strong>: pending, enabled, globally enabled: then taken; the handler re-arms.</li>
+<li><strong>States</strong>: a process that does not run is a saved frame; its state says whether it may be returned.</li>
+<li><strong>Scheduling</strong>: returning a different frame; the idle frame when nobody is <code>READY</code>.</li>
+</ul>
+</section>
+<section id="related-checkpoint" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="related-checkpoint">Related Checkpoint</h2>
+<p><a href="../checkpoints/BVS1-Checkpoint-02-My-OS-Controls-Several-Processes-WS26-27.pdf"><strong>Checkpoint 2 — My OS Controls Several Processes</strong></a> starts on Wed 9 Dec.&nbsp;This chapter maps each of its explanation items to a picture.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Arpaci-Dusseau and Arpaci-Dusseau, <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>, chapters <em>Mechanism: Limited Direct Execution</em> and <em>Scheduling: Introduction</em>.</li>
+<li>RISC-V International, <a href="https://riscv.org/specifications/ratified/"><em>The RISC-V Instruction Set Manual, Volume II: Privileged Architecture</em></a>: traps, <code>mret</code>, <code>mstatus</code>, <code>mie</code>, <code>mip</code>.</li>
+<li>RISC-V International, <em>RISC-V Advanced Core Local Interruptor Specification</em>: <code>mtime</code>, <code>mtimecmp</code>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-scheduling.html" class="pagination-link" aria-label="Scheduling Several Processes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scheduling Several Processes</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/glossary.html" class="pagination-link" aria-label="Glossary">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Except where otherwise noted, © 2026 Stavros Kousidis.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
