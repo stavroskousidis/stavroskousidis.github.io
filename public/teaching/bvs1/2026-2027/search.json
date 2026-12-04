@@ -920,83 +920,103 @@
     ]
   },
   {
-    "objectID": "downloads.html",
-    "href": "downloads.html",
-    "title": "Downloads",
+    "objectID": "chapters/08-review.html",
+    "href": "chapters/08-review.html",
+    "title": "8  Review: From Traps to Scheduling",
     "section": "",
-    "text": "Course Script\nStudent-facing material for Winter Semester 2026/2027 is available here.",
+    "text": "8.1 Where we stand: a loop that never yields\nLectures 5 to 7 built the mechanism of CP2 in three steps: a way into the OS, an event that no process can prevent, and a choice of which process continues. This chapter introduces nothing new. It looks back at the three lectures and asks one question: what is the one mechanism behind them? The answer fits in a sentence: after start-up, every entry into the OS is a trap; the CPU traps and returns, and the OS saves the interrupted execution as a frame, decides, and returns a frame. The rest of the chapter takes that sentence apart, one picture at a time, so that you can explain each part at CP2 with the mechanism, not by reading your code aloud.\nThe slides of this lecture are HTML slides with step-by-step diagrams; the downloads page offers them both interactively and as a PDF.\nLecture 4 ended with a process that loops forever and never calls process_yield(). In CP1 such a process keeps the CPU: the OS runs only when the process calls it. The three lectures since then answered this loop in three steps:\nLecture 5 gave the OS a new way in, the trap, but ecall is still an instruction that the process must execute, so for this loop nothing changed yet. Lecture 6 added the timer interrupt: the OS now gets control at every tick (|T|), whatever the process does, and returns the same frame. Lecture 7 let the handler return a different frame, and two processes that never yield take turns. The ticks are not to scale: a handler run is a few hundred instructions, a time slice 10 ms.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#course-script",
-    "href": "downloads.html#course-script",
-    "title": "Downloads",
+    "objectID": "chapters/08-review.html#where-we-stand-a-loop-that-never-yields",
+    "href": "chapters/08-review.html#where-we-stand-a-loop-that-never-yields",
+    "title": "8  Review: From Traps to Scheduling",
     "section": "",
-    "text": "Download the complete course script (PDF)",
+    "text": "CP1        call   loop ........................  OS never runs again\nLecture 5  ecall  loop ........................  no ecall in the loop\nLecture 6  timer  loop |T| loop |T| loop |T| ..  same frame\nLecture 7  timer  A    |T| B    |T| A    |T| ..  another frame",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#lecture-slides",
-    "href": "downloads.html#lecture-slides",
-    "title": "Downloads",
-    "section": "Lecture Slides",
-    "text": "Lecture Slides\n\n01 — Introduction\n02 — From Source to Executables: Toward Processes\n03 — First Process: Stop and Continue\n04 — Where Our Code Runs\n05 — Entering the OS\n06 — Timer and Preemption\n07 — Scheduling Several Processes\n08 — Review: From Traps to Scheduling · interactive HTML slides (open in a browser; the PDF shows the last step of each diagram)",
+    "objectID": "chapters/08-review.html#the-os-is-entered-not-called",
+    "href": "chapters/08-review.html#the-os-is-entered-not-called",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "8.2 The OS is entered, not called",
+    "text": "8.2 The OS is entered, not called\n\n8.2.1 CP1: the OS was a program that called the process\nIn CP1, main() played the OS. It created the process and called process_run(), which jumped into context_switch(). context_switch() saved main()’s ra, sp and s0–s11 in os_context, loaded the process’s context and returned into the process. From then on, main() was paused in the middle of a call: the call of context_switch() returned only when the process yielded and context_switch() loaded os_context again. Until then, main()’s stack frame, with the process p in it, stayed on its stack.\nmain() (OS)  call context_switch ... paused in the call ...&gt; continues\nprocess                         runs ... process_yield()\n                                         call context_switch\nTwo executions took turns, and the OS was managed exactly like a process: a suspended execution with its own registers and call chain, waiting to be continued.\n\n\n8.2.2 Since Lecture 5: code that runs when an event occurs\nSince Lecture 5 there is no paused OS execution any more. The OS runs only when the CPU traps: each handler run starts fresh at trap_entry on the top of the OS stack and ends with mret. Between two handler runs, no OS code is waiting inside a call. What stays is the OS’s data in memory, for example the process table, not an execution.\nThe CPU in this picture is not a third participant with its own lifeline. It is the mechanism inside instruction execution that both sides rely on, and it does exactly two things: it traps, and it returns.\n\n\n8.2.3 Three entries\nThe OS is entered in three ways, each with its own frequency:\n\n\n\n\n\n\n\n\nEntry\nHow often\nWhat happens\n\n\n\n\n_start\nonce, at reset\nsets up the OS stack and calls main()\n\n\nmain(), os_run()\nonce, at start-up\ncreate the processes, install mtvec, arm the timer, choose the first process, call os_start()\n\n\ntrap_entry\nat every trap\nsave the frame, call trap_handler(), continue in os_start()\n\n\n\nos_start() ends with mret, and that mret is the first return into a process. Even the first start of a process is a return into a prepared frame. From then on the OS is entered only at trap_entry, and main() never gets control back: if main() returned after os_run(), os_start() would have returned, which it never does, and no process would have been started. main() is where the OS begins, not where it lives.\n\n\n8.2.4 The context grows: from 14 values to the full frame\nCP1’s context held 14 values: ra, sp and s0–s11. That was enough because context_switch() is entered by a call. At a call boundary the calling convention guarantees that only sp and s0–s11 must survive; the caller has already given up the temporaries t* and the argument registers a*, and the call itself puts the continuation in ra.\nA trap is not a call. An interrupt can arrive between any two instructions, with a live intermediate value in any register, for example in t0, and there is no ra that says where to continue. Even an ecall needs more than the CP1 subset: a7 selects the system call and a0, a1 carry its arguments. One entry path serves every trap, so it saves all 31 writable integer registers, x1 to x31, plus the trap pc. x0 is always zero and is never saved; in the frame, regs[i] holds xi, and the trap pc lies behind the 32 register slots, at byte offset 256.\nThe pc is not one of the 32 registers: it is the address that the CPU recorded in mepc on the trap, stored in the frame field pc. The CSRs of our trap path (mtvec, mepc, mcause, mstatus, mscratch, mie, mip) are CPU state, not frame content: the trap rule and os_start set them. The CPU has more registers than these, for example floating-point registers and CSRs for other privilege modes, counters and memory protection. Our OS does not use them.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#exercises",
-    "href": "downloads.html#exercises",
-    "title": "Downloads",
-    "section": "Exercises",
-    "text": "Exercises\n\nExercise 1 — From Source to First Instructions\nExercise 2 — Using Your First Process\nExercise 3 — Tracing Code and Runtime State\nExercise 4 — One Trap Path\nExercise 5 — The Timer Path\nExercise 6 — The Scheduling Decision",
+    "objectID": "chapters/08-review.html#one-trap-step-by-step",
+    "href": "chapters/08-review.html#one-trap-step-by-step",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "8.3 One trap, step by step",
+    "text": "8.3 One trap, step by step\n\n8.3.1 The trap cycle\nEvery trap runs through the same cycle of five stations. Two of them belong to the CPU, three to the OS:\n   process runs\n        |\n        v\n   [CPU: trap]        mepc &lt;- trap pc, mcause &lt;- reason,\n        |             MPIE &lt;- MIE, MIE &lt;- 0, pc &lt;- mtvec\n        v\n   [trap.S: save]     trap_entry saves x1-x31 and the trap pc into\n        |             the frame, switches to the OS stack, calls\n        v             trap_handler()\n   [C: decide]        trap_handler() reads mcause, changes states,\n        |             chooses a frame\n        v\n   [trap.S: restore]  os_start loads the chosen frame, writes its\n        |             pc into mepc\n        v\n   [CPU: return]      mret: pc &lt;- mepc, MIE &lt;- MPIE\n        |\n        v\n   process runs (the same one or another)\nThe trap changes no general-purpose register: sp still points into the process’s stack when trap_entry begins, which is why trap_entry must save before it can use a register or the stack. After the return, the OS is gone until the next trap. In short: the CPU traps and returns; the OS saves, decides, and restores. At CP2 you write the decision in C, together with process_create() and os_run(); the save and restore in trap.S are provided.\n\n\n8.3.2 Pending, enabled, taken: three switches in series\nA timer interrupt is taken only when three conditions hold at once, like three switches in series:\n  mip.MTIP  --/--  mie.MTIE  --/--  mstatus.MIE  --/--  taken\n  pending          enabled          enabled globally\n  (CLINT)          (os_run())       (0 in the OS, 1 in a process)\n\nPending: the CLINT keeps mip.MTIP set while mtime &gt;= mtimecmp. mtime counts at 10 MHz, so a 10 ms slice is 100,000 counts. The request stays pending until the OS re-arms the timer by writing a new mtimecmp. A handler that forgets to re-arm returns with the request still pending, and the interrupt is taken again right after mret.\nEnabled: mie.MTIE is the timer’s own switch, set by os_run(). In Exercise 4 exactly this bit was missing: QEMU starts with mtimecmp at 0, so the request was pending from reset, but never taken.\nGlobally enabled: mstatus.MIE is 0 while the OS runs, because the trap rule clears it, and 1 while a process runs, because mret copies MPIE into it. A request that becomes pending while the OS runs waits and is taken right after mret, before the process’s next instruction. Nothing interrupts the OS while it saves the process’s state.\n\nAlways say mie.MTIE or mstatus.MIE, never MIE alone: the two bits are different switches.\n\n\n8.3.3 Trap pc and continuation address\nThree addresses must be kept apart. The live pc is where execution is now. The trap pc is what the CPU recorded in mepc at the trap. The continuation address is the saved frame-&gt;pc, where the execution resumes when its frame is restored.\n\nAfter an ecall, the trap pc is the ecall itself. The OS must set the continuation to trap pc + 4; without the +4, the same ecall traps again, and the process makes no progress.\nAfter an interrupt, the trap pc is the instruction that was about to execute and has not executed yet. The continuation is the trap pc itself. A +4 here skips instructions: in our build the spinner’s loop instructions are 2 bytes long, so a wrong +4 skips two of them, and the counter ends with a wrong value.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#checkpoints",
-    "href": "downloads.html#checkpoints",
-    "title": "Downloads",
-    "section": "Checkpoints",
-    "text": "Checkpoints\n\nCheckpoint 1 — I Have a Process\nCheckpoint 2 — My OS Controls Several Processes",
+    "objectID": "chapters/08-review.html#the-handler-decides",
+    "href": "chapters/08-review.html#the-handler-decides",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "8.4 The handler decides",
+    "text": "8.4 The handler decides\n\n8.4.1 mcause decides the branch, every branch returns a frame\ntrap_handler() reads mcause and branches. It tests the interrupt bit, bit 63, first: the code 7 alone is ambiguous, because exception 7 is a store or AMO access fault, while interrupt 7 is the machine timer.\nmcause\n |-- interrupt (bit 63 set)\n |     |-- code 7, timer:  re-arm; current RUNNING -&gt; READY; choose\n |     `-- other:          unexpected: current -&gt; FINISHED; choose\n `-- exception\n       |-- code 11, ecall: system call in a7; exit:\n       |                   current RUNNING -&gt; FINISHED; choose\n       `-- other (e.g. 2): fault: current -&gt; FINISHED; choose\n\nevery branch returns a frame\nWhatever the event, the handler ends by returning a frame. With one process, in Lectures 5 and 6, that was the same frame or the idle process. In Exercise 6 and at CP2, exit is the only system call.\n\n\n8.4.2 Round robin: the next READY after the current one\nThe choice is a separate decision: schedule() answers only which process runs next and changes no state. Round robin takes the next READY process after the current one, in table order, wrapping around at the end of the table. If no process is READY, it answers with NULL, and the handler returns the frame of the idle process instead: a frame that may always run, waits with wfi, and runs with interrupts on, so that ticks still enter the handler.\nThe alternatives show why the idle frame is needed. Returning a FINISHED frame would continue an execution that has ended. Waiting inside the handler would never see a tick, because mstatus.MIE is 0 there. Halting would end the OS, and main() has no frame to return to.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#lab",
-    "href": "downloads.html#lab",
-    "title": "Downloads",
-    "section": "Lab",
-    "text": "Lab\n\nLab 0 — Common Development Environment",
+    "objectID": "chapters/08-review.html#intermediate-wrap-up",
+    "href": "chapters/08-review.html#intermediate-wrap-up",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "8.5 Intermediate wrap-up",
+    "text": "8.5 Intermediate wrap-up\n\n8.5.1 The whole run of two spinners\nThe two spinners of Lecture 7 put everything together. Neither yields; every switch is a decision of the handler at a tick:\n        tick  tick  tick        exit A  exit B\nA     RUN | RDY | RUN | RDY ... RUN | FIN . . . . . .\nB     RDY | RUN | RDY | RUN ... RDY | RUN   | FIN\nidle                                        | runs\n\nRUN = RUNNING, RDY = READY, FIN = FINISHED\nBefore B’s first turn, its row shows READY with a prepared frame: created, never run. Every tick and every exit is one trap with one transition and one decision:\n\n\n\nEvent\nTransition\nDecision\n\n\n\n\ntick\ncurrent: RUNNING → READY\nthe next READY after it\n\n\nexit\ncurrent: RUNNING → FINISHED\nthe next READY, else idle\n\n\n\nIn the recorded run of the reference, ticks 1 to 16 alternate between process 1 and process 2; then spinner A: done, os: process 1 exited 7, spinner B: done, os: process 2 exited 7. The diagram does not claim how many ticks fall between the two exits.\n\n\n8.5.2 Diagnose by symptom\nEach row below is a diagnosis case from the exercises and lectures. Read the symptom, give the cause, and only then read the right column.\n\n\n\n\n\n\n\nWhat you see\nWhat went wrong\n\n\n\n\nos: process 1 yielded, again and again\nno pc += 4 after the ecall: the same ecall traps again\n\n\nticks without progress, always at the same address\ntimer not re-armed: still pending after mret\n\n\nno os: tick line at all\nmie.MTIE never set: the timer switch is off\n\n\nthe run ends, but the counter is wrong\npc += 4 after an interrupt: instructions skipped\n\n\nschedule() returned process 1 in state FINISHED\na FINISHED frame chosen: an ended execution would continue\n\n\ntrap: cause 2 at 0x… in process 1, the others go on\nnot an OS bug: an illegal instruction; that process ends\n\n\n\n\n\n8.5.3 What CP2 asks you to explain\nAt CP2 you explain six things. Each has a picture in this chapter:\n\n\n\n\n\n\n\nAt CP2, explain …\nPicture in this chapter\n\n\n\n\nwhy cooperative yielding is not enough for a loop that never yields\nthe loop through four stages\n\n\nwhy every entry after start-up is a trap, and main() never gets control back\nthree entries, the trap cycle\n\n\nwhen a timer interrupt is taken, which pc it records, why the handler re-arms\nthree switches, trap pc, the mcause tree\n\n\nwhat makes a process READY, RUNNING or FINISHED\nthe mcause tree, round robin, the whole run\n\n\nwhich decision the scheduler makes, and why it is “return a different frame”\nround robin, the whole run\n\n\nwhy the context grows from CP1’s 14 values to the full trap frame\nthe context grows",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#handouts",
-    "href": "downloads.html#handouts",
-    "title": "Downloads",
-    "section": "Handouts",
-    "text": "Handouts\n\nDevelopment Environment\nEditing Source Files in Ubuntu — nano and Vim\nUbuntu Shell — Command-Line Cheat Sheet\nRISC-V Cheat Sheet — Registers and Instructions\nLab Organization",
+    "objectID": "chapters/08-review.html#your-picture-of-the-machine",
+    "href": "chapters/08-review.html#your-picture-of-the-machine",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "8.6 Your picture of the machine",
+    "text": "8.6 Your picture of the machine\nThe lecture ends with a drawing task: a picture of the machine, CPU and RAM, at two moments. Draw it yourself before you look anything up, with boxes, boxes inside boxes, and arrows. No addresses.\n\nPicture A, CP1 (Exercise 2): main() has started the process, worker() runs.\nPicture B, CP2 (Exercise 6): spinner A runs; then a timer trap is handled.\n\nIn each picture: which registers of the CPU matter here? Which regions does the RAM have, what lies in each, and what lies inside what? Where do these registers point? Then check your picture against what you know: where the linker places code, constants and global data (Lecture 2 and Lecture 4), where main()’s stack frame and the process’s stack lie in CP1, where the process table and the frames lie in CP2, and what sp and mepc hold while the handler runs.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
-    "objectID": "downloads.html#license",
-    "href": "downloads.html#license",
-    "title": "Downloads",
-    "section": "License",
-    "text": "License\nExcept where otherwise noted, the student-facing BVS1 teaching material is © 2026 Stavros Kousidis and licensed under CC BY-SA 4.0. Third-party material remains subject to its respective terms.\nThe HTML version you are currently reading is the primary online version of the course material.",
+    "objectID": "chapters/08-review.html#key-ideas",
+    "href": "chapters/08-review.html#key-ideas",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "8.7 Key ideas",
+    "text": "8.7 Key ideas\n\nTrap: after start-up, every entry into the OS is a trap: ecall, timer, or fault.\nTrap cycle: the CPU traps and returns; the OS saves, decides, and restores.\nTrap frame: 31 registers plus the continuation address; the context of an execution that can stop anywhere.\nTimer: pending, enabled, globally enabled: then taken; the handler re-arms.\nStates: a process that does not run is a saved frame; its state says whether it may be returned.\nScheduling: returning a different frame; the idle frame when nobody is READY.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Downloads</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-review.html#related-checkpoint",
+    "href": "chapters/08-review.html#related-checkpoint",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "Related Checkpoint",
+    "text": "Related Checkpoint\nCheckpoint 2 — My OS Controls Several Processes starts on Wed 9 Dec. This chapter maps each of its explanation items to a picture.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-review.html#references",
+    "href": "chapters/08-review.html#references",
+    "title": "8  Review: From Traps to Scheduling",
+    "section": "References",
+    "text": "References\n\nArpaci-Dusseau and Arpaci-Dusseau, Operating Systems: Three Easy Pieces, chapters Mechanism: Limited Direct Execution and Scheduling: Introduction.\nRISC-V International, The RISC-V Instruction Set Manual, Volume II: Privileged Architecture: traps, mret, mstatus, mie, mip.\nRISC-V International, RISC-V Advanced Core Local Interruptor Specification: mtime, mtimecmp.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Review: From Traps to Scheduling</span>"
     ]
   },
   {
@@ -1008,6 +1028,94 @@
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Glossary</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html",
+    "href": "downloads.html",
+    "title": "Appendix B — Downloads",
+    "section": "",
+    "text": "Course Script\nStudent-facing material for Winter Semester 2026/2027 is available here.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#course-script",
+    "href": "downloads.html#course-script",
+    "title": "Appendix B — Downloads",
+    "section": "",
+    "text": "Download the complete course script (PDF)",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#lecture-slides",
+    "href": "downloads.html#lecture-slides",
+    "title": "Appendix B — Downloads",
+    "section": "Lecture Slides",
+    "text": "Lecture Slides\nEach lecture is a PDF. Lectures with step-by-step diagrams are also available as interactive HTML slides: open them in a browser; the PDF shows the last step of each diagram.\n\n01 — Introduction\n02 — From Source to Executables: Toward Processes\n03 — First Process: Stop and Continue\n04 — Where Our Code Runs\n05 — Entering the OS\n06 — Timer and Preemption\n07 — Scheduling Several Processes\n08 — Review: From Traps to Scheduling · HTML",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#exercises",
+    "href": "downloads.html#exercises",
+    "title": "Appendix B — Downloads",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 — From Source to First Instructions\nExercise 2 — Using Your First Process\nExercise 3 — Tracing Code and Runtime State\nExercise 4 — One Trap Path\nExercise 5 — The Timer Path\nExercise 6 — The Scheduling Decision",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#checkpoints",
+    "href": "downloads.html#checkpoints",
+    "title": "Appendix B — Downloads",
+    "section": "Checkpoints",
+    "text": "Checkpoints\n\nCheckpoint 1 — I Have a Process\nCheckpoint 2 — My OS Controls Several Processes",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#lab",
+    "href": "downloads.html#lab",
+    "title": "Appendix B — Downloads",
+    "section": "Lab",
+    "text": "Lab\n\nLab 0 — Common Development Environment",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#handouts",
+    "href": "downloads.html#handouts",
+    "title": "Appendix B — Downloads",
+    "section": "Handouts",
+    "text": "Handouts\n\nDevelopment Environment\nEditing Source Files in Ubuntu — nano and Vim\nUbuntu Shell — Command-Line Cheat Sheet\nRISC-V Cheat Sheet — Registers and Instructions\nLab Organization",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
+    ]
+  },
+  {
+    "objectID": "downloads.html#license",
+    "href": "downloads.html#license",
+    "title": "Appendix B — Downloads",
+    "section": "License",
+    "text": "License\nExcept where otherwise noted, the student-facing BVS1 teaching material is © 2026 Stavros Kousidis and licensed under CC BY-SA 4.0. Third-party material remains subject to its respective terms.\nThe HTML version you are currently reading is the primary online version of the course material.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Downloads</span>"
     ]
   }
 ]
