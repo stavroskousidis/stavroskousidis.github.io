@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.20">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Stavros Kousidis">
+
+<title>9&nbsp; Loading Programs – BVS1 – Betriebssysteme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/glossary.html" rel="next">
+<link href="../chapters/08-review.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a211eaff6c2a6ca6c0655bfca9518f7f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/09-loading-programs.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">BVS1 – Betriebssysteme</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BVS1 – Betriebssysteme</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">From Executing Code to Operating Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-source-to-executables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">From Source to Executables: Toward Processes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-first-process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">First Process: Stop and Continue</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-memory-and-execution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Where Our Code Runs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-entering-the-os.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Entering the OS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-timer-and-preemption.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Timer and Preemption</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-scheduling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scheduling Several Processes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review: From Traps to Scheduling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-loading-programs.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Downloads</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#where-we-stand" id="toc-where-we-stand" class="nav-link active" data-scroll-target="#where-we-stand"><span class="header-section-number">9.1</span> Where we stand</a>
+  <ul class="collapse">
+  <li><a href="#every-program-so-far-is-part-of-the-kernel" id="toc-every-program-so-far-is-part-of-the-kernel" class="nav-link" data-scroll-target="#every-program-so-far-is-part-of-the-kernel"><span class="header-section-number">9.1.1</span> Every program so far is part of the kernel</a></li>
+  <li><a href="#the-question-of-this-chapter" id="toc-the-question-of-this-chapter" class="nav-link" data-scroll-target="#the-question-of-this-chapter"><span class="header-section-number">9.1.2</span> The question of this chapter</a></li>
+  </ul></li>
+  <li><a href="#entering-the-os" id="toc-entering-the-os" class="nav-link" data-scroll-target="#entering-the-os"><span class="header-section-number">9.2</span> Entering the OS</a>
+  <ul class="collapse">
+  <li><a href="#two-separate-builds" id="toc-two-separate-builds" class="nav-link" data-scroll-target="#two-separate-builds"><span class="header-section-number">9.2.1</span> Two separate builds</a></li>
+  <li><a href="#it-cannot-call-the-os-by-name" id="toc-it-cannot-call-the-os-by-name" class="nav-link" data-scroll-target="#it-cannot-call-the-os-by-name"><span class="header-section-number">9.2.2</span> It cannot call the OS by name</a></li>
+  <li><a href="#the-only-way-in-ecall" id="toc-the-only-way-in-ecall" class="nav-link" data-scroll-target="#the-only-way-in-ecall"><span class="header-section-number">9.2.3</span> The only way in: <code>ecall</code></a></li>
+  <li><a href="#diagnose-it-on-linux-system-calls" id="toc-diagnose-it-on-linux-system-calls" class="nav-link" data-scroll-target="#diagnose-it-on-linux-system-calls"><span class="header-section-number">9.2.4</span> Diagnose it on Linux: system calls</a></li>
+  </ul></li>
+  <li><a href="#the-image-on-the-tape-and-its-builder" id="toc-the-image-on-the-tape-and-its-builder" class="nav-link" data-scroll-target="#the-image-on-the-tape-and-its-builder"><span class="header-section-number">9.3</span> The image on the tape and its builder</a>
+  <ul class="collapse">
+  <li><a href="#what-must-be-in-memory" id="toc-what-must-be-in-memory" class="nav-link" data-scroll-target="#what-must-be-in-memory"><span class="header-section-number">9.3.1</span> What must be in memory?</a></li>
+  <li><a href="#linked-for-one-fixed-address" id="toc-linked-for-one-fixed-address" class="nav-link" data-scroll-target="#linked-for-one-fixed-address"><span class="header-section-number">9.3.2</span> Linked for one fixed address</a></li>
+  <li><a href="#the-header-what-the-image-says-about-itself" id="toc-the-header-what-the-image-says-about-itself" class="nav-link" data-scroll-target="#the-header-what-the-image-says-about-itself"><span class="header-section-number">9.3.3</span> The header: what the image says about itself</a></li>
+  <li><a href="#the-tape-in-bytes" id="toc-the-tape-in-bytes" class="nav-link" data-scroll-target="#the-tape-in-bytes"><span class="header-section-number">9.3.4</span> The tape in bytes</a></li>
+  <li><a href="#the-tape-builder" id="toc-the-tape-builder" class="nav-link" data-scroll-target="#the-tape-builder"><span class="header-section-number">9.3.5</span> The tape builder</a></li>
+  <li><a href="#diagnose-it-on-linux-file-size-and-memory-size" id="toc-diagnose-it-on-linux-file-size-and-memory-size" class="nav-link" data-scroll-target="#diagnose-it-on-linux-file-size-and-memory-size"><span class="header-section-number">9.3.6</span> Diagnose it on Linux: file size and memory size</a></li>
+  </ul></li>
+  <li><a href="#the-loader" id="toc-the-loader" class="nav-link" data-scroll-target="#the-loader"><span class="header-section-number">9.4</span> The loader</a>
+  <ul class="collapse">
+  <li><a href="#the-tape-a-device-with-a-position" id="toc-the-tape-a-device-with-a-position" class="nav-link" data-scroll-target="#the-tape-a-device-with-a-position"><span class="header-section-number">9.4.1</span> The tape: a device with a position</a></li>
+  <li><a href="#loading-count-step-by-step" id="toc-loading-count-step-by-step" class="nav-link" data-scroll-target="#loading-count-step-by-step"><span class="header-section-number">9.4.2</span> Loading <code>count</code>, step by step</a></li>
+  <li><a href="#every-check-has-a-reason" id="toc-every-check-has-a-reason" class="nav-link" data-scroll-target="#every-check-has-a-reason"><span class="header-section-number">9.4.3</span> Every check has a reason</a></li>
+  <li><a href="#why-zero-the-bss-a-recorded-bug" id="toc-why-zero-the-bss-a-recorded-bug" class="nav-link" data-scroll-target="#why-zero-the-bss-a-recorded-bug"><span class="header-section-number">9.4.4</span> Why zero the bss? A recorded bug</a></li>
+  <li><a href="#your-code-for-checkpoint-3" id="toc-your-code-for-checkpoint-3" class="nav-link" data-scroll-target="#your-code-for-checkpoint-3"><span class="header-section-number">9.4.5</span> Your code for Checkpoint 3</a></li>
+  <li><a href="#hello-and-count-run" id="toc-hello-and-count-run" class="nav-link" data-scroll-target="#hello-and-count-run"><span class="header-section-number">9.4.6</span> <code>hello</code> and <code>count</code> run</a></li>
+  </ul></li>
+  <li><a href="#limits-and-outlook" id="toc-limits-and-outlook" class="nav-link" data-scroll-target="#limits-and-outlook"><span class="header-section-number">9.5</span> Limits and outlook</a>
+  <ul class="collapse">
+  <li><a href="#honest-limits" id="toc-honest-limits" class="nav-link" data-scroll-target="#honest-limits"><span class="header-section-number">9.5.1</span> Honest limits</a></li>
+  <li><a href="#real-systems-elf-and-execve" id="toc-real-systems-elf-and-execve" class="nav-link" data-scroll-target="#real-systems-elf-and-execve"><span class="header-section-number">9.5.2</span> Real systems: ELF and <code>execve</code></a></li>
+  <li><a href="#still-missing-the-user" id="toc-still-missing-the-user" class="nav-link" data-scroll-target="#still-missing-the-user"><span class="header-section-number">9.5.3</span> Still missing: the user</a></li>
+  </ul></li>
+  <li><a href="#from-tape-to-process-who-does-what" id="toc-from-tape-to-process-who-does-what" class="nav-link" data-scroll-target="#from-tape-to-process-who-does-what"><span class="header-section-number">9.6</span> From tape to process: who does what</a></li>
+  <li><a href="#key-ideas" id="toc-key-ideas" class="nav-link" data-scroll-target="#key-ideas"><span class="header-section-number">9.7</span> Key ideas</a></li>
+  <li><a href="#related-exercise-and-checkpoint" id="toc-related-exercise-and-checkpoint" class="nav-link" data-scroll-target="#related-exercise-and-checkpoint">Related Exercise and Checkpoint</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></h1>
+<p class="subtitle lead">Winter Semester 2026/2027</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Stavros Kousidis </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            ICCT
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>With Lecture 7 the CP2 mechanism was complete: the OS keeps a process table, the trap handler decides at every event which frame to return, and an idle process waits when nobody is <code>READY</code>. One thing has not changed since Lecture 3: every program that ever ran was a C function compiled into the kernel. This chapter asks: <strong>how does a program that was built without the OS become a process of the running OS?</strong></p>
+<p>Four pieces answer it. The program is built and linked on its own. It reaches the OS only through <code>ecall</code>, so the system-call numbers become an interface. It travels on a storage device, the <strong>tape</strong>, as an image with a small header. And a part of the OS, the <strong>loader</strong>, reads that image into memory and hands it to the <code>process_create()</code> you already have. Exercise 8 lets you watch a provided loader at work; for Checkpoint 3 you write the loader yourself.</p>
+<!-- Generated by build/deck-figures.py; do not edit. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23373b"></path></marker>
+    <marker id="ah-os" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eb811b"></path></marker>
+    <marker id="ah-pa" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db5"></path></marker>
+    <marker id="ah-pb" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"></path></marker>
+    <marker id="ah-dev" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4fa0"></path></marker>
+    <marker id="ah-bad" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"></path></marker>
+    <marker id="ah-gray" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c7a7d"></path></marker>
+  </defs></svg>
+<style>
+:root {
+  --bvs-teal: #23373b;
+  --bvs-orange: #eb811b;
+  --os: #eb811b;
+  --os-soft: #fde6cf;
+  --cpu: #23373b;
+  --cpu-soft: #dde5e6;
+  --pa: #2f6db5;
+  --pa-soft: #d9e6f6;
+  --pb: #2e8b57;
+  --pb-soft: #d6efe0;
+  --dev: #7b4fa0;
+  --dev-soft: #ebe1f4;
+  --idle: #8d979a;
+  --idle-soft: #eceff0;
+  --mem: #f4f1ea;
+  --bad: #c0392b;
+  --bad-soft: #f8dcd8;
+}
+svg.viz {
+  display: block;
+  margin: 0 auto;
+  font-family: "Fira Sans", "Source Sans Pro", "Noto Sans", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+  overflow: visible;
+}
+svg.viz text {
+  font-size: 20px;
+  fill: #23373b;
+}
+svg.viz text.mono,
+svg.viz tspan.mono {
+  font-family: "Fira Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace;
+  font-size: 18px;
+}
+svg.viz text.small {
+  font-size: 16px;
+}
+svg.viz text.big {
+  font-size: 24px;
+  font-weight: 600;
+}
+svg.viz text.white {
+  fill: #ffffff;
+}
+svg.viz text.c {
+  text-anchor: middle;
+}
+svg.viz text.r {
+  text-anchor: end;
+}
+svg.viz .box {
+  fill: #ffffff;
+  stroke: #23373b;
+  stroke-width: 2;
+}
+svg.viz .os { fill: var(--os-soft); stroke: var(--os); stroke-width: 2; }
+svg.viz .os-solid { fill: var(--os); stroke: var(--os); }
+svg.viz .cpu { fill: var(--cpu-soft); stroke: var(--cpu); stroke-width: 2; }
+svg.viz .cpu-solid { fill: var(--cpu); stroke: var(--cpu); }
+svg.viz .pa { fill: var(--pa-soft); stroke: var(--pa); stroke-width: 2; }
+svg.viz .pa-solid { fill: var(--pa); stroke: var(--pa); }
+svg.viz .pb { fill: var(--pb-soft); stroke: var(--pb); stroke-width: 2; }
+svg.viz .pb-solid { fill: var(--pb); stroke: var(--pb); }
+svg.viz .dev { fill: var(--dev-soft); stroke: var(--dev); stroke-width: 2; }
+svg.viz .idle { fill: var(--idle-soft); stroke: var(--idle); stroke-width: 2; }
+svg.viz .idle-solid { fill: var(--idle); stroke: var(--idle); }
+svg.viz .mem { fill: var(--mem); stroke: #b9b0a0; stroke-width: 1.5; }
+svg.viz .bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 2; }
+svg.viz .line { stroke: #23373b; stroke-width: 2.5; fill: none; }
+svg.viz .line-os { stroke: var(--os); stroke-width: 3; fill: none; }
+svg.viz .line-pa { stroke: var(--pa); stroke-width: 3; fill: none; }
+svg.viz .line-pb { stroke: var(--pb); stroke-width: 3; fill: none; }
+svg.viz .line-dev { stroke: var(--dev); stroke-width: 3; fill: none; }
+svg.viz .line-bad { stroke: var(--bad); stroke-width: 3; fill: none; }
+svg.viz .line-thin { stroke: #6c7a7d; stroke-width: 1.5; fill: none; }
+svg.viz .dashed { stroke-dasharray: 8 6; }
+svg.viz .dotted { stroke-dasharray: 2 5; }
+svg.viz .t-os { fill: #9a4c0b; }
+svg.viz .t-pa { fill: var(--pa); }
+svg.viz .t-pb { fill: var(--pb); }
+svg.viz .t-dev { fill: var(--dev); }
+svg.viz .t-bad { fill: var(--bad); }
+svg.viz .t-muted { fill: #6c7a7d; }
+svg.viz .fragment {
+  transition: opacity 0.35s ease;
+}
+svg.viz .clickable {
+  cursor: pointer;
+}
+svg.viz text.mmt { font-size: 14px; }
+svg.viz text.mmn { font-size: 12px; fill: #6c7a7d; }
+svg.viz text.mmh { font-size: 15px; font-weight: 600; }
+svg.viz text.mmm { font-family: "Fira Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace; font-size: 13px; }
+svg.viz text.t-teal { fill: #23373b; font-weight: 600; }
+svg.viz text.t-pb { fill: var(--pb); font-weight: 600; }
+svg.viz text.t-os { fill: #9a4c0b; font-weight: 600; }
+svg.viz text.t-dev { fill: var(--dev); font-weight: 600; }
+svg.viz .mmc { fill-opacity: 0.35; stroke-width: 1; }
+svg.viz .mmr { stroke-width: 1.2; }
+svg.viz .mmr.hl { stroke-width: 3.5; }
+svg.viz .dim { opacity: 0.45; }
+.viz-figure svg.viz { width: 100%; height: auto; overflow: hidden; }
+.mm-fit { width: 100%; overflow: hidden; }
+.viz-figure { margin: 1rem 0 1.5rem; }
+.viz-figure [data-hidden] { opacity: 0; pointer-events: none; }
+.viz-figure [data-step], .viz-figure [data-from], .viz-figure [data-until], .viz-figure .fragment { transition: opacity 0.3s ease; }
+.viz-controls { text-align: center; margin-top: 0.4rem; font-size: 0.9rem; }
+.viz-controls button { margin: 0 0.25rem; padding: 0.1rem 0.7rem; border: 1px solid #23373b; border-radius: 4px; background: #fff; color: #23373b; cursor: pointer; }
+.viz-controls button:hover { background: #eb811b; border-color: #eb811b; color: #fff; }
+.viz-figure .widget-controls { text-align: center; margin-top: 0.4rem; }
+.viz-figure button.bvs-btn, .viz-controls button { font-size: 0.9rem; margin: 0 0.25rem; padding: 0.1rem 0.7rem; border: 1px solid #23373b; border-radius: 4px; background: #fff; color: #23373b; cursor: pointer; }
+.viz-figure button.bvs-btn:hover { background: #eb811b; border-color: #eb811b; color: #fff; }
+.viz-figure svg.viz .clickable { cursor: pointer; }
+.viz-controls span { display: inline-block; min-width: 6.5em; color: #6c7a7d; }
+.deck-widget .w-fit { width: 100%; overflow: hidden; }
+.deck-widget .w-inner { width: 1180px; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // The slides let drawings reach beyond the viewBox; fit the viewBox to the
+  // whole drawing (all steps), so the picture scales into the text column.
+  document.querySelectorAll(".viz-figure svg.viz").forEach(function (svg) {
+    try {
+      var b = svg.getBBox(), pad = 6;
+      svg.setAttribute("viewBox", [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad].join(" "));
+      svg.removeAttribute("width"); svg.removeAttribute("height");
+    } catch (e) {}
+  });
+  document.querySelectorAll(".viz-figure[data-steps]").forEach(function (fig) {
+    var n = Number(fig.dataset.steps);
+    var frags = Array.prototype.slice.call(fig.querySelectorAll(".fragment"));
+    frags.forEach(function (f, i) { if (!f.dataset.fragmentIndex) f.dataset.fragmentIndex = String(i + 1); });
+    function listed(v, s) { return v.split(/\s+/).filter(Boolean).map(Number).indexOf(s) !== -1; }
+    var label = document.createElement("span");
+    function show(step) {
+      fig.dataset.current = step;
+      fig.querySelectorAll("[data-step], [data-from], [data-until], .fragment").forEach(function (el) {
+        var ok = true;
+        if (el.hasAttribute("data-step")) ok = ok && listed(el.getAttribute("data-step"), step);
+        if (el.hasAttribute("data-from")) ok = ok && step >= Number(el.getAttribute("data-from"));
+        if (el.hasAttribute("data-until")) ok = ok && step <= Number(el.getAttribute("data-until"));
+        if (el.classList.contains("fragment")) ok = ok && step >= Number(el.dataset.fragmentIndex);
+        if (ok) el.removeAttribute("data-hidden"); else el.setAttribute("data-hidden", "");
+      });
+      label.textContent = (fig.dataset.kind === "stepper" ? "Scenario " + (step + 1) + " / " + (n + 1) : "Step " + step + " / " + n);
+    }
+    var bar = document.createElement("div");
+    bar.className = "viz-controls";
+    [["\u23ee Start", function () { show(0); }], ["\u25c0 Back", function () { show(Math.max(0, Number(fig.dataset.current) - 1)); }]]
+      .forEach(function (b) { var x = document.createElement("button"); x.type = "button"; x.textContent = b[0]; x.onclick = b[1]; bar.appendChild(x); });
+    bar.appendChild(label);
+    var next = document.createElement("button");
+    next.type = "button"; next.textContent = "Next \u25b6";
+    next.onclick = function () { show(Math.min(n, Number(fig.dataset.current) + 1)); };
+    bar.appendChild(next);
+    fig.appendChild(bar);
+    show(fig.dataset.kind === "build" ? n : 0);
+  });
+  // Widgets are laid out for the 1180-pixel slide; scale them into the column.
+  document.querySelectorAll(".deck-widget .w-fit").forEach(function (fit) {
+    var inner = fit.querySelector(".w-inner");
+    var scale = function () { fit.style.zoom = 1; fit.style.zoom = Math.min(1, fit.clientWidth / inner.offsetWidth); };
+    scale();
+    window.addEventListener("resize", scale);
+  });
+});
+</script>
+<p>The pictures and models in this chapter are those of the lecture slides. In the HTML version of this script you can use them as in the lecture: the two Linux terminals replay recorded runs, the tape explorer decodes the tape byte by byte, the tape builder and the loader can be stepped through, and the model “What if a check is missing?” shows each refusal.</p>
+<section id="where-we-stand" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="where-we-stand"><span class="header-section-number">9.1</span> Where we stand</h2>
+<section id="every-program-so-far-is-part-of-the-kernel" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="every-program-so-far-is-part-of-the-kernel"><span class="header-section-number">9.1.1</span> Every program so far is part of the kernel</h3>
+<p>In Lecture 7, <code>main()</code> created two processes from two functions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>process_create<span class="op">(&amp;</span>p1<span class="op">,</span> spinner_a<span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>process_create<span class="op">(&amp;</span>p2<span class="op">,</span> spinner_b<span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>os_run<span class="op">();</span>                         <span class="co">/* hand-over, never returns */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>spinner_a</code> and <code>spinner_b</code> are ordinary C functions in the same build as the OS. The linker placed them next to the trap path, and <code>nm</code> shows them among the kernel’s symbols:</p>
+<pre class="text"><code>$ riscv64-unknown-elf-nm -n two-spinners.elf
+0000000080000010 T trap_entry
+000000008000030c t spinner_b
+0000000080000316 t spinner_a
+0000000080000320 T main
+00000000800005fe T trap_handler</code></pre>
+<p><code>os_run()</code> hands the CPU over and never returns: from then on the OS runs only inside <code>trap_handler()</code>. To run a third program, you would have to write it into the kernel’s sources, add a <code>process_create()</code> call to <code>main()</code>, rebuild the OS and boot again. Every program would be part of the kernel, and the set of programs would be fixed when the OS is built.</p>
+</section>
+<section id="the-question-of-this-chapter" class="level3" data-number="9.1.2">
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="the-question-of-this-chapter"><span class="header-section-number">9.1.2</span> The question of this chapter</h3>
+<p>Real systems are not used that way. You install a program long after the OS was built, and the OS starts it without knowing it in advance. To get there, three questions need an answer:</p>
+<ol type="1">
+<li>How can a program be built without the OS, and still use the OS?</li>
+<li>What must be stored about the program, so that the OS can bring it into memory?</li>
+<li>What does the OS do to turn those stored bytes into a process?</li>
+</ol>
+<p>The rest of the chapter takes them in this order.</p>
+</section>
+</section>
+<section id="entering-the-os" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="entering-the-os"><span class="header-section-number">9.2</span> Entering the OS</h2>
+<section id="two-separate-builds" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="two-separate-builds"><span class="header-section-number">9.2.1</span> Two separate builds</h3>
+<p>From now on there are two builds that share no link step:</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure" data-steps="1" data-kind="build">
+<svg class="viz calm" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="626" viewbox="0 0 1180 626" xmlns="http://www.w3.org/2000/svg" role="img">
+<style>svg.viz.calm text.mono, svg.viz.calm tspan.mono { font-size: 15px; }</style>
+<rect x="20" y="20" width="520" height="300" rx="10" class="os"></rect>
+<text x="40" y="52" class="big">The OS</text>
+<text x="40" y="78" class="small t-muted">built once: your CP2 OS</text>
+<rect x="40" y="96" width="166" height="34" rx="6" class="box"></rect><text x="123" y="119" class="c mono small">start.S trap.S</text>
+<rect x="222" y="96" width="134" height="34" rx="6" class="box"></rect><text x="289" y="119" class="c mono small">uart.c</text>
+<rect x="40" y="142" width="150" height="34" rx="6" class="box"></rect><text x="115" y="165" class="c mono small">kernel.c</text>
+<text x="206" y="165" class="small">handler, table</text>
+<rect x="372" y="101" width="92" height="26" rx="13" class="idle-solid"></rect><text x="418" y="119" class="c small white">provided</text>
+<rect x="372" y="147" width="92" height="26" rx="13" class="cpu-solid"></rect><text x="418" y="165" class="c small white">you write</text>
+<line x1="115" y1="182" x2="115" y2="226" class="line" marker-end="url(#ah)"></line>
+<text x="127" y="210" class="small t-muted">gcc, ld</text>
+<rect x="40" y="232" width="150" height="34" rx="6" class="box"></rect><text x="115" y="255" class="c mono small">os.elf</text>
+<rect x="640" y="20" width="520" height="300" rx="10" class="pa"></rect>
+<text x="660" y="52" class="big">A tape program</text>
+<text x="660" y="78" class="small t-muted">built on its own, any time later</text>
+<rect x="660" y="96" width="270" height="34" rx="6" class="box"></rect><text x="795" y="119" class="c mono small">crt0.S program.ld bvs1.h</text>
+<rect x="660" y="142" width="150" height="34" rx="6" class="box"></rect><text x="735" y="165" class="c mono small">hello.c</text>
+<text x="826" y="165" class="small">or your own</text>
+<rect x="944" y="101" width="92" height="26" rx="13" class="idle-solid"></rect><text x="990" y="119" class="c small white">provided</text>
+<rect x="944" y="147" width="92" height="26" rx="13" class="cpu-solid"></rect><text x="990" y="165" class="c small white">you write</text>
+<line x1="735" y1="182" x2="735" y2="226" class="line" marker-end="url(#ah)"></line>
+<text x="747" y="210" class="small t-muted">gcc, ld, tape builder</text>
+<rect x="660" y="232" width="150" height="34" rx="6" class="box"></rect><text x="735" y="255" class="c mono small">tape.img</text>
+<text x="826" y="255" class="small t-muted">hello, with a header</text>
+<line x1="545" y1="170" x2="635" y2="170" class="line-bad dashed"></line>
+<text x="590" y="158" class="c small t-bad">no common</text>
+<text x="590" y="194" class="c small t-bad">link</text>
+<text x="660" y="346" class="mono small">crt0.S</text><text x="790" y="346" class="small">start-up code</text>
+<text x="660" y="370" class="mono small">program.ld</text><text x="790" y="370" class="small">linker script</text>
+<text x="660" y="394" class="mono small">bvs1.h</text><text x="790" y="394" class="small">write, exit, print as system calls</text>
+<text x="660" y="418" class="small">tape builder</text><text x="790" y="418" class="small">header before the program, onto the tape</text>
+<g class="fragment">
+<rect x="150" y="444" width="880" height="96" rx="12" class="cpu"></rect>
+<text x="590" y="482" class="c big">At run time, the only connection is a trap:</text>
+<text x="590" y="518" class="c mono">hello runs ecall  →  the OS's trap handler runs</text>
+<text x="590" y="574" class="c small t-muted">The program cannot call any OS function by name; the OS cannot be rebuilt for each program.</text>
+</g>
+</svg>
+</div>
+<p>The OS on the left is your CP2 OS. The program on the right is compiled from its own C file together with three provided parts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 81%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>crt0.S</code></td>
+<td>start-up code: calls <code>main()</code>, then the <code>exit</code> system call with its return value</td>
+</tr>
+<tr class="even">
+<td><code>program.ld</code></td>
+<td>linker script: fixes where the program lies in memory</td>
+</tr>
+<tr class="odd">
+<td><code>bvs1.h</code></td>
+<td><code>write</code>, <code>exit</code> and <code>print</code> as system calls</td>
+</tr>
+<tr class="even">
+<td>tape builder</td>
+<td>puts a header in front of the program and appends it to the tape</td>
+</tr>
+</tbody>
+</table>
+<p><code>crt0.S</code> and <code>program.ld</code> play the same roles as <code>start.S</code> and <code>linker.ld</code> in your OS build since Lecture 2:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 29%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Your OS</th>
+<th>A tape program</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>start-up code</td>
+<td><code>start.S</code>: <code>la sp, _stack_top</code>, <code>call main</code>, then loop forever</td>
+<td><code>crt0.S</code>: <code>call main</code>, <code>li a7, 0</code>, <code>ecall</code></td>
+</tr>
+<tr class="even">
+<td>linker script</td>
+<td><code>linker.ld</code>: <code>ORIGIN = 0x80000000</code></td>
+<td><code>program.ld</code>: <code>ORIGIN = 0x80400000</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both differences follow from “the program runs as a process”. <code>crt0.S</code> sets no stack pointer, because the OS gives every process its stack, and after <code>main()</code> it ends the process with the <code>exit</code> system call instead of looping forever. <code>program.ld</code> cannot use <code>0x80000000</code>, because the kernel is there; tape programs go to <code>0x80400000</code>, the <strong>load region</strong>, a free part of RAM (more below).</p>
+<p>The two builds can happen at different times, on different days, by different people. The program cannot call any OS function by name, and the OS cannot be rebuilt for each program. At run time, the only connection between them is a trap.</p>
+</section>
+<section id="it-cannot-call-the-os-by-name" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="it-cannot-call-the-os-by-name"><span class="header-section-number">9.2.2</span> It cannot call the OS by name</h3>
+<p>The OS has a function <code>uart_puts()</code> that writes a string to the console. A tape program that tries to use it fails at the link step:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> uart_puts<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>s<span class="op">);</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    uart_puts<span class="op">(</span><span class="st">"Hello BVS1</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>ld: in function `main':
+undefined reference to `uart_puts'</code></pre>
+<p>The declaration in the first line only promises that a function of this name exists somewhere. The linker must find its definition and write its address into the <code>call</code> instruction in <code>main</code>. But the program build links only <code>crt0.S</code>, the program’s own C file and <code>program.ld</code>; no object file of the kernel takes part. The symbol has no address, and the linker refuses.</p>
+<p>Would the address of <code>uart_puts</code> in today’s kernel help? You could read it with <code>nm</code> and force it into the link, for example with <code>-Wl,--defsym=uart_puts=0x8000016a</code>. In our system such a program even runs and prints its line: our processes run in machine mode, like the OS, and nothing stops the jump into kernel code. But it works by accident. The address belongs to one particular build of the OS and stays only as long as nothing linked before <code>uart.c</code> changes; nothing in the program or on the tape records that it depends on it; and the OS neither sees nor checks the call. A program that is built separately needs a way into the OS that does not depend on any address in the kernel.</p>
+</section>
+<section id="the-only-way-in-ecall" class="level3" data-number="9.2.3">
+<h3 data-number="9.2.3" class="anchored" data-anchor-id="the-only-way-in-ecall"><span class="header-section-number">9.2.3</span> The only way in: <code>ecall</code></h3>
+<p>That way exists since Lecture 5. A <strong>system call</strong> is a request to the OS made with <code>ecall</code>: the number in <code>a7</code> selects the service, <code>a0</code> and <code>a1</code> carry the arguments, and the OS may return a result in <code>a0</code>. In Lecture 5 the system calls were a mechanism inside the kernel’s own build. Now they become an <strong>interface</strong>: the number in <code>a7</code> replaces the address of a kernel function.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>a7</code></th>
+<th>Service</th>
+<th>Arguments</th>
+<th>Result in <code>a0</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td><code>exit</code></td>
+<td><code>a0</code>: status</td>
+<td>does not return</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>write</code></td>
+<td><code>a0</code>: buffer, <code>a1</code>: length</td>
+<td>bytes written</td>
+</tr>
+</tbody>
+</table>
+<p>The provided <code>bvs1.h</code> contains the program’s side of this contract. Its wrapper puts the number and the arguments into the right registers and executes <code>ecall</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">long</span> bvs1_syscall2<span class="op">(</span><span class="dt">long</span> number<span class="op">,</span> <span class="dt">long</span> arg0<span class="op">,</span> <span class="dt">long</span> arg1<span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">register</span> <span class="dt">long</span> a0 __asm__<span class="op">(</span><span class="st">"a0"</span><span class="op">)</span> <span class="op">=</span> arg0<span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">register</span> <span class="dt">long</span> a1 __asm__<span class="op">(</span><span class="st">"a1"</span><span class="op">)</span> <span class="op">=</span> arg1<span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">register</span> <span class="dt">long</span> a7 __asm__<span class="op">(</span><span class="st">"a7"</span><span class="op">)</span> <span class="op">=</span> number<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    __asm__ <span class="dt">volatile</span> <span class="op">(</span><span class="st">"ecall"</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>                      <span class="op">:</span> <span class="st">"+r"</span><span class="op">(</span>a0<span class="op">)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                      <span class="op">:</span> <span class="st">"r"</span><span class="op">(</span>a1<span class="op">),</span> <span class="st">"r"</span><span class="op">(</span>a7<span class="op">)</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                      <span class="op">:</span> <span class="st">"memory"</span><span class="op">);</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a0<span class="op">;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>write()</code>, <code>exit()</code> and <code>print()</code> are <code>static inline</code> functions built on this wrapper. They are compiled into the program; their only way out of it is <code>ecall</code>.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz calm" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="506" viewbox="0 0 1180 506" xmlns="http://www.w3.org/2000/svg" role="img">
+<style>svg.viz.calm text.mono { font-size: 16px; }</style>
+<rect x="20" y="14" width="640" height="78" rx="8" class="pa"></rect>
+<text x="36" y="42" class="small t-muted">hello.c: the program</text>
+<text x="36" y="74" class="mono">print("Hello BVS1\n");</text>
+<rect x="548" y="24" width="96" height="26" rx="13" class="cpu-solid"></rect><text x="596" y="42" class="c small white">you write</text>
+<line x1="340" y1="92" x2="340" y2="124" class="line" marker-end="url(#ah)"></line><text x="352" y="114" class="small t-muted">function call</text>
+<rect x="20" y="126" width="640" height="88" rx="8" class="pa"></rect>
+<text x="36" y="152" class="small t-muted">bvs1.h: the system-call wrapper, inside the program</text>
+<text x="36" y="186" class="mono">a7 = 2;  a0 = buf;  a1 = len;  ecall</text>
+<text x="400" y="186" class="small t-muted">(here len = 11)</text>
+<rect x="548" y="136" width="96" height="26" rx="13" class="idle-solid"></rect><text x="596" y="154" class="c small white">provided</text>
+<line x1="340" y1="214" x2="340" y2="248" class="line-os" marker-end="url(#ah-os)"></line><text x="352" y="238" class="small t-os">trap: into the OS</text>
+<rect x="20" y="250" width="640" height="112" rx="8" class="os"></rect>
+<text x="36" y="276" class="small t-muted">your trap handler, ecall branch: write is new for CP3</text>
+<text x="36" y="308" class="mono">a7 == 2: send a1 bytes from a0 to the UART</text>
+<text x="36" y="338" class="mono">a0 = bytes sent;  return the same frame</text>
+<rect x="548" y="260" width="96" height="26" rx="13" class="cpu-solid"></rect><text x="596" y="278" class="c small white">you write</text>
+<line x1="340" y1="362" x2="340" y2="396" class="line-pa" marker-end="url(#ah-pa)"></line><text x="352" y="386" class="small t-pa">mret: back after the ecall</text>
+<rect x="20" y="398" width="640" height="52" rx="8" class="pa"></rect>
+<text x="36" y="430" class="small">hello continues with the instruction after its ecall</text>
+<text x="700" y="40" class="big">The contract: numbers, not names</text>
+<text x="700" y="80" class="small" font-weight="600">a7</text><text x="740" y="80" class="small" font-weight="600">service</text><text x="830" y="80" class="small" font-weight="600">arguments</text><text x="990" y="80" class="small" font-weight="600">result in a0</text>
+<line x1="700" y1="88" x2="1160" y2="88" class="line-thin"></line>
+<text x="700" y="112" class="mono">0</text><text x="740" y="112" class="mono">exit</text><text x="830" y="112" class="small">a0: status</text><text x="990" y="112" class="small">does not return</text>
+<text x="700" y="140" class="mono">2</text><text x="740" y="140" class="mono">write</text><text x="830" y="140" class="small">a0: buf, a1: len</text><text x="990" y="140" class="small">bytes sent</text>
+<rect x="690" y="200" width="470" height="96" rx="12" class="cpu"></rect>
+<text x="925" y="240" class="c big">The program picks an OS service</text>
+<text x="925" y="274" class="c big">by its number in a7, not by its address.</text>
+<text x="925" y="330" class="c small t-muted">Since Lecture 5 a system call was one way into the OS;</text>
+<text x="925" y="354" class="c small t-muted">now it is the only one.</text>
+</svg>
+</div>
+<p>When <code>hello</code> calls <code>print("Hello BVS1\n")</code>, the CPU executes <code>ecall</code> with <code>a7 = 2</code>, <code>a0</code> pointing to the string and <code>a1 = 11</code>. The trap path of Lecture 5 takes over: the CPU enters <code>trap_entry</code>, which saves the program’s registers into its frame, and your handler’s <code>ecall</code> branch looks at <code>a7</code>. For <code>write</code>, it copies 11 bytes to the UART, puts 11 into the frame’s <code>a0</code> and returns the same frame; <code>mret</code> continues <code>hello</code> after its <code>ecall</code>, and <code>print()</code> returns 11.</p>
+<p><code>exit</code> your CP2 handler already has. <code>write</code> is new: it is the first system call that a program needs to be useful, and you add it to your handler for Checkpoint 3. The number 1, <code>yield</code> in Lecture 5, is not part of this interface: our tape programs are preempted by the timer and never need to yield.</p>
+</section>
+<section id="diagnose-it-on-linux-system-calls" class="level3" data-number="9.2.4">
+<h3 data-number="9.2.4" class="anchored" data-anchor-id="diagnose-it-on-linux-system-calls"><span class="header-section-number">9.2.4</span> Diagnose it on Linux: system calls</h3>
+<p>Linux programs are built separately from the Linux kernel, too, and they reach it the same way. <code>strace</code> shows every system call a program makes. For a host version of <code>hello</code>, built and run on Ubuntu:</p>
+<pre class="text"><code>$ gcc -O2 host/hello-host.c -o hello-host
+$ strace -e trace=write,exit_group ./hello-host &gt; /dev/null
+write(1, "Hello BVS1\n", 11)            = 11
+exit_group(0)                           = ?
++++ exited with 0 +++</code></pre>
+<p>These are our two system calls. Linux’s <code>write</code> has one argument more than ours: the first one, <code>1</code>, selects the <strong>file descriptor</strong>, here standard output. Our OS has only one output, the UART, so our <code>write</code> needs no such argument. <code>strace</code> without the filter shows many more system calls before <code>main()</code> runs; Exercise 8, Task 6 lets you look at them. Exercise 8 also has untested hints for the corresponding tools on macOS and Windows.</p>
+<p>The terminal of the lecture replays these runs: click a button or type a command (<code>help</code> lists the recorded ones). <code>strace all</code> shows the whole cascade of system calls before <code>main()</code>.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure deck-widget"><div class="w-fit"><div class="w-inner">
+<style>
+.deck-widget .term { background: #1e2a2d; color: #e8eef0; font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 15px; line-height: 1.35; border-radius: 8px; padding: 10px 14px; height: 400px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; text-align: left; }
+.deck-widget .term .p { color: #eb811b; }
+.deck-widget .term .cmd { color: #ffffff; font-weight: 600; }
+.deck-widget .term .note { color: #9fb3b8; font-style: italic; }
+.deck-widget .term input { background: transparent; border: none; outline: none; color: #ffffff; font: inherit; font-weight: 600; width: 90%; }
+</style>
+<div class="term" id="term"><div id="term-out"></div><span class="p">$ </span><input id="term-in" type="text" spellcheck="false" autocomplete="off" aria-label="command"></div>
+<div class="widget-controls" id="term-btns"></div>
+<script>
+(function () {
+  var REC = {"ls host": "count-host.c\nhello-host.c\n", "cat host/hello-host.c": "#include <stdio.h>\n\n/* Host version of hello for the Linux diagnosis (Lecture 9, Exercise 8,\n   Task 6): an ordinary Linux program, built with the VM's gcc, not for\n   the RV64 target. strace shows the system calls behind puts(). */\n\nint main(void)\n{\n    puts(\"Hello BVS1\");\n    return 0;\n}\n", "gcc -O2 host/hello-host.c -o hello-host": "", "./hello-host": "Hello BVS1\n", "strace -e trace=write,exit_group ./hello-host > /dev/null": "write(1, \"Hello BVS1\\n\", 11)            = 11\nexit_group(0)                           = ?\n+++ exited with 0 +++\n", "strace -c ./hello-host > /dev/null": "% time     seconds  usecs/call     calls    errors syscall\n------ ----------- ----------- --------- --------- ----------------\n  0.00    0.000000           0         1           read\n  0.00    0.000000           0         1           write\n  0.00    0.000000           0         2           close\n  0.00    0.000000           0         3           fstat\n  0.00    0.000000           0         8           mmap\n  0.00    0.000000           0         3           mprotect\n  0.00    0.000000           0         1           munmap\n  0.00    0.000000           0         3           brk\n  0.00    0.000000           0         1         1 ioctl\n  0.00    0.000000           0         2           pread64\n  0.00    0.000000           0         1         1 access\n  0.00    0.000000           0         1           execve\n  0.00    0.000000           0         1           arch_prctl\n  0.00    0.000000           0         1           set_tid_address\n  0.00    0.000000           0         2           openat\n  0.00    0.000000           0         1           set_robust_list\n  0.00    0.000000           0         1           prlimit64\n  0.00    0.000000           0         1           getrandom\n  0.00    0.000000           0         1           rseq\n------ ----------- ----------- --------- --------- ----------------\n100.00    0.000000           0        35         2 total\n", "strace -e trace=execve,openat,mmap ./hello-host > /dev/null": "execve(\"./hello-host\", [\"./hello-host\"], 0x7ffcc85db0b0 /* 251 vars */) = 0\nmmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f0f725cd000\nopenat(AT_FDCWD, \"/etc/ld.so.cache\", O_RDONLY|O_CLOEXEC) = 3\nmmap(NULL, 55688, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f0f725bf000\nopenat(AT_FDCWD, \"/lib/x86_64-linux-gnu/libc.so.6\", O_RDONLY|O_CLOEXEC) = 3\nmmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f0f72200000\nmmap(0x7f0f72228000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x7f0f72228000\nmmap(0x7f0f723b1000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x7f0f723b1000\nmmap(0x7f0f72400000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x7f0f72400000\nmmap(0x7f0f72406000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f0f72406000\nmmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f0f725bc000\n+++ exited with 0 +++\n", "strace ./hello-host > /dev/null": "execve(\"./hello-host\", [\"./hello-host\"], 0x7ffd7d51ac80 /* 251 vars */) = 0\nbrk(NULL)                               = 0x5585bc7fc000\nmmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f495c3b3000\naccess(\"/etc/ld.so.preload\", R_OK)      = -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/etc/ld.so.cache\", O_RDONLY|O_CLOEXEC) = 3\nfstat(3, {st_mode=S_IFREG|0644, st_size=55688, ...}) = 0\nmmap(NULL, 55688, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f495c3a5000\nclose(3)                                = 0\nopenat(AT_FDCWD, \"/lib/x86_64-linux-gnu/libc.so.6\", O_RDONLY|O_CLOEXEC) = 3\nread(3, \"\\177ELF\\2\\1\\1\\3\\0\\0\\0\\0\\0\\0\\0\\0\\3\\0>\\0\\1\\0\\0\\0\\220\\243\\2\\0\\0\\0\\0\\0\"..., 832) = 832\npread64(3, \"\\6\\0\\0\\0\\4\\0\\0\\0@\\0\\0\\0\\0\\0\\0\\0@\\0\\0\\0\\0\\0\\0\\0@\\0\\0\\0\\0\\0\\0\\0\"..., 784, 64) = 784\nfstat(3, {st_mode=S_IFREG|0755, st_size=2129424, ...}) = 0\npread64(3, \"\\6\\0\\0\\0\\4\\0\\0\\0@\\0\\0\\0\\0\\0\\0\\0@\\0\\0\\0\\0\\0\\0\\0@\\0\\0\\0\\0\\0\\0\\0\"..., 784, 64) = 784\nmmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f495c000000\nmmap(0x7f495c028000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x7f495c028000\nmmap(0x7f495c1b1000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x7f495c1b1000\nmmap(0x7f495c200000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x7f495c200000\nmmap(0x7f495c206000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f495c206000\nclose(3)                                = 0\nmmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f495c3a2000\narch_prctl(ARCH_SET_FS, 0x7f495c3a2740) = 0\nset_tid_address(0x7f495c3a2a10)         = 488\nset_robust_list(0x7f495c3a2a20, 24)     = 0\nrseq(0x7f495c3a3060, 0x20, 0, 0x53053053) = 0\nmprotect(0x7f495c200000, 16384, PROT_READ) = 0\nmprotect(0x55858ba02000, 4096, PROT_READ) = 0\nmprotect(0x7f495c3f3000, 8192, PROT_READ) = 0\nprlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0\nmunmap(0x7f495c3a5000, 55688)           = 0\nfstat(1, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0\nioctl(1, TCGETS, 0x7ffe0af9ef60)        = -1 ENOTTY (Inappropriate ioctl for device)\ngetrandom(\"\\xab\\x9f\\xe7\\x7d\\xef\\xf8\\x50\\x3d\", 8, GRND_NONBLOCK) = 8\nbrk(NULL)                               = 0x5585bc7fc000\nbrk(0x5585bc81d000)                     = 0x5585bc81d000\nwrite(1, \"Hello BVS1\\n\", 11)            = 11\nexit_group(0)                           = ?\n+++ exited with 0 +++\n", "man strace": "STRACE(1)                    General Commands Manual                   STRACE(1)\n\nNAME\n       strace - trace system calls and signals\n\nSYNOPSIS\n       strace [-ACdffhikqqrtttTvVwxxyyYzZ] [-a column] [-b execve] [-e expr]...\n       [...]\n\nDESCRIPTION\n       In  the  simplest  case strace runs the specified command until it exits.\n       It intercepts and records the system calls which are called by a  process\n       and the signals which are received by a process.  The name of each system\n       call, its arguments and its return value are printed on standard error or\n       to the file specified with the -o option.\n(first lines only; in your VM: man strace shows all, q quits)\n", "man 2 write": "write(2)                       System Calls Manual                      write(2)\n\nNAME\n       write - write to a file descriptor\n\nLIBRARY\n       Standard C library (libc, -lc)\n\nSYNOPSIS\n       #include <unistd.h>\n\n       ssize_t write(int fd, const void buf[.count], size_t count);\n\nDESCRIPTION\n       write()  writes  up to count bytes from the buffer starting at buf to the\n       file referred to by the file descriptor fd.\n(first lines only; in your VM: man 2 write shows all, q quits)\n"};
+  var out = document.getElementById("term-out"), inp = document.getElementById("term-in"), box = document.getElementById("term");
+  var btns = document.getElementById("term-btns");
+  if (!out) return;
+  var built = false, hist = [], hpos = 0, busy = false;
+  var printing = /print-pdf/i.test(window.location.search);
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function add(html) { out.insertAdjacentHTML("beforeend", html); box.scrollTop = box.scrollHeight; }
+  function norm(c) { return c.trim().replace(/\s+/g, " "); }
+  function run(c) {
+    c = norm(c);
+    add('<span class="p">$ </span><span class="cmd">' + esc(c) + '</span>\n');
+    if (c === "") return;
+    hist.push(c); hpos = hist.length;
+    if (c === "clear") { out.innerHTML = ""; return; }
+    if (c === "help") { add('<span class="note">recorded commands:\n' + Object.keys(REC).map(esc).join("\n") + '\nclear</span>\n'); return; }
+    if (REC.hasOwnProperty(c)) {
+      if (c.indexOf("hello-host") !== -1 && c.indexOf("gcc") !== 0 && c.indexOf("host/hello-host.c") === -1 && !built) {
+        add(esc("bash: ./hello-host: No such file or directory") + "\n"); return;
+      }
+      if (c.indexOf("gcc") === 0) built = true;
+      add(esc(REC[c]));
+      return;
+    }
+    add('<span class="note">not recorded for this slide (type help). Try it in your VM.</span>\n');
+  }
+  function typeAndRun(c) {
+    if (busy) return; busy = true; inp.value = ""; var i = 0;
+    (function step() {
+      if (i < c.length) { inp.value += c[i++]; setTimeout(step, 18); }
+      else { setTimeout(function () { inp.value = ""; run(c); busy = false; inp.focus(); }, 150); }
+    })();
+  }
+  inp.addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Enter") { var c = inp.value; inp.value = ""; run(c); }
+    else if (e.key === "ArrowUp" && hpos > 0) { inp.value = hist[--hpos]; e.preventDefault(); }
+    else if (e.key === "ArrowDown") { hpos = Math.min(hist.length, hpos + 1); inp.value = hist[hpos] || ""; e.preventDefault(); }
+  });
+  ["keyup", "keypress"].forEach(function (ev) { inp.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+  box.addEventListener("click", function () { inp.focus(); });
+  [["cat", "cat host/hello-host.c"], ["gcc", "gcc -O2 host/hello-host.c -o hello-host"], ["run", "./hello-host"],
+   ["strace write", "strace -e trace=write,exit_group ./hello-host > /dev/null"], ["strace -c", "strace -c ./hello-host > /dev/null"],
+   ["strace all", "strace ./hello-host > /dev/null"], ["man strace", "man strace"], ["man 2 write", "man 2 write"], ["clear", "clear"]].forEach(function (b) {
+    var e = document.createElement("button"); e.className = "bvs-btn"; e.textContent = b[0];
+    e.onclick = function () { typeAndRun(b[1]); }; btns.appendChild(e);
+  });
+  if (printing) {
+    ["gcc -O2 host/hello-host.c -o hello-host", "strace -e trace=write,exit_group ./hello-host > /dev/null"].forEach(run);
+  }
+})();
+</script>
+</div></div></div>
+</section>
+</section>
+<section id="the-image-on-the-tape-and-its-builder" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="the-image-on-the-tape-and-its-builder"><span class="header-section-number">9.3</span> The image on the tape and its builder</h2>
+<section id="what-must-be-in-memory" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="what-must-be-in-memory"><span class="header-section-number">9.3.1</span> What must be in memory?</h3>
+<p>The second test program, <code>count</code>, has data of all three kinds you met in Lecture 4:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">char</span> label<span class="op">[]</span> <span class="op">=</span> <span class="st">"count:"</span><span class="op">;</span>   <span class="co">/* .rodata */</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> status <span class="op">=</span> <span class="dv">7</span><span class="op">;</span>                  <span class="co">/* .data   */</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">unsigned</span> <span class="dt">long</span> hits<span class="op">[</span><span class="dv">4</span><span class="op">];</span>           <span class="co">/* .bss    */</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>count</code> increments the four counters 400,000 times in turn, prints them and exits with <code>status</code>. If the counters did not start at zero, it sets <code>status</code> to 1, so its exit status tells whether its bss was zero.</p>
+<p>When <code>count</code> starts, its instructions (<code>.text</code>), its constants (<code>.rodata</code>) and its initialized variables (<code>.data</code>) must be in memory with exactly the bytes the compiler produced. The <code>.bss</code> must be in memory too, but its content is known without any file: C promises that <code>hits</code> starts as zeros. So the <code>.bss</code> needs no bytes on the tape, only its size. <code>readelf</code> shows both numbers for the linked program:</p>
+<pre class="text"><code>$ riscv64-unknown-elf-readelf -l count.elf
+...
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  LOAD           0x0000000000001000 0x0000000080400000 0x0000000080400000
+                 0x0000000000000138 0x0000000000000158  RWE    0x1000</code></pre>
+<p>The <strong>file size</strong> is <code>0x138</code> = 312 bytes: everything that must be copied. The <strong>memory size</strong> is <code>0x158</code> = 344 bytes: everything the program occupies in memory. The difference, 32 bytes, is the <code>.bss</code>: four counters of 8 bytes.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>On the tape?</th>
+<th>In memory at the start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.text</code>, <code>.rodata</code>, <code>.data</code></td>
+<td>yes</td>
+<td>the bytes from the tape</td>
+</tr>
+<tr class="even">
+<td><code>.bss</code></td>
+<td>no, only its size</td>
+<td>zeros</td>
+</tr>
+</tbody>
+</table>
+<p>The tape therefore holds a <strong>static initial image</strong> of the program: everything but the <code>.bss</code>, which is only a size.</p>
+</section>
+<section id="linked-for-one-fixed-address" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="linked-for-one-fixed-address"><span class="header-section-number">9.3.2</span> Linked for one fixed address</h3>
+<p>The program cannot know where the OS will put it, so the two must agree in advance. <code>program.ld</code> links every tape program for the start of the load region, a part of RAM that the OS keeps free for loaded programs:</p>
+<pre class="text"><code>0x80000000   kernel: OS, process table, stacks
+0x80400000   load region, 1 MiB: one loaded program at a time
+0x84000000   tape image</code></pre>
+<p>The linker computes every address in the program for <code>0x80400000</code>. The code does not store most of them: jumps such as <code>jal</code> and the access to the string go relative to the <code>pc</code> (<code>auipc</code>), so <code>hello</code> itself would even survive a move. But an address that a program keeps as a value is absolute. A table of message pointers shows it, built with the same flags as <code>hello</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>messages<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span> <span class="st">"Hello BVS1</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="st">"Bye</span><span class="sc">\n</span><span class="st">"</span> <span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>$ riscv64-unknown-elf-objdump -s -j .rodata messages.elf
+...
+ 80400040 48656c6c 6f204256 53310a00 00000000  Hello BVS1......
+ 80400050 4279650a 00000000 40004080 00000000  Bye.....@.@.....
+ 80400060 50004080 00000000                    P.@.....</code></pre>
+<p>From <code>0x80400058</code> on, the table holds <code>0x80400040</code> and <code>0x80400050</code>, little-endian: the addresses of the two strings. Copied anywhere else, the table would still point into <code>0x80400000</code>. Our image carries no information about which of its bytes are such addresses, so the loader cannot correct them. The image format therefore makes a contract: <code>load_addr</code> says where the image must lie, and the loader puts it exactly there or refuses it. <code>crt0.S</code> comes first in the link, so the program’s <strong>entry point</strong>, its first instruction, is at <code>0x80400000</code>:</p>
+<pre class="text"><code>80400000 &lt;_start&gt;:
+    jal     8040000c &lt;main&gt;
+    li      a7,0
+    ecall</code></pre>
+<p><code>_start</code> calls <code>main()</code>, then makes the <code>exit</code> system call with <code>main</code>’s return value in <code>a0</code>: a program that returns from <code>main()</code> ends like one that calls <code>exit()</code>. It returns to nobody; least of all to the kernel’s <code>main()</code>, which never gets control back.</p>
+<p><code>crt0.S</code> does not set a stack pointer. The program’s stack comes from the OS: <code>process_create()</code> gives every process a stack and puts its top into the new frame’s <code>sp</code>, as it did for the spinners.</p>
+</section>
+<section id="the-header-what-the-image-says-about-itself" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="the-header-what-the-image-says-about-itself"><span class="header-section-number">9.3.3</span> The header: what the image says about itself</h3>
+<p>The ELF file contains all of this and much more: symbols, section names, debug information. Our loader does not read ELF. On the tape, each program is stored as its bytes to copy, preceded by a small <strong>image header</strong>, in which the image says what it is:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>The header answers</th>
+<th>Field</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is this a program at all, or garbage?</td>
+<td><code>magic</code> = <code>"BVS1"</code></td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>What is its name?</td>
+<td><code>name</code></td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>For which address was it linked?</td>
+<td><code>load_addr</code></td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Where does it start?</td>
+<td><code>entry_offset</code></td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>How many bytes of it follow on the tape?</td>
+<td><code>file_size</code></td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>How large is its <code>.bss</code>?</td>
+<td><code>bss_size</code></td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>In C, the provided <code>image.h</code> declares it like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> image_header <span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> magic<span class="op">[</span><span class="dv">4</span><span class="op">];</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> name<span class="op">[</span>IMAGE_NAME_LEN<span class="op">];</span>      <span class="co">/* 16, zero-padded */</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint32_t</span> padding<span class="op">;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint64_t</span> load_addr<span class="op">;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint64_t</span> entry_offset<span class="op">;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint64_t</span> file_size<span class="op">;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">uint64_t</span> bss_size<span class="op">;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The 4 bytes of padding after the name align the 8-byte fields, so the header has 4 + 16 + 4 + 4 × 8 = 56 bytes. All numbers are little-endian, as everything on RV64. The <code>file_size</code> bytes of the program follow directly; then the next header. A header whose magic is all zero marks the end of the tape.</p>
+<p><code>entry_offset</code> is relative to <code>load_addr</code>: the first instruction is at <code>load_addr + entry_offset</code>. For our programs it is always 0, because <code>program.ld</code> puts <code>_start</code> first. The field still exists, because nothing in the format requires that, and the loader must check it.</p>
+</section>
+<section id="the-tape-in-bytes" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="the-tape-in-bytes"><span class="header-section-number">9.3.4</span> The tape in bytes</h3>
+<p>With the default build, the tape holds <code>hello</code> and <code>count</code>. Its first bytes, as <code>xxd</code> shows them:</p>
+<pre class="text"><code>00000000: 4256 5331 6865 6c6c 6f00 0000 0000 0000  BVS1hello.......
+00000010: 0000 0000 0000 0000 0000 4080 0000 0000  ..........@.....
+00000020: 0000 0000 0000 0000 4800 0000 0000 0000  ........H.......
+00000030: 0000 0000 0000 0000 ef00 c000 8148 7300  .............Hs.</code></pre>
+<p>Bytes 0 to 3 are the magic, bytes 4 to 19 the name <code>hello</code> with zeros. After 4 bytes of padding, bytes 24 to 31 hold <code>load_addr</code>: read little-endian, <code>00 00 40 80 00 00 00 00</code> is <code>0x80400000</code>. <code>entry_offset</code> at byte 32 is 0, <code>file_size</code> at byte 40 is <code>0x48</code> = 72, and <code>bss_size</code> at byte 48 is 0: <code>hello</code> has no bss. At byte 56 the program begins, and its first four bytes, <code>ef 00 c0 00</code>, are the word <code>0x00c000ef</code>, the <code>jal</code> to <code>main</code> at <code>0x80400000</code>. The loader copies byte 56 of the tape to <code>0x80400000</code>; in general, a byte of <code>hello</code> at tape offset <em>t</em> lands at <code>0x80400000 + (t - 56)</code>. The string <code>"Hello BVS1\n"</code> at tape offset 112 therefore lies at <code>0x80400038</code> in memory, the address of <code>.rodata</code>.</p>
+<p><code>hello</code> ends at offset 127; at offset 128 the header of <code>count</code> begins, with <code>file_size</code> <code>0x138</code> = 312 and <code>bss_size</code> <code>0x20</code> = 32. Exercise 8, Task 1 has you decode them yourself.</p>
+<p>Click a byte or a field: the panel shows what it means, and for numbers the bytes read backwards.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure deck-widget"><div class="w-fit"><div class="w-inner">
+<style>
+.deck-widget .hexwrap { display: flex; gap: 26px; align-items: flex-start; }
+.deck-widget .hexview { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 19px; line-height: 1.6; }
+.deck-widget .hexview .row { white-space: nowrap; }
+.deck-widget .hexview .off { color: #6c7a7d; margin-right: 10px; }
+.deck-widget .hexview .b { display: inline-block; width: 1.55em; text-align: center; cursor: pointer; border-radius: 3px; }
+.deck-widget .hexview .b.g4 { margin-right: 0.45em; }
+.deck-widget .hexview .b.hl { background: #eb811b; color: #fff; }
+.deck-widget .hexview .b.hdr { color: #23373b; }
+.deck-widget .hexview .b.con { color: #2f6db5; }
+.deck-widget .hexpanel { width: 380px; font-size: 19px; line-height: 1.45; }
+.deck-widget .hexpanel .f { font-weight: 600; font-size: 22px; }
+.deck-widget .hexpanel .v { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 17px; }
+.deck-widget .hexpanel .n { color: #6c7a7d; font-size: 16px; }
+</style>
+<div class="hexwrap">
+  <div class="hexview" id="tx-view"></div>
+  <div class="hexpanel" id="tx-panel"></div>
+</div>
+<div class="widget-controls" id="tx-btns"></div>
+<script>
+(function () {
+  var HEX = "4256533168656c6c6f0000000000000000000000000000000000408000000000000000000000000048000000000000000000000000000000ef00c00081487300000001a0970600009386c602b687be8503c71700850765ff958d8505170500001305450189487300000001458280000048656c6c6f20425653310a000000000042565331636f756e740000000000000000000000000000000000408000000000000000000000000038010000000000002000000000000000ef00800281487300";
+  var B = [];
+  for (var i = 0; i < HEX.length; i += 2) B.push(parseInt(HEX.substr(i, 2), 16));
+  var F = [
+    ["magic", 0, 4, "ascii", "is it a program? hello's header starts here"],
+    ["name", 4, 16, "ascii", "zero-padded to 16 bytes"],
+    ["padding", 20, 4, "hex", "aligns the 8-byte fields; always 0"],
+    ["load_addr", 24, 8, "le", "where the program was linked to run"],
+    ["entry_offset", 32, 8, "le", "first instruction, relative to load_addr"],
+    ["file_size", 40, 8, "le", "bytes of program after this header"],
+    ["bss_size", 48, 8, "le", "bytes to set to zero after them"],
+    ["first instruction", 56, 4, "insn", "objdump: 80400000: 00c000ef  jal 8040000c &lt;main&gt;"],
+    ["hello's code", 60, 52, "skip", "rest of .text, then 2 bytes of padding; copied unchanged to 0x80400004 and on (tape offset - 56 + 0x80400000)"],
+    ["\"Hello BVS1\\n\"", 112, 12, "ascii", "the string, part of .rodata; in memory at 0x80400038"],
+    ["padding to 8 bytes", 124, 4, "hex", "the program build pads each section"],
+    ["count: magic", 128, 4, "ascii", "the next header"],
+    ["count: name", 132, 16, "ascii", ""],
+    ["count: padding", 148, 4, "hex", ""],
+    ["count: load_addr", 152, 8, "le", ""],
+    ["count: entry_offset", 160, 8, "le", ""],
+    ["count: file_size", 168, 8, "le", ""],
+    ["count: bss_size", 176, 8, "le", ""],
+    ["count's program", 184, 8, "skip", "312 bytes follow; the tape has 552 bytes in all"]
+  ];
+  var view = document.getElementById("tx-view");
+  var panel = document.getElementById("tx-panel");
+  var btns = document.getElementById("tx-btns");
+  if (!view) return;
+  function h2(n) { return (n < 16 ? "0" : "") + n.toString(16); }
+  function field(off) {
+    for (var k = 0; k < F.length; k++) if (off >= F[k][1] && off < F[k][1] + F[k][2]) return k;
+    return -1;
+  }
+  var cells = [];
+  for (var r = 0; r < B.length; r += 16) {
+    var row = document.createElement("div"); row.className = "row";
+    var o = document.createElement("span"); o.className = "off";
+    o.textContent = ("0000000" + r.toString(16)).slice(-8) + ":"; row.appendChild(o);
+    for (var c = 0; c < 16 && r + c < B.length; c++) {
+      var s = document.createElement("span");
+      var off = r + c, fk = field(off);
+      s.className = "b" + (c % 4 === 3 ? " g4" : "") + ((off < 56 || (off >= 128 && off < 184)) ? " hdr" : " con");
+      s.textContent = h2(B[off]);
+      (function (k) { s.onclick = function () { show(k); }; })(fk);
+      cells.push(s); row.appendChild(s);
+    }
+    view.appendChild(row);
+  }
+  function decode(f) {
+    var bs = B.slice(f[1], f[1] + f[2]);
+    var raw = bs.map(h2).join(" ");
+    if (f[3] === "le") {
+      var v = 0n; for (var i = bs.length - 1; i >= 0; i--) v = (v << 8n) | BigInt(bs[i]);
+      return raw + "<br>little-endian: lowest byte first, so read backwards:<br>" + bs.slice().reverse().map(h2).join(" ") + "<br>= 0x" + v.toString(16) + " = " + v.toString(10);
+    }
+    if (f[3] === "ascii") return raw + "<br>ASCII: \"" + bs.map(function (b) { return b >= 32 && b < 127 ? String.fromCharCode(b) : (b === 10 ? "\\n" : (b === 0 ? "" : ".")); }).join("") + "\"";
+    if (f[3] === "insn") return raw + "<br>word: 0x" + bs.slice().reverse().map(h2).join("");
+    if (f[3] === "skip") return "(" + f[2] + " bytes shown)";
+    return raw;
+  }
+  function show(k) {
+    cells.forEach(function (c) { c.classList.remove("hl"); });
+    if (k < 0) {
+      panel.innerHTML = '<div class="f">Click a byte</div><div class="n">or a button: which field is it, and what is its value?</div><div class="n" style="margin-top:12px">hello: header 0x00&ndash;0x37, program 0x38&ndash;0x7f<br>count: header 0x80&ndash;0xb7, program from 0xb8</div>';
+      return;
+    }
+    var f = F[k];
+    for (var i = f[1]; i < f[1] + f[2] && i < cells.length; i++) cells[i].classList.add("hl");
+    panel.innerHTML = '<div class="f">' + f[0] + '</div><div class="n">offset ' + f[1] + ' (0x' + f[1].toString(16) + '), ' + f[2] + ' bytes</div><div class="v" style="margin-top:8px">' + decode(f) + '</div><div class="n" style="margin-top:8px">' + f[4] + '</div>';
+  }
+  [["load_addr", 3], ["file_size", 5], ["bss_size", 6], ["1st instruction", 7], ["string", 9], ["next header", 11], ["count: file_size", 16], ["clear", -1]].forEach(function (b) {
+    var e = document.createElement("button"); e.className = "bvs-btn"; e.textContent = b[0];
+    e.onclick = function () { show(b[1]); }; btns.appendChild(e);
+  });
+  show(-1);
+})();
+</script>
+</div></div></div>
+</section>
+<section id="the-tape-builder" class="level3" data-number="9.3.5">
+<h3 data-number="9.3.5" class="anchored" data-anchor-id="the-tape-builder"><span class="header-section-number">9.3.5</span> The tape builder</h3>
+<p>The tape builder is provided; you do not write any of it. It is a few rules in the Makefile plus a small assembly file, <code>header.S</code>, and it turns each program into a tape entry in six steps:</p>
+<ol type="1">
+<li><strong>Link.</strong> <code>gcc</code> builds <code>hello.elf</code> from <code>crt0.S</code>, <code>hello.c</code> and <code>program.ld</code>, linked for <code>0x80400000</code>. No OS source takes part.</li>
+<li><strong>Strip.</strong> <code>objcopy -O binary</code> writes <code>hello.bin</code>: the bytes of <code>.text</code>, <code>.rodata</code> and <code>.data</code>, exactly as they will lie in memory. For <code>hello</code> these are 72 bytes, the 54 bytes of code and 16 bytes of <code>.rodata</code>, padded to a multiple of 8. The <code>.bss</code> is not in the file.</li>
+<li><strong>Read three symbols.</strong> <code>nm</code> reads three addresses that <code>program.ld</code> and <code>crt0.S</code> define: <code>__load_start</code> (the load address), <code>_start</code> (the entry point) and <code>__load_end</code> (the end including the bss).</li>
+<li><strong>Compute.</strong> Shell arithmetic in the Makefile gives entry offset (<code>_start - __load_start</code>), file size (the size of <code>hello.bin</code>) and bss size (<code>__load_end - __load_start</code> minus the file size). The Makefile prints the result: <code>tape builder: hello load 0x0000000080400000 entry +0 file 72 bss 0</code>.</li>
+<li><strong>Assemble the header.</strong> <code>header.S</code> receives these numbers as preprocessor values; the assembler writes them as the 56-byte header, little-endian. It also refuses a name longer than 16 characters and a program that does not fit into the load region.</li>
+<li><strong>Join.</strong> <code>cat</code> writes the header and <code>hello.bin</code> into one tape entry of 128 bytes.</li>
+</ol>
+<p>Then the tape itself: the entries of all programs in order, followed by 56 zero bytes as the end mark. With <code>hello</code> and <code>count</code> it has 128 + 368 + 56 = 552 bytes:</p>
+<pre class="text"><code>offset  0      56        128    184          496   552
+        |header|hello, 72|header|count, 312  |end  |</code></pre>
+<p>A tape larger than 1 MiB is refused, because the tape driver reads at most 1 MiB. Finally, QEMU’s generic loader device copies <code>tape.img</code> into RAM at <code>0x84000000</code> before the CPU executes its first instruction:</p>
+<pre class="text"><code>qemu-system-riscv64 -machine virt ... \
+    -device loader,file=tape.img,addr=0x84000000,force-raw=on</code></pre>
+<p><code>force-raw=on</code> tells QEMU to copy the file as it is instead of interpreting it as an ELF file.</p>
+<p>To put your own program <code>programs/NAME.c</code> on the tape, you name it in the list of programs: <code>make tape TAPE_PROGRAMS="hello count NAME"</code>.</p>
+<p>Step through the tape builder for <code>hello</code>; the last state lists all eight steps.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure" data-steps="8" data-kind="steps">
+<div class="stepper" data-print-step="8">
+<span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span>
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="516" viewbox="0 0 1180 516" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect x="10" y="10" width="196" height="56" rx="8" class="box"></rect>
+<g data-step="0"><rect x="10" y="10" width="196" height="56" rx="8" class="pa"></rect></g>
+<text x="108" y="34" class="c mono small">hello.elf</text><text x="108" y="56" class="c small t-muted">linked for 0x80400000</text>
+<line x1="210" y1="38" x2="245" y2="38" class="line" marker-end="url(#ah)"></line>
+<rect x="251" y="10" width="196" height="56" rx="8" class="box"></rect>
+<g data-step="1"><rect x="251" y="10" width="196" height="56" rx="8" class="pa"></rect></g>
+<text x="349" y="34" class="c mono small">hello.bin</text><text x="349" y="56" class="c small t-muted">72 bytes, no bss</text>
+<line x1="451" y1="38" x2="486" y2="38" class="line" marker-end="url(#ah)"></line>
+<rect x="492" y="10" width="196" height="56" rx="8" class="box"></rect>
+<g data-step="2 3 4"><rect x="492" y="10" width="196" height="56" rx="8" class="pa"></rect></g>
+<text x="590" y="34" class="c mono small">header</text><text x="590" y="56" class="c small t-muted">56 bytes</text>
+<line x1="692" y1="38" x2="727" y2="38" class="line" marker-end="url(#ah)"></line>
+<rect x="733" y="10" width="196" height="56" rx="8" class="box"></rect>
+<g data-step="5"><rect x="733" y="10" width="196" height="56" rx="8" class="pa"></rect></g>
+<text x="831" y="34" class="c mono small">hello.entry</text><text x="831" y="56" class="c small t-muted">128 bytes</text>
+<line x1="933" y1="38" x2="968" y2="38" class="line" marker-end="url(#ah)"></line>
+<rect x="974" y="10" width="196" height="56" rx="8" class="box"></rect>
+<g data-step="6 7"><rect x="974" y="10" width="196" height="56" rx="8" class="pa"></rect></g>
+<text x="1072" y="34" class="c mono small">tape.img</text><text x="1072" y="56" class="c small t-muted">552 bytes</text>
+<g data-step="0"><text x="10" y="122" class="small t-muted">No bytes for memory yet: hello.elf is a file format with headers, sections, and symbols.</text></g>
+<g data-step="1 2 3"><rect x="10" y="96" width="158" height="40" rx="4" class="pa"></rect><text x="89" y="122" class="c small">hello.bin, 72</text><text x="184" y="122" class="small t-muted">bss 0 here; count's 32 bss bytes would not be in its .bin either</text></g>
+<g data-step="4"><rect x="10" y="96" width="123" height="40" rx="4" class="cpu"></rect><text x="71" y="122" class="c small">header, 56</text><rect x="173" y="96" width="158" height="40" rx="4" class="pa"></rect><text x="252" y="122" class="c small">hello.bin, 72</text></g>
+<g data-step="5"><rect x="10" y="96" width="123" height="40" rx="4" class="cpu"></rect><text x="71" y="122" class="c small">header, 56</text><rect x="133" y="96" width="158" height="40" rx="4" class="pa"></rect><text x="212" y="122" class="c small">hello.bin, 72</text><text x="307" y="122" class="small t-muted">hello.entry: 128 bytes</text></g>
+<g data-from="6">
+<rect x="10" y="96" width="123" height="40" rx="4" class="cpu"></rect><text x="71" y="122" class="c small">hello hdr</text>
+<rect x="133" y="96" width="158" height="40" rx="4" class="pa"></rect><text x="212" y="122" class="c small">hello, 72</text>
+<rect x="291" y="96" width="123" height="40" rx="4" class="cpu"></rect><text x="352" y="122" class="c small">count hdr</text>
+<rect x="414" y="96" width="633" height="40" rx="4" class="pa"></rect><text x="730" y="122" class="c small">count, 312</text>
+<rect x="1047" y="96" width="123" height="40" rx="4" class="idle"></rect><text x="1108" y="122" class="c small">end mark</text>
+<text x="10" y="156" class="small t-muted">0</text><text x="133" y="156" class="c small t-muted">56</text><text x="291" y="156" class="c small t-muted">128</text><text x="414" y="156" class="c small t-muted">184</text><text x="1047" y="156" class="c small t-muted">496</text><text x="1170" y="156" class="r small t-muted">552</text>
+</g>
+<g data-step="0">
+<text x="10" y="200" class="big">1. Link the program alone</text>
+<text x="10" y="230" class="small">crt0.S, hello.c and program.ld. No OS source takes part. Everything is linked for 0x80400000.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">riscv64-unknown-elf-gcc &lt;flags&gt; -T program.ld crt0.S hello.c -o hello.elf</text>
+<text x="10" y="324" class="small t-muted">recorded</text>
+<text x="10" y="348" class="mono small">hello.elf: .text 54 bytes at 0x80400000, .rodata 16 bytes, .data 0, .bss 0</text>
+</g>
+<g data-step="1">
+<text x="10" y="200" class="big">2. Keep only what must be in memory</text>
+<text x="10" y="230" class="small">objcopy writes .text, .rodata and .data as they will lie in memory. The bss is only zeros: not in the file.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">riscv64-unknown-elf-objcopy -O binary hello.elf hello.bin</text>
+<text x="10" y="324" class="small t-muted">recorded</text>
+<text x="10" y="348" class="mono small">hello.bin: 72 bytes (54 + 16, each section padded to a multiple of 8)</text>
+</g>
+<g data-step="2">
+<text x="10" y="200" class="big">3. Read three symbols</text>
+<text x="10" y="230" class="small">program.ld defines the start and the end of what the program needs in memory; crt0.S defines _start.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">riscv64-unknown-elf-nm hello.elf</text>
+<text x="10" y="324" class="small t-muted">recorded</text>
+<text x="10" y="348" class="mono small">0000000080400000 T __load_start</text>
+<text x="10" y="372" class="mono small">0000000080400000 T _start</text>
+<text x="10" y="396" class="mono small">0000000080400048 D __load_end</text>
+</g>
+<g data-step="3">
+<text x="10" y="200" class="big">4. Compute the four numbers</text>
+<text x="10" y="230" class="small">Shell arithmetic in the Makefile rule. The file size is the size of hello.bin, not a symbol.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">entry = _start - __load_start        file = size of hello.bin</text>
+<text x="10" y="312" class="mono small">bss   = __load_end - __load_start - file</text>
+<text x="10" y="348" class="small t-muted">recorded</text>
+<text x="10" y="372" class="mono small">tape builder: hello load 0x0000000080400000 entry +0 file 72 bss 0</text>
+</g>
+<g data-step="4">
+<text x="10" y="200" class="big">5. Assemble the header</text>
+<text x="10" y="230" class="small">header.S gets the numbers as -D values; the assembler writes them little-endian. It refuses a name over 16 characters and a program over 1 MiB.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">riscv64-unknown-elf-gcc -c -DNAME='"hello"' -DLOAD_ADDR=0x80400000 -DENTRY_OFFSET=0 -DFILE_SIZE=72 -DBSS_SIZE=0 header.S</text>
+<text x="10" y="312" class="mono small">riscv64-unknown-elf-objcopy -O binary -j .data header.o hello.hdr</text>
+<text x="10" y="348" class="small t-muted">recorded</text>
+<text x="10" y="372" class="mono small">42 56 53 31  magic "BVS1"</text>
+<text x="10" y="396" class="mono small">68 65 6c 6c 6f 00 00 00 00 00 00 00 00 00 00 00  name</text>
+<text x="10" y="420" class="mono small">00 00 00 00  padding</text>
+<text x="10" y="444" class="mono small">00 00 40 80 00 00 00 00  load_addr</text>
+<text x="640" y="372" class="mono small">00 00 00 00 00 00 00 00  entry_offset 0</text>
+<text x="640" y="396" class="mono small">48 00 00 00 00 00 00 00  file_size 72</text>
+<text x="640" y="420" class="mono small">00 00 00 00 00 00 00 00  bss_size 0</text>
+</g>
+<g data-step="5">
+<text x="10" y="200" class="big">6. One tape entry</text>
+<text x="10" y="230" class="small">Header first (56 bytes), then exactly file_size program bytes, nothing in between.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">cat hello.hdr hello.bin &gt; hello.entry</text>
+<text x="10" y="324" class="small t-muted">recorded</text>
+<text x="10" y="348" class="mono small">hello.entry: 56 + 72 = 128 bytes</text>
+</g>
+<g data-step="6">
+<text x="10" y="200" class="big">7. The tape</text>
+<text x="10" y="230" class="small">All programs of TAPE_PROGRAMS in order, then 56 zero bytes as the end mark. A tape over 1 MiB is refused.</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">cat hello.entry count.entry &gt; tape.img</text>
+<text x="10" y="312" class="mono small">head -c 56 /dev/zero &gt;&gt; tape.img</text>
+<text x="10" y="348" class="small t-muted">recorded</text>
+<text x="10" y="372" class="mono small">tape.img: 128 + 368 + 56 = 552 bytes</text>
+</g>
+<g data-step="7">
+<text x="10" y="200" class="big">8. Into the machine</text>
+<text x="10" y="230" class="small">QEMU copies the file into RAM before the CPU starts. From then on the OS reads it like a device: tape_read().</text>
+<text x="10" y="264" class="small t-muted">command</text>
+<text x="10" y="288" class="mono small">qemu-system-riscv64 -machine virt ... -device loader,file=tape.img,addr=0x84000000,force-raw=on</text>
+<text x="10" y="324" class="small t-muted">recorded</text>
+<text x="10" y="348" class="mono small">0x84000000 hello, 0x84000080 count, 0x840001f0 end mark</text>
+</g>
+<g data-step="8">
+<text x="10" y="200" class="big">All eight steps</text>
+<text x="10" y="236" class="small t-muted">1</text><text x="40" y="236" class="small">link</text><text x="160" y="236" class="mono small">gcc -T program.ld crt0.S hello.c</text><text x="800" y="236" class="small">hello.elf, for 0x80400000</text>
+<text x="10" y="266" class="small t-muted">2</text><text x="40" y="266" class="small">strip</text><text x="160" y="266" class="mono small">objcopy -O binary</text><text x="800" y="266" class="small">hello.bin, 72 bytes, no bss</text>
+<text x="10" y="296" class="small t-muted">3</text><text x="40" y="296" class="small">read</text><text x="160" y="296" class="mono small">nm: __load_start, _start, __load_end</text><text x="800" y="296" class="small">three addresses</text>
+<text x="10" y="326" class="small t-muted">4</text><text x="40" y="326" class="small">compute</text><text x="160" y="326" class="mono small">shell arithmetic</text><text x="800" y="326" class="small">entry 0, file 72, bss 0</text>
+<text x="10" y="356" class="small t-muted">5</text><text x="40" y="356" class="small">header</text><text x="160" y="356" class="mono small">gcc -c -D... header.S, objcopy</text><text x="800" y="356" class="small">56 bytes, little-endian</text>
+<text x="10" y="386" class="small t-muted">6</text><text x="40" y="386" class="small">join</text><text x="160" y="386" class="mono small">cat hello.hdr hello.bin</text><text x="800" y="386" class="small">hello.entry, 128 bytes</text>
+<text x="10" y="416" class="small t-muted">7</text><text x="40" y="416" class="small">tape</text><text x="160" y="416" class="mono small">cat entries, 56 zero bytes</text><text x="800" y="416" class="small">tape.img, 552 bytes</text>
+<text x="10" y="446" class="small t-muted">8</text><text x="40" y="446" class="small">boot</text><text x="160" y="446" class="mono small">qemu -device loader,...,addr=0x84000000</text><text x="800" y="446" class="small">tape in RAM</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
+<section id="diagnose-it-on-linux-file-size-and-memory-size" class="level3" data-number="9.3.6">
+<h3 data-number="9.3.6" class="anchored" data-anchor-id="diagnose-it-on-linux-file-size-and-memory-size"><span class="header-section-number">9.3.6</span> Diagnose it on Linux: file size and memory size</h3>
+<p>Linux keeps the same two sizes. A host version of <code>count</code>, whose counter array has 8000 bytes, shows them in its program headers (built and run on Ubuntu 24.04, x86-64; <code>...</code> marks left-out lines):</p>
+<pre class="text"><code>$ readelf -l count-host
+...
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  ...
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000648 0x0000000000000648  R      0x1000
+  LOAD           0x0000000000001000 0x0000000000001000 0x0000000000001000
+                 0x00000000000001e9 0x00000000000001e9  R E    0x1000
+  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000
+                 0x00000000000000ec 0x00000000000000ec  R      0x1000
+  LOAD           0x0000000000002db8 0x0000000000003db8 0x0000000000003db8
+                 0x000000000000025c 0x00000000000021c8  RW     0x1000
+  ...
+$ size count-host
+   text    data     bss     dec     hex filename
+   1516     604    8032   10152    27a8 count-host</code></pre>
+<p>Linux programs have several loadable segments with different permissions: read-only, executable, writable. Only the last one, the writable data, has a memory size larger than its file size: <code>0x21c8 - 0x25c</code> = 8044 bytes, the 8000-byte array plus a little more bss and alignment. <code>size</code> reports the bss directly, and <code>readelf -S</code> lists <code>.bss</code> as <code>NOBITS</code>: a section with no bytes in the file. Our <code>count.elf</code> has one loadable segment, with exactly the two numbers of its tape header: <code>FileSiz</code> 312 = <code>file_size</code>, <code>MemSiz</code> 344 = <code>file_size + bss_size</code>.</p>
+<p>The second terminal of the lecture, with <code>count-host</code>, <code>size</code>, our <code>count.elf</code> and <code>man 5 elf</code>:</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure deck-widget"><div class="w-fit"><div class="w-inner">
+<div class="term" id="term2"><div id="term2-out"></div><span class="p">$ </span><input id="term2-in" type="text" spellcheck="false" autocomplete="off" aria-label="command"></div>
+<div class="widget-controls" id="term2-btns"></div>
+<script>
+(function () {
+  var REC = {"ls host": "count-host.c\nhello-host.c\n", "cat host/count-host.c": "#include <stdio.h>\n\n/* Host version of count.c for the cross-system diagnosis (Lecture 9):\n   hits is 8000 bytes of bss on every system. */\n\nstatic int status = 7;\nstatic unsigned long hits[1000];\n\nint main(void)\n{\n    for (unsigned long i = 0; i < 400000; ++i) {\n        hits[i % 1000]++;\n    }\n    if (hits[999] != 400) {\n        status = 1;\n    }\n    printf(\"count: %lu\\n\", hits[0]);\n    return status;\n}\n", "gcc -O2 host/count-host.c -o count-host": "", "readelf -lW count-host | grep -E 'Type|LOAD'": "  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x000648 0x000648 R   0x1000\n  LOAD           0x001000 0x0000000000001000 0x0000000000001000 0x0001e9 0x0001e9 R E 0x1000\n  LOAD           0x002000 0x0000000000002000 0x0000000000002000 0x0000ec 0x0000ec R   0x1000\n  LOAD           0x002db8 0x0000000000003db8 0x0000000000003db8 0x00025c 0x0021c8 RW  0x1000\n", "size count-host": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   1516\t    604\t   8032\t  10152\t   27a8\tcount-host\n", "readelf -SW count-host | grep -E 'Name|\\.data|\\.bss'": "  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al\n  [25] .data             PROGBITS        0000000000004000 003000 000014 00  WA  0   0  8\n  [26] .bss              NOBITS          0000000000004020 003014 001f60 00  WA  0   0 32\n", "riscv64-unknown-elf-readelf -lW build/programs/count.elf | grep -E 'Type|LOAD'": "  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  LOAD           0x001000 0x0000000080400000 0x0000000080400000 0x000138 0x000158 RWE 0x1000\n", "riscv64-unknown-elf-size build/programs/count.elf": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    302\t      8\t     32\t    342\t    156\tbuild/programs/count.elf\n", "man 5 elf": "ELF(5)                         File Formats Manual                        ELF(5)\n\nNAME\n       elf - format of Executable and Linking Format (ELF) files\n\n...\n                 PT_LOAD\n                        The array element  specifies  a  loadable  segment,  de-\n                        scribed  by  p_filesz  and  p_memsz.  The bytes from the\n                        file are mapped to the beginning of the memory  segment.\n                        If  the segment's memory size p_memsz is larger than the\n                        file size p_filesz, the \"extra\"  bytes  are  defined  to\n                        hold the value 0 and to follow the segment's initialized\n                        area.   The  file size may not be larger than the memory\n                        size.  Loadable segment entries in  the  program  header\n                        table  appear  in ascending order, sorted on the p_vaddr\n                        member.\n...\n"};
+  var out = document.getElementById("term2-out"), inp = document.getElementById("term2-in"), box = document.getElementById("term2");
+  var btns = document.getElementById("term2-btns");
+  if (!out) return;
+  var built = false, hist = [], hpos = 0, busy = false;
+  var printing = /print-pdf/i.test(window.location.search);
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function add(html) { out.insertAdjacentHTML("beforeend", html); box.scrollTop = box.scrollHeight; }
+  function norm(c) { return c.trim().replace(/\s+/g, " "); }
+  function run(c) {
+    c = norm(c);
+    add('<span class="p">$ </span><span class="cmd">' + esc(c) + '</span>\n');
+    if (c === "") return;
+    hist.push(c); hpos = hist.length;
+    if (c === "clear") { out.innerHTML = ""; return; }
+    if (c === "help") { add('<span class="note">recorded commands:\n' + Object.keys(REC).map(esc).join("\n") + '\nclear</span>\n'); return; }
+    if (REC.hasOwnProperty(c)) {
+      if (c.indexOf("count-host") !== -1 && c.indexOf("gcc") !== 0 && c.indexOf("host/count-host.c") === -1 && !built) {
+        add(esc(c.indexOf("size") === 0 ? "size: 'count-host': No such file" : "readelf: Error: 'count-host': No such file") + "\n"); return;
+      }
+      if (c.indexOf("gcc") === 0) built = true;
+      add(esc(REC[c]));
+      return;
+    }
+    add('<span class="note">not recorded for this slide (type help). Try it in your VM.</span>\n');
+  }
+  function typeAndRun(c) {
+    if (busy) return; busy = true; inp.value = ""; var i = 0;
+    (function step() {
+      if (i < c.length) { inp.value += c[i++]; setTimeout(step, 12); }
+      else { setTimeout(function () { inp.value = ""; run(c); busy = false; inp.focus(); }, 150); }
+    })();
+  }
+  inp.addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Enter") { var c = inp.value; inp.value = ""; run(c); }
+    else if (e.key === "ArrowUp" && hpos > 0) { inp.value = hist[--hpos]; e.preventDefault(); }
+    else if (e.key === "ArrowDown") { hpos = Math.min(hist.length, hpos + 1); inp.value = hist[hpos] || ""; e.preventDefault(); }
+  });
+  ["keyup", "keypress"].forEach(function (ev) { inp.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+  box.addEventListener("click", function () { inp.focus(); });
+  [["cat", "cat host/count-host.c"], ["gcc", "gcc -O2 host/count-host.c -o count-host"],
+   ["readelf -l", "readelf -lW count-host | grep -E 'Type|LOAD'"], ["size", "size count-host"],
+   ["readelf -S", "readelf -SW count-host | grep -E 'Name|\\.data|\\.bss'"],
+   ["ours: readelf -l", "riscv64-unknown-elf-readelf -lW build/programs/count.elf | grep -E 'Type|LOAD'"],
+   ["ours: size", "riscv64-unknown-elf-size build/programs/count.elf"], ["man 5 elf", "man 5 elf"], ["clear", "clear"]].forEach(function (b) {
+    var e = document.createElement("button"); e.className = "bvs-btn"; e.textContent = b[0];
+    e.onclick = function () { typeAndRun(b[1]); }; btns.appendChild(e);
+  });
+  if (printing) {
+    built = true;
+    ["readelf -lW count-host | grep -E 'Type|LOAD'", "size count-host",
+     "riscv64-unknown-elf-readelf -lW build/programs/count.elf | grep -E 'Type|LOAD'"].forEach(run);
+  }
+})();
+</script>
+</div></div></div>
+<p>The addresses of <code>count-host</code> start at 0: GCC on Ubuntu builds position-independent executables by default, and the kernel chooses where in memory they go. Who writes the zeros of the bss on Linux? The manual page <code>elf(5)</code> says only that the extra bytes of a segment hold zero. They are provided by the kernel’s ELF loader, which runs as part of the system call <code>execve</code>: it maps the file’s bytes into the new process’s memory and provides the rest of the segment as pages that are filled with zeros when the program first touches them. With virtual memory, zeros cost nothing until they are used. Our loader has no virtual memory; it writes its zeros byte by byte.</p>
+</section>
+</section>
+<section id="the-loader" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="the-loader"><span class="header-section-number">9.4</span> The loader</h2>
+<section id="the-tape-a-device-with-a-position" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="the-tape-a-device-with-a-position"><span class="header-section-number">9.4.1</span> The tape: a device with a position</h3>
+<p>The loader does not read the tape through addresses. The provided tape driver offers three operations, declared in <code>tape.h</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> tape_rewind<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> tape_read<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>buf<span class="op">,</span> <span class="dt">unsigned</span> <span class="dt">long</span> n<span class="op">);</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> tape_skip<span class="op">(</span><span class="dt">unsigned</span> <span class="dt">long</span> n<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The tape has a read position, like a magnetic tape. <code>tape_rewind()</code> moves it back to the start. <code>tape_read(&amp;h, sizeof h)</code> copies the next 56 bytes into a <code>struct image_header</code> and advances the position; <code>tape_read()</code> returns how many bytes it copied, fewer than asked only at the end of the tape area. <code>tape_skip(n)</code> fast-forwards over a program you do not want. There is no “jump to program 3”: to find a program, the loader reads header after header from the start.</p>
+<p>The driver hides that the “tape” is memory at <code>0x84000000</code>, placed there by QEMU. This is one of the abstractions that Lecture 1 named as a task of an operating system: the loader is written against rewind, read and skip and never sees the medium’s addresses. A real disk, a flash chip or a network could stand behind the same three operations.</p>
+</section>
+<section id="loading-count-step-by-step" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="loading-count-step-by-step"><span class="header-section-number">9.4.2</span> Loading <code>count</code>, step by step</h3>
+<p><code>main()</code> of the Exercise 8 OS asks the loader for a program by name and then starts the OS as in Lecture 7:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>loader_load<span class="op">(</span><span class="st">"count"</span><span class="op">,</span> <span class="op">&amp;</span>program<span class="op">);</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>os_run<span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The loader works through the tape like this:</p>
+<ol type="1">
+<li><strong>Rewind.</strong> <code>tape_rewind()</code>: a tape has no index, so the search starts at the beginning.</li>
+<li><strong>Read a header.</strong> <code>tape_read(&amp;h, sizeof h)</code> reads the 56 bytes of the first header. Its magic is <code>BVS1</code>: a program. Its name is <code>hello</code>: not the one we want.</li>
+<li><strong>Skip.</strong> <code>tape_skip(h.file_size)</code> fast-forwards over <code>hello</code>’s 72 bytes to the next header.</li>
+<li><strong>Read the next header.</strong> This one says <code>count</code>: found. The read position now stands at <code>count</code>’s first byte.</li>
+<li><strong>Check the header.</strong> <code>load_addr</code> is <code>0x80400000</code>, the start of the load region; 312 + 32 bytes fit into 1 MiB; the entry offset 0 lies inside the 312 bytes.</li>
+<li><strong>Copy.</strong> <code>tape_read(region, h.file_size)</code> copies 312 bytes, unchanged, to <code>0x80400000</code>.</li>
+<li><strong>Zero the bss.</strong> <code>bss_size</code> times, the loader writes a zero, from <code>0x80400000 + 312 = 0x80400138</code> on: 32 bytes that are not on the tape, but that C promises are zero. Then one more line, <code>fence.i</code>: the loader has written instructions as data. The RISC-V instruction <code>fence.i</code> makes such stores visible to the CPU’s instruction fetch; without it, a CPU with its own instruction cache may execute what was there before. QEMU does not need it, but the RISC-V specification requires it before code that was just written is executed.</li>
+<li><strong>Create the process.</strong> <code>process_create(p, entry)</code> with <code>entry = load_addr + entry_offset = 0x80400000</code>. This is your CP2 function: it gives the process a frame and a stack, and the process becomes <code>READY</code>.</li>
+<li><strong>Run.</strong> <code>os_run()</code> starts <code>count</code> as process 1. It is preempted like any spinner, and the trap <code>pc</code> in the tick lines lies in the load region.</li>
+</ol>
+<p>If the loop of steps 2 to 4 reaches the end mark without finding the name, the program is not on the tape, and the loader refuses.</p>
+<p>The loader stepper of the lecture, with the one line of C for each step; the purple label marks the calls into the tape driver.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure" data-steps="9" data-kind="steps">
+<div class="stepper" data-print-step="9">
+<span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span>
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="596" viewbox="0 0 1180 596" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="22" class="small t-muted">tape at 0x84000000 (552 bytes)</text>
+<rect x="20" y="32" width="110" height="46" rx="4" class="cpu"></rect><text x="75" y="61" class="c small">hello hdr</text>
+<rect x="130" y="32" width="140" height="46" rx="4" class="pa"></rect><text x="200" y="61" class="c small">hello, 72</text>
+<rect x="270" y="32" width="110" height="46" rx="4" class="cpu"></rect><text x="325" y="61" class="c small">count hdr</text>
+<rect x="380" y="32" width="330" height="46" rx="4" class="pa"></rect><text x="545" y="61" class="c small">count, 312</text>
+<rect x="710" y="32" width="110" height="46" rx="4" class="idle"></rect><text x="765" y="61" class="c small">end mark</text>
+<text x="20" y="96" class="small t-muted">0</text><text x="130" y="96" class="c small t-muted">56</text><text x="270" y="96" class="c small t-muted">128</text><text x="380" y="96" class="c small t-muted">184</text><text x="710" y="96" class="c small t-muted">496</text><text x="820" y="96" class="r small t-muted">552</text>
+<g data-until="1"><path d="M20,104 l-9,16 h18 z" class="os-solid"></path><text x="34" y="120" class="small t-os">position 0</text></g>
+<g data-step="2"><path d="M130,104 l-9,16 h18 z" class="os-solid"></path><text x="144" y="120" class="small t-os">position 56</text></g>
+<g data-step="3"><path d="M270,104 l-9,16 h18 z" class="os-solid"></path><text x="284" y="120" class="small t-os">position 128</text></g>
+<g data-step="4 5"><path d="M380,104 l-9,16 h18 z" class="os-solid"></path><text x="394" y="120" class="small t-os">position 184</text></g>
+<g data-from="6"><path d="M710,104 l-9,16 h18 z" class="os-solid"></path><text x="724" y="120" class="small t-os">position 496</text></g>
+<rect x="860" y="22" width="300" height="152" rx="8" class="mem"></rect>
+<text x="872" y="46" class="small t-muted">h (struct image_header)</text>
+<g data-until="1"><text x="872" y="80" class="mono small t-muted">not read yet</text></g>
+<g data-step="2 3"><text x="872" y="74" class="mono small">name      "hello"</text><text x="872" y="98" class="mono small">load_addr 0x80400000</text><text x="872" y="122" class="mono small">file_size 72</text><text x="872" y="146" class="mono small">bss_size  0</text><text x="872" y="168" class="small t-bad">"hello" is not "count"</text></g>
+<g data-from="4"><text x="872" y="74" class="mono small">name      "count"</text><text x="872" y="98" class="mono small">load_addr 0x80400000</text><text x="872" y="122" class="mono small">file_size 312  entry +0</text><text x="872" y="146" class="mono small">bss_size  32</text><text x="872" y="168" class="small t-pb">found</text></g>
+<rect x="20" y="196" width="500" height="350" rx="8" class="mem"></rect>
+<text x="32" y="220" class="small t-muted">RAM</text>
+<rect x="36" y="230" width="468" height="96" rx="6" class="os"></rect>
+<text x="48" y="254" class="mono small">0x80000000  kernel</text>
+<text x="48" y="282" class="small">process table, slot 1:</text>
+<g data-until="7"><text x="48" y="308" class="mono small t-muted">empty</text></g>
+<g data-step="8"><text x="48" y="308" class="mono small t-pa">READY, starts at 0x80400000</text></g>
+<g data-from="9"><text x="48" y="308" class="mono small t-pa">RUNNING</text></g>
+<rect x="36" y="346" width="468" height="186" rx="6" class="box"></rect>
+<text x="48" y="370" class="mono small">0x80400000  load region, 1 MiB</text>
+<g data-until="5"><text x="48" y="420" class="small t-muted">old content: whatever was there</text></g>
+<g data-from="6"><rect x="48" y="384" width="444" height="60" rx="4" class="pa"></rect><text x="60" y="410" class="small">312 bytes from the tape</text><text x="60" y="432" class="mono small">0x80400000 .text .rodata .data</text></g>
+<g data-step="6"><text x="60" y="476" class="small t-muted">bss: still old content</text></g>
+<g data-from="7"><rect x="48" y="450" width="444" height="34" rx="4" class="pb"></rect><text x="60" y="473" class="mono small">0x80400138  32 zero bytes: .bss</text></g>
+<g data-step="6"><path d="M545,82 C 545,200 400,300 300,382" class="line-pa" marker-end="url(#ah-pa)"></path></g>
+<g data-from="9"><text x="60" y="516" class="mono small t-os">os: tick 1 at 0x8040004e in process 1</text></g>
+<rect x="560" y="196" width="600" height="350" rx="8" class="cpu"></rect>
+<text x="576" y="222" class="small t-muted">the step in C (your loader, CP3)</text>
+<g data-step="0"><text x="576" y="262" class="mono">loader_load("count", &amp;p)</text><text x="576" y="300" class="small">main() asks for a program by name.</text><text x="576" y="326" class="small">Predict: what does the loader do first?</text></g>
+<g data-step="1 2 3 4 6"><rect x="930" y="218" width="200" height="26" rx="13" class="dev"></rect><text x="1030" y="236" class="c small t-dev">tape driver</text></g>
+<g data-step="1"><text x="576" y="262" class="mono">tape_rewind();</text><text x="576" y="300" class="small">Start at the beginning: a tape has no index.</text></g>
+<g data-step="2"><text x="576" y="262" class="mono">tape_read(&amp;h, sizeof h);</text><text x="576" y="300" class="small">56 bytes into the struct. Magic BVS1: a program.</text><text x="576" y="326" class="small">Name "hello": not the one we want.</text></g>
+<g data-step="3"><text x="576" y="262" class="mono">tape_skip(h.file_size);</text><text x="576" y="300" class="small">Fast-forward 72 bytes, to the next header.</text></g>
+<g data-step="4"><text x="576" y="262" class="mono">tape_read(&amp;h, sizeof h);</text><text x="576" y="300" class="small">The next header: "count". Found.</text><text x="576" y="326" class="small">The position is now at count's first byte.</text></g>
+<g data-step="5"><text x="576" y="262" class="mono">check the header</text><text x="576" y="300" class="mono small">load_addr == 0x80400000        ok</text><text x="576" y="326" class="mono small">312 + 32 &lt;= 1 MiB              ok</text><text x="576" y="352" class="mono small">entry_offset 0 &lt; 312           ok</text><text x="576" y="390" class="small">Check before you write anything.</text></g>
+<g data-step="6"><text x="576" y="262" class="mono">tape_read(region, h.file_size);</text><text x="576" y="300" class="small">Copy 312 bytes to 0x80400000, unchanged.</text><text x="576" y="326" class="small">Predict the next address the loader writes.</text></g>
+<g data-step="7"><text x="576" y="262" class="mono">region[h.file_size + i] = 0;</text><text x="576" y="300" class="small">bss_size times, from 0x80400000 + 312 = 0x80400138.</text><text x="576" y="326" class="small">Not on the tape, but C promises zeros.</text><text x="576" y="378" class="small t-muted">Then one line, fence.i: on real hardware the CPU</text><text x="576" y="402" class="small t-muted">must fetch the new instructions, not cached old ones.</text></g>
+<g data-step="8"><text x="576" y="262" class="mono">process_create(p, entry);</text><text x="576" y="300" class="small">entry = load_addr + entry_offset = 0x80400000.</text><text x="576" y="326" class="small">Your CP2 function: READY, a frame, a stack.</text><text x="576" y="352" class="small">No new kind of process.</text></g>
+<g data-step="9"><text x="576" y="262" class="mono">os_run();</text><text x="576" y="300" class="small">count runs as process 1 and is preempted</text><text x="576" y="326" class="small">like any spinner: the trap pc is in the load region.</text><text x="576" y="352" class="small">Recorded: count: 100000 100000 100000 100000,</text><text x="576" y="378" class="small">os: process 1 exited 7.</text></g>
+</svg>
+</div>
+</div>
+<p>Nothing about the new process is special: from step 8 on, the trap path, the process table and the scheduler of CP2 treat it exactly like a spinner.</p>
+</section>
+<section id="every-check-has-a-reason" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="every-check-has-a-reason"><span class="header-section-number">9.4.3</span> Every check has a reason</h3>
+<p>The header is data from a device. The loader must not trust it: a damaged tape, a program built for another system or a simple mistake in the tape builder all produce headers that look like headers. Each check of step 5, and the search in steps 2 to 4, protects against one of these cases. Recorded with the reference loader and deliberately changed tapes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 44%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Caught by</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>name not on the tape</td>
+<td>the search reaches the end mark</td>
+<td><code>os: cannot load nosuch: not on the tape</code></td>
+</tr>
+<tr class="even">
+<td>byte 128 of the tape changed to <code>X</code></td>
+<td>magic is not <code>BVS1</code></td>
+<td><code>os: cannot load count: damaged tape (bad magic)</code></td>
+</tr>
+<tr class="odd">
+<td>header says <code>load_addr = 0x80500000</code></td>
+<td><code>load_addr</code> equals the region start</td>
+<td><code>os: cannot load elsewhere: linked for another address</code></td>
+</tr>
+<tr class="even">
+<td><code>file_size</code> changed to 2,097,440</td>
+<td><code>file_size + bss_size</code> at most 1 MiB</td>
+<td><code>os: cannot load count: too large for the load region</code></td>
+</tr>
+<tr class="odd">
+<td><code>entry_offset</code> changed to 512</td>
+<td>entry offset inside the program</td>
+<td><code>os: cannot load count: entry point outside the program</code></td>
+</tr>
+</tbody>
+</table>
+<p>Without the checks, each case goes wrong in its own way. Without the magic check, garbage sizes send the skip and the copy anywhere. A program linked for another address would find wrong values wherever it keeps addresses as data. A program that is too large is copied and zeroed beyond the load region, towards the tape at <code>0x84000000</code>, and nothing in our system protects the kernel either. An entry point outside the program starts the process somewhere in memory, most likely at an illegal instruction, which your CP2 handler ends as a fault. Why check <code>load_addr</code> at all, when every program is linked for <code>0x80400000</code>? Because the check is about what the tape says, not about how our programs were built.</p>
+<p>Choose a case, predict output and consequence, then click:</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure deck-widget"><div class="w-fit"><div class="w-inner">
+<style>
+.deck-widget .wi-panel { font-size: 21px; line-height: 1.45; margin: 0.4em auto 0; width: 1100px; }
+.deck-widget .wi-panel td { padding: 6px 12px; vertical-align: top; border-bottom: 1px solid #dde5e6; }
+.deck-widget .wi-panel td.k { width: 230px; color: #6c7a7d; }
+.deck-widget .wi-panel .mono { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 18px; }
+.deck-widget .wi-panel .bad { color: #c0392b; }
+.deck-widget .wi-panel .ok { color: #2e8b57; }
+</style>
+<div class="widget-controls" id="wi-btns"></div>
+<table class="wi-panel" id="wi-panel"></table>
+<script>
+(function () {
+  var C = {
+    ok: ["count, as built", "all checks pass", "count: 100000 100000 100000 100000<br>os: process 1 exited 7", ""],
+    nosuch: ["run a name that is not on the tape", "search: end mark reached", "os: cannot load nosuch: not on the tape", "the end mark (all zeros) or bytes behind the tape would be taken as a header"],
+    magic: ["byte 0x80 of the tape changed to 'X'", "magic is not BVS1", "tape: damaged entry, stopping<br>os: cannot load count: damaged tape (bad magic)", "garbage sizes: skip and copy go anywhere; garbage might be started as a program"],
+    addr: ["header says load_addr = 0x80500000", "load_addr == region start", "os: cannot load elsewhere: linked for another address", "addresses the program keeps as data (pointer tables) point to the wrong place; or the loader writes where the device says"],
+    large: ["file_size changed to 2097464", "file_size + bss_size &le; 1 MiB", "tape: count, 2097464 bytes, bss 32<br>os: cannot load count: too large for the load region", "copy and zeroing write beyond the region, toward the tape at 0x84000000; nothing protects the kernel either"],
+    entry: ["entry_offset changed to 512", "entry_offset &lt; file_size", "os: cannot load count: entry point outside the program", "the process starts outside its code: most likely an illegal instruction, and your CP2 handler ends it with a trap: line"],
+    bss: ["load region full of 0xa5 before loading, loader skips the zeroing", "(no check can catch it: zeroing is a step, not a check)", "count: 11936128518282751045 11936128518282751045 ...<br>os: process 1 exited 1", "with a fresh QEMU the same loader prints 100000: RAM starts zeroed. The bug shows only when an earlier program left non-zero bytes where the next one has its bss: run count twice."]
+  };
+  var labels = [["ok", "all good"], ["nosuch", "unknown name"], ["magic", "damaged magic"], ["addr", "wrong address"], ["large", "too large"], ["entry", "entry outside"], ["bss", "bss not zeroed"]];
+  var panel = document.getElementById("wi-panel"), btns = document.getElementById("wi-btns");
+  if (!panel) return;
+  function show(k) {
+    var c = C[k];
+    panel.innerHTML =
+      '<tr><td class="k">changed</td><td>' + c[0] + '</td></tr>' +
+      '<tr><td class="k">caught by</td><td class="' + (k === "bss" ? "bad" : "ok") + '">' + c[1] + '</td></tr>' +
+      '<tr><td class="k">output</td><td class="mono">' + c[2] + '</td></tr>' +
+      '<tr><td class="k">without the check</td><td class="bad">' + (c[3] || "&ndash;") + '</td></tr>' ;
+  }
+  labels.forEach(function (l) {
+    var b = document.createElement("button"); b.className = "bvs-btn"; b.textContent = l[1];
+    b.onclick = function () { show(l[0]); }; btns.appendChild(b);
+  });
+  show("ok");
+})();
+</script>
+</div></div></div>
+</section>
+<section id="why-zero-the-bss-a-recorded-bug" class="level3" data-number="9.4.4">
+<h3 data-number="9.4.4" class="anchored" data-anchor-id="why-zero-the-bss-a-recorded-bug"><span class="header-section-number">9.4.4</span> Why zero the bss? A recorded bug</h3>
+<p>Zeroing the bss is a step, not a check, and no test on a fresh machine notices when it is missing: QEMU starts with RAM full of zeros, so a forgotten zeroing finds zeros anyway. To make the bug visible, the Exercise 8 OS can fill the load region with the byte <code>0xa5</code> before loading, as if an earlier program had been there:</p>
+<pre class="text"><code>correct loader:
+count: 100000 100000 100000 100000
+os: process 1 exited 7
+
+loader without the zeroing:
+count: 11936128518282751045 11936128518282751045 ...
+os: process 1 exited 1</code></pre>
+<p>The broken loader leaves the counters at <code>0xa5a5a5a5a5a5a5a5</code>, and <code>count</code> adds its 100,000 to them. On a real system the region is not fresh: with a shell, the next program is loaded where the previous one ran. Running <code>count</code> twice is enough, because its first run leaves its counters at 100,000 exactly where the second run expects zeros. That is why a loader that never zeroes the bss is wrong, even if every test on a fresh QEMU passes. Exercise 8, Task 4 has you diagnose this bug from the outside, with a second library.</p>
+</section>
+<section id="your-code-for-checkpoint-3" class="level3" data-number="9.4.5">
+<h3 data-number="9.4.5" class="anchored" data-anchor-id="your-code-for-checkpoint-3"><span class="header-section-number">9.4.5</span> Your code for Checkpoint 3</h3>
+<p>For Checkpoint 3 you write the loader yourself, in C, on top of the provided tape driver and <code>image.h</code>. Its skeleton follows the nine steps above: a loop over the headers that rewinds, reads, recognizes the end mark, checks the magic and compares the name; the checks of step 5, each with its own refusal; the copy, the zeroing with <code>fence.i</code>, and <code>process_create()</code>. The skeleton on the slides has five gaps; the steps above tell you what goes into each of them. The small helpers, such as recognizing the end mark or comparing a name with the zero-padded field, are a few lines each.</p>
+<p>In your CP2 trap handler you add the <code>write</code> case to the <code>ecall</code> branch. It follows the contract of the table above: the buffer’s address is in the frame’s <code>a0</code>, the length in <code>a1</code>; the handler copies the bytes to the UART, writes the number of bytes into the frame’s <code>a0</code> and returns the same frame. The <code>pc</code> has already been advanced by 4 in the <code>ecall</code> branch, as for any system call since Lecture 5. Returning the same frame is right here: the process asked for a service, got it, and continues. After <code>exit</code>, the same frame must not be returned: the process is <code>FINISHED</code>.</p>
+<p>During the copy loop no timer interrupt can arrive: the CPU clears <code>mstatus.MIE</code> on every trap, so the handler runs with interrupts off until <code>mret</code>. One <code>write</code> is therefore never interleaved with another process’s output.</p>
+</section>
+<section id="hello-and-count-run" class="level3" data-number="9.4.6">
+<h3 data-number="9.4.6" class="anchored" data-anchor-id="hello-and-count-run"><span class="header-section-number">9.4.6</span> <code>hello</code> and <code>count</code> run</h3>
+<p>With the loader and the <code>write</code> case in place, both programs run on an unchanged CP2 OS. Recorded with the Exercise 8 branch in the course VM’s toolchain (<code>make run</code> and <code>make run PROGRAM=count</code>); with another compiler, sizes and tick addresses may differ slightly:</p>
+<pre class="text"><code>tape: hello, 72 bytes, bss 0
+tape: count, 312 bytes, bss 32
+loader: copy 72 bytes to 0x80400000
+loader: zero 0 bytes at 0x80400048
+loader: process starts at 0x80400000
+os: starting 1 process
+Hello BVS1
+os: process 1 exited 0
+os: all processes finished
+os: 0 timer interrupts</code></pre>
+<pre class="text"><code>tape: hello, 72 bytes, bss 0
+tape: count, 312 bytes, bss 32
+loader: copy 312 bytes to 0x80400000
+loader: zero 32 bytes at 0x80400138
+loader: process starts at 0x80400000
+os: starting 1 process
+os: tick 1 at 0x8040004e in process 1
+os: tick 2 at 0x80400052 in process 1
+os: tick 3 at 0x80400052 in process 1
+os: tick 4 at 0x80400052 in process 1
+os: tick 5 at 0x80400052 in process 1
+count: 100000 100000 100000 100000
+os: process 1 exited 7
+os: all processes finished
+os: 5 timer interrupts</code></pre>
+<p>Which lines come from the OS, which from the program? Only one line in each run comes from the program: <code>Hello BVS1</code> and the <code>count:</code> line. Even these pass through the OS, because the program prints them with the <code>write</code> system call. Everything else is printed by the OS: the <code>tape:</code> lines by the loader, listing the tape before loading; the <code>loader:</code> lines by the loader, saying what it copied, what it zeroed and where the process starts; the <code>os:</code> lines by the OS core, as in Lectures 5 to 7.</p>
+<p>What is the same as with the spinners of Lectures 6 and 7:</p>
+<ul>
+<li>the process is created with <code>process_create()</code>;</li>
+<li>it is preempted at the timer ticks;</li>
+<li>it ends with <code>exit</code>, and the OS prints its exit status;</li>
+<li>trap path, process table and scheduler are unchanged CP2 code.</li>
+</ul>
+<p>What is different:</p>
+<ul>
+<li>the code comes from the tape, not from the kernel’s build;</li>
+<li>its addresses lie in the load region: <code>pc</code> values like <code>0x8040004e</code>, where a spinner’s lay in the kernel image (<code>0x800002d4</code> at tick 1 of Lecture 7);</li>
+<li>it prints through the <code>write</code> system call, where a spinner called the kernel’s <code>uart_puts()</code> directly;</li>
+<li>its exit status is <code>main()</code>’s return value, passed on by <code>crt0.S</code>.</li>
+</ul>
+<p>From <code>process_create()</code> on, nothing is new; everything new happens before it.</p>
+</section>
+</section>
+<section id="limits-and-outlook" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="limits-and-outlook"><span class="header-section-number">9.5</span> Limits and outlook</h2>
+<section id="honest-limits" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="honest-limits"><span class="header-section-number">9.5.1</span> Honest limits</h3>
+<p>Our loader is deliberately simple, and three limits are worth naming:</p>
+<ul>
+<li><strong>One load region.</strong> Every program is linked for <code>0x80400000</code>, so only one loaded program can be in memory at a time.</li>
+<li><strong>No relocation.</strong> The loader copies bytes; it never changes an address in them. A program can only run where it was linked to run.</li>
+<li><strong>No protection.</strong> The program runs in machine mode, like the OS. A line like <code>*(volatile long *)0x80000000 = 0;</code> in a tape program overwrites the first instruction of the kernel, and nothing stops it.</li>
+</ul>
+<p>Real systems remove all three: they run programs at a lower privilege level, give each process its own address space, and load programs that were built to be placed at any address.</p>
+</section>
+<section id="real-systems-elf-and-execve" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="real-systems-elf-and-execve"><span class="header-section-number">9.5.2</span> Real systems: ELF and <code>execve</code></h3>
+<p>On Linux, the counterpart of our loader is part of the system call <code>execve</code>. It reads the ELF program headers instead of our image header: one <code>LOAD</code> entry per segment, each with its offset in the file, its address, its file size and its memory size. It maps each segment into the new process’s address space, provides the difference between memory size and file size as zero-filled pages, sets up a stack with the program’s arguments and environment, and starts the process at the entry point, or first at the dynamic linker, which brings in shared libraries such as the C library. The questions it answers are the same as ours: is this a program, where must it lie, how many bytes come from the file, how many must be zero, and where does it start.</p>
+</section>
+<section id="still-missing-the-user" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="still-missing-the-user"><span class="header-section-number">9.5.3</span> Still missing: the user</h3>
+<p>In Exercise 8 the program is still chosen when the OS is built:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>loader_load<span class="op">(</span><span class="st">"hello"</span><span class="op">,</span> <span class="op">&amp;</span>program<span class="op">);</span>   <span class="co">/* chosen in main.c */</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>os_run<span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lecture 10 adds the user. A <strong>shell</strong> reads a line such as <code>run count</code> from the keyboard, asks the OS to load and start <code>count</code> (a system call <code>spawn</code>), waits until it has finished (a system call <code>wait</code>), prints its exit status, and asks again. The shell is the first process: your OS creates it in <code>main()</code>, like the spinners, and it uses the same system calls as a tape program. That is Checkpoint 3.</p>
+</section>
+</section>
+<section id="from-tape-to-process-who-does-what" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="from-tape-to-process-who-does-what"><span class="header-section-number">9.6</span> From tape to process: who does what</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 29%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>build</td>
+<td>compiler, linker, <code>program.ld</code></td>
+<td>the program alone, linked for <code>0x80400000</code></td>
+</tr>
+<tr class="even">
+<td>store</td>
+<td>tape builder</td>
+<td>header plus file content into <code>tape.img</code></td>
+</tr>
+<tr class="odd">
+<td>boot</td>
+<td>QEMU</td>
+<td>copies <code>tape.img</code> to <code>0x84000000</code></td>
+</tr>
+<tr class="even">
+<td>find</td>
+<td>loader, tape driver</td>
+<td>rewind, read headers, skip, by name</td>
+</tr>
+<tr class="odd">
+<td>check</td>
+<td>loader</td>
+<td>magic, load address, size, entry offset</td>
+</tr>
+<tr class="even">
+<td>load</td>
+<td>loader</td>
+<td>copy <code>file_size</code> bytes, zero <code>bss_size</code> bytes, <code>fence.i</code></td>
+</tr>
+<tr class="odd">
+<td>create</td>
+<td><code>process_create()</code></td>
+<td>frame, stack, <code>READY</code></td>
+</tr>
+<tr class="even">
+<td>run</td>
+<td>trap path, scheduler</td>
+<td>as for every process since Lecture 7</td>
+</tr>
+<tr class="odd">
+<td>request</td>
+<td>program, <code>ecall</code></td>
+<td><code>write</code> and <code>exit</code> by number in <code>a7</code></td>
+</tr>
+</tbody>
+</table>
+<p>Compared with Lecture 7, everything from “create” on is unchanged. What is new lies before it: a program that comes from outside the kernel, and a loader that turns its stored bytes into the memory a process needs.</p>
+</section>
+<section id="key-ideas" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="key-ideas"><span class="header-section-number">9.7</span> Key ideas</h2>
+<ul>
+<li><strong>Separate program</strong>: a tape program is built and linked without the OS. It cannot call an OS function by name; an address taken from one kernel build is no interface.</li>
+<li><strong>System calls as interface</strong>: the number in <code>a7</code> and <code>ecall</code> replace every address in the kernel; <code>write</code> and <code>exit</code> are the first two services.</li>
+<li><strong>Fixed address</strong>: every tape program is linked for the start of the load region. Addresses kept as data are absolute and the image cannot say where they are, so the loader puts the image exactly at <code>load_addr</code> or refuses it.</li>
+<li><strong>File size and memory size</strong>: <code>.text</code>, <code>.rodata</code> and <code>.data</code> are stored and copied; the <code>.bss</code> is stored only as a size and must be zeroed.</li>
+<li><strong>Image header</strong>: 56 bytes that say whether this is a program, which one, where it must lie, how many bytes to copy and to zero, and where it starts.</li>
+<li><strong>Loader</strong>: find by name, check the header, copy, zero the bss, <code>fence.i</code>, and create a process with CP2’s <code>process_create()</code>. The header is untrusted data, so every field is checked.</li>
+<li><strong>Abstraction</strong>: the tape offers rewind, read and skip; the loader never sees the medium’s addresses.</li>
+<li>Linux answers the same questions with ELF program headers and <code>execve</code>, where the kernel provides the zeros of the bss as zero-filled pages.</li>
+</ul>
+</section>
+<section id="related-exercise-and-checkpoint" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="related-exercise-and-checkpoint">Related Exercise and Checkpoint</h2>
+<p><a href="../exercises/BVS1-Exercise-08-The-Loader-at-Work-WS26-27.pdf"><strong>Exercise 8 — The Loader at Work</strong></a> has you decode the tape with <code>xxd</code>, predict the loader’s trace for <code>count</code>, put your own first program on the tape, diagnose a loader with a missing step from its output, explain four refusals, and optionally compare with <code>strace</code> and <code>readelf</code> on Linux.</p>
+<p><strong>Checkpoint 3 — A User Controls the System Through a Shell</strong> is released with Lecture 10 on Friday, 18 December: you write the loader of this chapter, the system calls <code>write</code>, <code>getc</code>, <code>spawn</code> and <code>wait</code>, and a shell, and you bring one useless or funny program of your own.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Arpaci-Dusseau and Arpaci-Dusseau, <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>, chapter <em>Interlude: Process API</em> (<code>exec</code>).</li>
+<li>RISC-V International, <a href="https://riscv.org/specifications/ratified/"><em>The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA</em></a>, chapter <em>Zifencei</em>.</li>
+<li>Tool Interface Standard, <em>Executable and Linking Format (ELF) Specification</em>, program header.</li>
+<li>Linux manual pages: <a href="https://man7.org/linux/man-pages/man2/execve.2.html"><code>execve(2)</code></a>, <a href="https://man7.org/linux/man-pages/man5/elf.5.html"><code>elf(5)</code></a>, <a href="https://man7.org/linux/man-pages/man1/strace.1.html"><code>strace(1)</code></a>.</li>
+<li>QEMU documentation: <a href="https://www.qemu.org/docs/master/system/generic-loader.html"><em>Generic Loader</em></a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/08-review.html" class="pagination-link" aria-label="Review: From Traps to Scheduling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review: From Traps to Scheduling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/glossary.html" class="pagination-link" aria-label="Glossary">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Except where otherwise noted, © 2026 Stavros Kousidis.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
