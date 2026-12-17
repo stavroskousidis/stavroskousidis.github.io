@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,17 +38,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../downloads.html" rel="next">
-<link href="../chapters/09-loading-programs.html" rel="prev">
+<link href="../chapters/10-the-shell.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a211eaff6c2a6ca6c0655bfca9518f7f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d1ce83cbcf7f21d8208077a0fee83aa1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -174,6 +174,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-the-shell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Shell</span></span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -251,9 +257,17 @@ State that the ISA defines and that every implementation must provide, as oppose
 <dd>
 The lifetime of an ordinary local variable, declared inside a function without <code>static</code>. The object exists only while that call is active and lives in the call’s stack frame; every call, including a recursive one, gets its own copy. When the call returns, or when its stack frame is reused, the object is gone. Example: <code>struct process p;</code> inside <code>main()</code> in Exercise 2 lies in <code>main()</code>’s stack frame at the top of the OS stack. <em>See also:</em> static storage duration. (Lecture 4)
 </dd>
+<dt><code>BLOCKED</code></dt>
+<dd>
+A process state, besides <code>READY</code>, <code>RUNNING</code> and <code>FINISHED</code>, in which the scheduler never chooses a process, because it waits for an event: a program to end, a key to arrive. The event makes it <code>READY</code> again. Our OS has no such state, so its waiting processes busy-wait; Linux calls it sleeping (<code>S</code> in <code>ps</code>). <em>See also:</em> busy waiting. (Lecture 10)
+</dd>
 <dt>Bootstrap function</dt>
 <dd>
 The internal function through which a process is entered for the first time: <code>process_start()</code>. It calls the process’s entry function and, if that returns, <code>process_exit(0)</code>. The initial saved state of a new process points to it, as <code>ra</code> in the CP1 context and as <code>pc</code> in the trap frame. (Lecture 3)
+</dd>
+<dt>Busy waiting</dt>
+<dd>
+Waiting by asking again and again, so that the waiting process stays <code>READY</code> and keeps getting time slices. Our shell busy-waits in <code>getc</code> (for a key) and in <code>wait</code> (for a program): with <code>run count</code>, the shell takes six of eleven time slices. A system that blocks the waiting process instead needs a further state, often called <code>BLOCKED</code>. <em>See also:</em> polling. (Lecture 10)
 </dd>
 <dt>Caller and callee</dt>
 <dd>
@@ -298,6 +312,14 @@ Building code on one architecture for another. A <strong>cross compiler</strong>
 <dt>Development host</dt>
 <dd>
 The machine on which the development tools run: in BVS1 the Ubuntu <code>bvs1</code> VM. <em>See also:</em> physical host, target. (Lecture 1)
+</dd>
+<dt>Dispatch</dt>
+<dd>
+Choosing one of several branches by one value. Our system has three dispatchers: the trap handler on <code>mcause</code>, the system-call handler on <code>a7</code>, and the shell on the first word of a line; each has a defined answer for unknown values. (Lecture 10)
+</dd>
+<dt>Echo</dt>
+<dd>
+Writing a typed character back to the screen. A key reaches the UART as one byte, and nobody shows it unless the reader writes it back: in our system the shell echoes each character, and Backspace as <code>"\b \b"</code>. On Linux the terminal driver echoes in its normal mode. (Lecture 10)
 </dd>
 <dt>ELF (Executable and Linkable Format)</dt>
 <dd>
@@ -395,6 +417,10 @@ A target-specific intermediate file produced by the compiler or assembler, in EL
 <dd>
 Software that helps turn hardware into a usable computer system by providing abstractions, resource management, coordination, protection, and services for programs and users. Two views: the OS as <strong>resource manager</strong> and the OS as <strong>abstract machine</strong>. (Lecture 1)
 </dd>
+<dt>Orphan</dt>
+<dd>
+On Unix, a child whose parent has ended. Process 1 (<code>init</code>, today <code>systemd</code>) adopts it and collects its exit status when it ends, so it does not stay a zombie. (Lecture 10)
+</dd>
 <dt>OS stack</dt>
 <dd>
 The stack on which the OS’s own code runs: the region that the linker script reserves below <code>_stack_top</code>. <code>_start</code> selects it, and <code>main()</code> has run on it since Lecture 2. From Lecture 5 the trap path switches to it explicitly with <code>la sp, _stack_top</code>, so every handler run starts at its top; anything that must outlive one handler run must not live there. <em>See also:</em> process stack. (Lecture 4)
@@ -413,7 +439,7 @@ The machine around the CPU: memory map and devices such as the UART and, in Lect
 </dd>
 <dt>Polling</dt>
 <dd>
-Asking a device again and again whether it is ready, in a loop, until it is. <code>uart_putc()</code> polls the UART’s line status register before each character. <em>See also:</em> memory-mapped register, UART. (Lecture 6)
+Asking a device again and again whether it is ready, in a loop, until it is. <code>uart_putc()</code> polls the UART’s line status register before each character. From Lecture 10 a process polls through a system call: <code>getc</code> returns −1 when nothing was typed, and the shell asks again. <em>See also:</em> busy waiting, memory-mapped register, UART. (Lecture 6; <code>getc</code>, Lecture 10)
 </dd>
 <dt>Preemption</dt>
 <dd>
@@ -433,7 +459,7 @@ The stack of one process: owned stack storage, in our system the array <code>sta
 </dd>
 <dt>Process table</dt>
 <dd>
-The OS’s record of all processes it manages. In the reference implementation an array of pointers to <code>struct process</code>, filled by <code>process_create()</code> in creation order; the position, counted from 1, is the process number in the <code>os:</code> lines. Together with the current process it tells the trap handler which frames exist and whose frame trapped. <em>See also:</em> scheduler. (Lecture 7)
+The OS’s record of all processes it manages. In the reference implementation an array of pointers to <code>struct process</code>, filled by <code>process_create()</code> in creation order; the position, counted from 1, is the process number in the <code>os:</code> lines. Together with the current process it tells the trap handler which frames exist and whose frame trapped. From Lecture 10 a slot becomes free again (<code>NULL</code>) when <code>wait</code> has collected its process, and <code>spawn</code> takes the first free slot, so process numbers are reused and every loop over the table must skip free slots. <em>See also:</em> scheduler. (Lecture 7; free slots, Lecture 10)
 </dd>
 <dt>Program counter (<code>pc</code>)</dt>
 <dd>
@@ -475,6 +501,14 @@ The part of the OS that makes the scheduling decision: which <code>READY</code> 
 <dd>
 A named part of an object file or executable that groups content of one kind; the linker places sections in memory according to the linker script. <code>.text</code> holds instructions, <code>.rodata</code> constant data, <code>.data</code> initialized data, and <code>.bss</code> zero-initialized data, which takes no space in the file. (Lecture 2)
 </dd>
+<dt>Shell</dt>
+<dd>
+A program that reads a command line from the user, splits it into words and carries it out, typically by starting another program and waiting for it. Ours is process 1, created by <code>main.c</code>; it reaches the OS only through system calls: <code>write</code>, <code>getc</code>, <code>spawn</code>, <code>wait</code> and <code>list</code>. <em>See also:</em> spawn and wait. (Lecture 10)
+</dd>
+<dt><code>spawn</code> and <code>wait</code></dt>
+<dd>
+Our system calls 4 and 5 for starting programs. <code>spawn(name)</code> runs the loader inside the trap handler, with interrupts off, and returns the new process’s number (its slot, counted from 1) or the negated reason why it refused. <code>wait(pid, &amp;status)</code> returns 1 while the program runs, or stores its exit status, frees its slot and the load region, and returns 0. Unix uses <code>fork()</code>, <code>exec()</code> and a blocking <code>waitpid()</code> instead. <em>See also:</em> shell, zombie. (Lecture 10)
+</dd>
 <dt>Stack</dt>
 <dd>
 Runtime memory for the data of active function calls: saved call information, saved registers, local variables. Function instructions remain in <code>.text</code>. A stack grows toward lower addresses. <em>See also:</em> stack frame, OS stack, process stack. (Lecture 2; Lecture 3)
@@ -505,7 +539,7 @@ A <strong>synchronous</strong> trap is caused by the instruction being executed 
 </dd>
 <dt>System call</dt>
 <dd>
-A request to the OS made with <code>ecall</code>. In our convention <code>a7</code> selects the service, <code>a0</code> and <code>a1</code> carry arguments, and the OS may return a result in <code>a0</code>: <code>exit</code> is 0, <code>yield</code> is 1. The system call is the request, not the C function that makes it: <code>process_yield()</code> makes the system call <code>yield</code>. For a program built without the OS, the system call is the only way into it: the number replaces every address in the kernel, and <code>write</code> (2) becomes part of the interface. (Lecture 5; as interface, Lecture 9)
+A request to the OS made with <code>ecall</code>. In our convention <code>a7</code> selects the service, <code>a0</code> and <code>a1</code> carry arguments, and the OS may return a result in <code>a0</code>: <code>exit</code> is 0, <code>yield</code> is 1. The system call is the request, not the C function that makes it: <code>process_yield()</code> makes the system call <code>yield</code>. For a program built without the OS, the system call is the only way into it: the number replaces every address in the kernel, and <code>write</code> (2) becomes part of the interface. Checkpoint 3 adds <code>getc</code> (3), <code>spawn</code> (4), <code>wait</code> (5) and <code>list</code> (6); every one answers at once, because the handler runs with interrupts off. (Lecture 5; as interface, Lecture 9; <code>getc</code>, <code>spawn</code>, <code>wait</code>, <code>list</code>, Lecture 10)
 </dd>
 <dt>Tape</dt>
 <dd>
@@ -553,11 +587,15 @@ Course term, not a RISC-V name: the <code>pc</code> value that the CPU records i
 </dd>
 <dt>UART</dt>
 <dd>
-The serial device of our platform through which all output of the course is printed; on QEMU <code>virt</code> its registers start at <code>0x10000000</code>. <code>uart_putc()</code> polls its line status register and stores each character into its transmit register, with ordinary loads and stores. <em>See also:</em> memory-mapped register, polling, platform. (Lecture 6)
+The serial device of our platform through which all output of the course is printed; on QEMU <code>virt</code> its registers start at <code>0x10000000</code>. <code>uart_putc()</code> polls its line status register and stores each character into its transmit register, with ordinary loads and stores. The receive side: the receive buffer register (RBR, offset 0) holds a typed byte, and bit 0 of the line status register (LSR, offset 5) says whether there is one (<code>uart_getc_nonblocking()</code>, Lecture 10). <em>See also:</em> memory-mapped register, polling, platform. (Lecture 6)
 </dd>
 <dt>Yield</dt>
 <dd>
 The running process voluntarily returns control to the operating system while remaining able to resume later. From Lecture 5 <code>process_yield()</code> makes the system call <code>yield</code>. <em>See also:</em> exit. (Lecture 2; Lecture 3)
+</dd>
+<dt>Zombie</dt>
+<dd>
+A finished process whose entry stays because its exit status has not been collected yet; on Unix it is removed when the parent waits for it (<code>Z</code> in <code>ps</code>). In our OS a program is a zombie between its <code>exit</code> and the shell’s successful <code>wait</code>. <em>See also:</em> spawn and wait. (Lecture 10)
 </dd>
 </dl>
 
@@ -966,8 +1004,8 @@ The running process voluntarily returns control to the operating system while re
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/09-loading-programs.html" class="pagination-link" aria-label="Loading Programs">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></span>
+      <a href="../chapters/10-the-shell.html" class="pagination-link" aria-label="The Shell">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Shell</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

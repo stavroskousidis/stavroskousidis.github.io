@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Stavros Kousidis">
+
+<title>10&nbsp; The Shell – BVS1 – Betriebssysteme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/glossary.html" rel="next">
+<link href="../chapters/09-loading-programs.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d1ce83cbcf7f21d8208077a0fee83aa1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/10-the-shell.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Shell</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">BVS1 – Betriebssysteme</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BVS1 – Betriebssysteme</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">From Executing Code to Operating Systems</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-source-to-executables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">From Source to Executables: Toward Processes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-first-process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">First Process: Stop and Continue</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-memory-and-execution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Where Our Code Runs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-entering-the-os.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Entering the OS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-timer-and-preemption.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Timer and Preemption</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-scheduling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Scheduling Several Processes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Review: From Traps to Scheduling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-loading-programs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-the-shell.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Shell</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Downloads</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#where-we-stand" id="toc-where-we-stand" class="nav-link active" data-scroll-target="#where-we-stand"><span class="header-section-number">10.1</span> Where we stand</a>
+  <ul class="collapse">
+  <li><a href="#who-chooses-the-program" id="toc-who-chooses-the-program" class="nav-link" data-scroll-target="#who-chooses-the-program"><span class="header-section-number">10.1.1</span> Who chooses the program?</a></li>
+  <li><a href="#read-echo-dispatch" id="toc-read-echo-dispatch" class="nav-link" data-scroll-target="#read-echo-dispatch"><span class="header-section-number">10.1.2</span> Read, echo, dispatch</a></li>
+  </ul></li>
+  <li><a href="#read-from-the-key-to-the-shell" id="toc-read-from-the-key-to-the-shell" class="nav-link" data-scroll-target="#read-from-the-key-to-the-shell"><span class="header-section-number">10.2</span> Read: from the key to the shell</a>
+  <ul class="collapse">
+  <li><a href="#the-keyboard-side-of-the-uart" id="toc-the-keyboard-side-of-the-uart" class="nav-link" data-scroll-target="#the-keyboard-side-of-the-uart"><span class="header-section-number">10.2.1</span> The keyboard side of the UART</a></li>
+  <li><a href="#getc-a-system-call-that-never-waits" id="toc-getc-a-system-call-that-never-waits" class="nav-link" data-scroll-target="#getc-a-system-call-that-never-waits"><span class="header-section-number">10.2.2</span> <code>getc</code>: a system call that never waits</a></li>
+  </ul></li>
+  <li><a href="#echo-the-shell-draws-the-line" id="toc-echo-the-shell-draws-the-line" class="nav-link" data-scroll-target="#echo-the-shell-draws-the-line"><span class="header-section-number">10.3</span> Echo: the shell draws the line</a>
+  <ul class="collapse">
+  <li><a href="#one-byte-four-cases" id="toc-one-byte-four-cases" class="nav-link" data-scroll-target="#one-byte-four-cases"><span class="header-section-number">10.3.1</span> One byte, four cases</a></li>
+  <li><a href="#one-line-keystroke-by-keystroke" id="toc-one-line-keystroke-by-keystroke" class="nav-link" data-scroll-target="#one-line-keystroke-by-keystroke"><span class="header-section-number">10.3.2</span> One line, keystroke by keystroke</a></li>
+  </ul></li>
+  <li><a href="#dispatch-from-words-to-action" id="toc-dispatch-from-words-to-action" class="nav-link" data-scroll-target="#dispatch-from-words-to-action"><span class="header-section-number">10.4</span> Dispatch: from words to action</a>
+  <ul class="collapse">
+  <li><a href="#words-the-line-cut-in-place" id="toc-words-the-line-cut-in-place" class="nav-link" data-scroll-target="#words-the-line-cut-in-place"><span class="header-section-number">10.4.1</span> Words: the line cut in place</a></li>
+  <li><a href="#the-command-table" id="toc-the-command-table" class="nav-link" data-scroll-target="#the-command-table"><span class="header-section-number">10.4.2</span> The command table</a></li>
+  <li><a href="#the-shell-is-process-1" id="toc-the-shell-is-process-1" class="nav-link" data-scroll-target="#the-shell-is-process-1"><span class="header-section-number">10.4.3</span> The shell is process 1</a></li>
+  </ul></li>
+  <li><a href="#run-spawn-and-wait" id="toc-run-spawn-and-wait" class="nav-link" data-scroll-target="#run-spawn-and-wait"><span class="header-section-number">10.5</span> Run: <code>spawn</code> and <code>wait</code></a>
+  <ul class="collapse">
+  <li><a href="#two-new-system-calls" id="toc-two-new-system-calls" class="nav-link" data-scroll-target="#two-new-system-calls"><span class="header-section-number">10.5.1</span> Two new system calls</a></li>
+  <li><a href="#one-command-from-enter-to-the-next-prompt" id="toc-one-command-from-enter-to-the-next-prompt" class="nav-link" data-scroll-target="#one-command-from-enter-to-the-next-prompt"><span class="header-section-number">10.5.2</span> One command, from Enter to the next prompt</a></li>
+  <li><a href="#the-exit-status-from-return-0-to-the-shell" id="toc-the-exit-status-from-return-0-to-the-shell" class="nav-link" data-scroll-target="#the-exit-status-from-return-0-to-the-shell"><span class="header-section-number">10.5.3</span> The exit status, from <code>return 0</code> to the shell</a></li>
+  <li><a href="#what-waiting-costs" id="toc-what-waiting-costs" class="nav-link" data-scroll-target="#what-waiting-costs"><span class="header-section-number">10.5.4</span> What waiting costs</a></li>
+  <li><a href="#after-wait-the-slot-is-free" id="toc-after-wait-the-slot-is-free" class="nav-link" data-scroll-target="#after-wait-the-slot-is-free"><span class="header-section-number">10.5.5</span> After <code>wait</code>, the slot is free</a></li>
+  <li><a href="#what-if-a-piece-is-missing" id="toc-what-if-a-piece-is-missing" class="nav-link" data-scroll-target="#what-if-a-piece-is-missing"><span class="header-section-number">10.5.6</span> What if a piece is missing?</a></li>
+  <li><a href="#unix-who-collects-the-status" id="toc-unix-who-collects-the-status" class="nav-link" data-scroll-target="#unix-who-collects-the-status"><span class="header-section-number">10.5.7</span> Unix: who collects the status?</a></li>
+  </ul></li>
+  <li><a href="#all-pieces-together" id="toc-all-pieces-together" class="nav-link" data-scroll-target="#all-pieces-together"><span class="header-section-number">10.6</span> All pieces together</a>
+  <ul class="collapse">
+  <li><a href="#every-file-of-the-checkpoint-3-system" id="toc-every-file-of-the-checkpoint-3-system" class="nav-link" data-scroll-target="#every-file-of-the-checkpoint-3-system"><span class="header-section-number">10.6.1</span> Every file of the Checkpoint 3 system</a></li>
+  <li><a href="#from-reset-to-the-next-prompt" id="toc-from-reset-to-the-next-prompt" class="nav-link" data-scroll-target="#from-reset-to-the-next-prompt"><span class="header-section-number">10.6.2</span> From reset to the next prompt</a></li>
+  </ul></li>
+  <li><a href="#limits-and-outlook" id="toc-limits-and-outlook" class="nav-link" data-scroll-target="#limits-and-outlook"><span class="header-section-number">10.7</span> Limits and outlook</a></li>
+  <li><a href="#key-ideas" id="toc-key-ideas" class="nav-link" data-scroll-target="#key-ideas"><span class="header-section-number">10.8</span> Key ideas</a></li>
+  <li><a href="#related-exercise-and-checkpoint" id="toc-related-exercise-and-checkpoint" class="nav-link" data-scroll-target="#related-exercise-and-checkpoint">Related Exercise and Checkpoint</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Shell</span></h1>
+<p class="subtitle lead">Winter Semester 2026/2027</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Stavros Kousidis </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            ICCT
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>With Lecture 9 the OS can load a program that was built without it: the loader finds the program on the tape, copies it into the load region and creates a process for it. But which program it loads is still written into <code>main.c</code> and fixed when the OS is built. This chapter asks: <strong>how does a line that a user types become a running program, and how is the system ready for the next line?</strong></p>
+<p>The answer is a <strong>shell</strong>: a process that reads a key, echoes it, and at Enter dispatches on the first word of the line. Each of these steps needs a mechanism. A system call <code>getc</code> brings the keyboard’s bytes to the shell; the shell itself writes them back to the screen; a provided function cuts the line into words, and the shell compares the first word with its commands. Two more system calls, <code>spawn</code> and <code>wait</code>, let the shell ask the OS to load and start a program and to learn when and how it ended; and when <code>wait</code> has collected a finished program, its slot in the process table becomes free for the next one. The chapter ends with all files of the Checkpoint 3 system in one map, from <code>start.S</code> to your own program. Exercise 9 lets you write the shell against a provided kernel; for Checkpoint 3 you write the kernel side as well. After this chapter, nothing new is required for Checkpoint 3.</p>
+<!-- Generated by build/deck-figures.py; do not edit. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23373b"></path></marker>
+    <marker id="ah-os" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#eb811b"></path></marker>
+    <marker id="ah-pa" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db5"></path></marker>
+    <marker id="ah-pb" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"></path></marker>
+    <marker id="ah-dev" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b4fa0"></path></marker>
+    <marker id="ah-bad" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"></path></marker>
+    <marker id="ah-gray" viewbox="0 0 10 10" refx="9" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c7a7d"></path></marker>
+  </defs></svg>
+<style>
+:root {
+  --bvs-teal: #23373b;
+  --bvs-orange: #eb811b;
+  --os: #eb811b;
+  --os-soft: #fde6cf;
+  --cpu: #23373b;
+  --cpu-soft: #dde5e6;
+  --pa: #2f6db5;
+  --pa-soft: #d9e6f6;
+  --pb: #2e8b57;
+  --pb-soft: #d6efe0;
+  --dev: #7b4fa0;
+  --dev-soft: #ebe1f4;
+  --idle: #8d979a;
+  --idle-soft: #eceff0;
+  --mem: #f4f1ea;
+  --bad: #c0392b;
+  --bad-soft: #f8dcd8;
+}
+svg.viz {
+  display: block;
+  margin: 0 auto;
+  font-family: "Fira Sans", "Source Sans Pro", "Noto Sans", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+  overflow: visible;
+}
+svg.viz text {
+  font-size: 20px;
+  fill: #23373b;
+}
+svg.viz text.mono,
+svg.viz tspan.mono {
+  font-family: "Fira Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace;
+  font-size: 18px;
+}
+svg.viz text.small {
+  font-size: 16px;
+}
+svg.viz text.small tspan.mono {
+  font-size: inherit;
+}
+svg.viz text.big {
+  font-size: 24px;
+  font-weight: 600;
+}
+svg.viz text.white {
+  fill: #ffffff;
+}
+svg.viz text.c {
+  text-anchor: middle;
+}
+svg.viz text.r {
+  text-anchor: end;
+}
+svg.viz .box {
+  fill: #ffffff;
+  stroke: #23373b;
+  stroke-width: 2;
+}
+svg.viz .os { fill: var(--os-soft); stroke: var(--os); stroke-width: 2; }
+svg.viz .os-solid { fill: var(--os); stroke: var(--os); }
+svg.viz .cpu { fill: var(--cpu-soft); stroke: var(--cpu); stroke-width: 2; }
+svg.viz .cpu-solid { fill: var(--cpu); stroke: var(--cpu); }
+svg.viz .pa { fill: var(--pa-soft); stroke: var(--pa); stroke-width: 2; }
+svg.viz .pa-solid { fill: var(--pa); stroke: var(--pa); }
+svg.viz .pb { fill: var(--pb-soft); stroke: var(--pb); stroke-width: 2; }
+svg.viz .pb-solid { fill: var(--pb); stroke: var(--pb); }
+svg.viz .dev { fill: var(--dev-soft); stroke: var(--dev); stroke-width: 2; }
+svg.viz .idle { fill: var(--idle-soft); stroke: var(--idle); stroke-width: 2; }
+svg.viz .idle-solid { fill: var(--idle); stroke: var(--idle); }
+svg.viz .mem { fill: var(--mem); stroke: #b9b0a0; stroke-width: 1.5; }
+svg.viz .bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 2; }
+svg.viz .line { stroke: #23373b; stroke-width: 2.5; fill: none; }
+svg.viz .line-os { stroke: var(--os); stroke-width: 3; fill: none; }
+svg.viz .line-pa { stroke: var(--pa); stroke-width: 3; fill: none; }
+svg.viz .line-pb { stroke: var(--pb); stroke-width: 3; fill: none; }
+svg.viz .line-dev { stroke: var(--dev); stroke-width: 3; fill: none; }
+svg.viz .line-bad { stroke: var(--bad); stroke-width: 3; fill: none; }
+svg.viz .line-thin { stroke: #6c7a7d; stroke-width: 1.5; fill: none; }
+svg.viz .dashed { stroke-dasharray: 8 6; }
+svg.viz .dotted { stroke-dasharray: 2 5; }
+svg.viz .t-os { fill: #9a4c0b; }
+svg.viz .t-pa { fill: var(--pa); }
+svg.viz .t-pb { fill: var(--pb); }
+svg.viz .t-dev { fill: var(--dev); }
+svg.viz .t-bad { fill: var(--bad); }
+svg.viz .t-muted { fill: #6c7a7d; }
+svg.viz .fragment {
+  transition: opacity 0.35s ease;
+}
+svg.viz .clickable {
+  cursor: pointer;
+}
+svg.viz text.mmt { font-size: 14px; }
+svg.viz text.mmn { font-size: 12px; fill: #6c7a7d; }
+svg.viz text.mmh { font-size: 15px; font-weight: 600; }
+svg.viz text.mmm { font-family: "Fira Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace; font-size: 13px; }
+svg.viz text.t-teal { fill: #23373b; font-weight: 600; }
+svg.viz text.t-pb { fill: var(--pb); font-weight: 600; }
+svg.viz text.t-os { fill: #9a4c0b; font-weight: 600; }
+svg.viz text.t-dev { fill: var(--dev); font-weight: 600; }
+svg.viz .mmc { fill-opacity: 0.35; stroke-width: 1; }
+svg.viz .mmr { stroke-width: 1.2; }
+svg.viz .mmr.hl { stroke-width: 3.5; }
+svg.viz .dim { opacity: 0.45; }
+.viz-figure svg.viz { width: 100%; height: auto; overflow: hidden; }
+.mm-fit { width: 100%; overflow: hidden; }
+.viz-figure { margin: 1rem 0 1.5rem; }
+.viz-figure [data-hidden] { opacity: 0; pointer-events: none; }
+.viz-figure [data-step], .viz-figure [data-from], .viz-figure [data-until], .viz-figure .fragment { transition: opacity 0.3s ease; }
+.viz-controls { text-align: center; margin-top: 0.4rem; font-size: 0.9rem; }
+.viz-controls button { margin: 0 0.25rem; padding: 0.1rem 0.7rem; border: 1px solid #23373b; border-radius: 4px; background: #fff; color: #23373b; cursor: pointer; }
+.viz-controls button:hover { background: #eb811b; border-color: #eb811b; color: #fff; }
+.viz-figure .widget-controls { text-align: center; margin-top: 0.4rem; }
+.viz-figure button.bvs-btn, .viz-controls button { font-size: 0.9rem; margin: 0 0.25rem; padding: 0.1rem 0.7rem; border: 1px solid #23373b; border-radius: 4px; background: #fff; color: #23373b; cursor: pointer; }
+.viz-figure button.bvs-btn:hover { background: #eb811b; border-color: #eb811b; color: #fff; }
+.viz-figure svg.viz .clickable { cursor: pointer; }
+.viz-controls span { display: inline-block; min-width: 6.5em; color: #6c7a7d; }
+.deck-widget .w-fit { width: 100%; overflow: hidden; }
+.deck-widget .w-inner { width: 1180px; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // The slides let drawings reach beyond the viewBox; fit the viewBox to the
+  // whole drawing (all steps), so the picture scales into the text column.
+  document.querySelectorAll(".viz-figure svg.viz").forEach(function (svg) {
+    try {
+      var b = svg.getBBox(), pad = 6;
+      svg.setAttribute("viewBox", [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad].join(" "));
+      svg.removeAttribute("width"); svg.removeAttribute("height");
+    } catch (e) {}
+  });
+  document.querySelectorAll(".viz-figure[data-steps]").forEach(function (fig) {
+    var n = Number(fig.dataset.steps);
+    var frags = Array.prototype.slice.call(fig.querySelectorAll(".fragment"));
+    frags.forEach(function (f, i) { if (!f.dataset.fragmentIndex) f.dataset.fragmentIndex = String(i + 1); });
+    function listed(v, s) { return v.split(/\s+/).filter(Boolean).map(Number).indexOf(s) !== -1; }
+    var label = document.createElement("span");
+    function show(step) {
+      fig.dataset.current = step;
+      fig.querySelectorAll("[data-step], [data-from], [data-until], .fragment").forEach(function (el) {
+        var ok = true;
+        if (el.hasAttribute("data-step")) ok = ok && listed(el.getAttribute("data-step"), step);
+        if (el.hasAttribute("data-from")) ok = ok && step >= Number(el.getAttribute("data-from"));
+        if (el.hasAttribute("data-until")) ok = ok && step <= Number(el.getAttribute("data-until"));
+        if (el.classList.contains("fragment")) ok = ok && step >= Number(el.dataset.fragmentIndex);
+        if (ok) el.removeAttribute("data-hidden"); else el.setAttribute("data-hidden", "");
+      });
+      label.textContent = (fig.dataset.kind === "stepper" ? "Scenario " + (step + 1) + " / " + (n + 1) : "Step " + step + " / " + n);
+    }
+    var bar = document.createElement("div");
+    bar.className = "viz-controls";
+    [["\u23ee Start", function () { show(0); }], ["\u25c0 Back", function () { show(Math.max(0, Number(fig.dataset.current) - 1)); }]]
+      .forEach(function (b) { var x = document.createElement("button"); x.type = "button"; x.textContent = b[0]; x.onclick = b[1]; bar.appendChild(x); });
+    bar.appendChild(label);
+    var next = document.createElement("button");
+    next.type = "button"; next.textContent = "Next \u25b6";
+    next.onclick = function () { show(Math.min(n, Number(fig.dataset.current) + 1)); };
+    bar.appendChild(next);
+    fig.appendChild(bar);
+    show(fig.dataset.kind === "build" ? n : 0);
+  });
+  // Widgets are laid out for the 1180-pixel slide; scale them into the column.
+  document.querySelectorAll(".deck-widget .w-fit").forEach(function (fit) {
+    var inner = fit.querySelector(".w-inner");
+    var scale = function () { fit.style.zoom = 1; fit.style.zoom = Math.min(1, fit.clientWidth / inner.offsetWidth); };
+    scale();
+    window.addEventListener("resize", scale);
+  });
+});
+</script>
+<p>The pictures and models in this chapter are those of the lecture slides. In the HTML version of this script you can use them as in the lecture: the keystroke stepper and the run timeline can be stepped through, and in the map of all files you can click a file for its role.</p>
+<section id="where-we-stand" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="where-we-stand"><span class="header-section-number">10.1</span> Where we stand</h2>
+<section id="who-chooses-the-program" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="who-chooses-the-program"><span class="header-section-number">10.1.1</span> Who chooses the program?</h3>
+<p>In Exercise 8 the start-up code of the OS decides which program runs:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Exercise 8: main.c, the OS start-up */</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>loader_load<span class="op">(</span><span class="st">"hello"</span><span class="op">,</span> <span class="op">&amp;</span>program<span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>os_run<span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>make run PROGRAM=count</code> changes the name, but only by building the OS again. A user who wants to type <code>count</code> while the system runs needs four things that are still missing: a way to read the keyboard, a program that reads the line and understands it, loading while the OS runs and not only before <code>os_run()</code>, and a way to learn when the program has finished and how. Each section of this chapter adds one of them.</p>
+</section>
+<section id="read-echo-dispatch" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="read-echo-dispatch"><span class="header-section-number">10.1.2</span> Read, echo, dispatch</h3>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="516" viewbox="0 0 1180 516" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect x="20" y="6" width="780" height="468" rx="10" class="box" style="fill:none;stroke-dasharray:8 6"></rect>
+<text x="36" y="30" class="small t-pa">the shell, process 1: this loop never ends</text>
+<rect x="290" y="40" width="240" height="44" rx="8" class="pa"></rect><text x="410" y="68" class="c mono">bvs1&gt;</text>
+<path d="M410,86 V 104" class="line" marker-end="url(#ah)"></path>
+<rect x="290" y="106" width="240" height="44" rx="8" class="pa"></rect><text x="410" y="134" class="c">read one key</text>
+<path d="M410,152 V 170" class="line" marker-end="url(#ah)"></path>
+<rect x="290" y="172" width="240" height="44" rx="8" class="pa"></rect><text x="410" y="200" class="c">echo it</text>
+<path d="M410,218 V 236" class="line" marker-end="url(#ah)"></path>
+<rect x="320" y="238" width="180" height="44" rx="8" class="pa"></rect><text x="410" y="266" class="c">Enter?</text>
+<path d="M318,260 H 262 V 128 H 286" class="line" marker-end="url(#ah)"></path><text x="252" y="198" class="small t-muted" text-anchor="end">no: the next key</text>
+<path d="M410,284 V 302" class="line" marker-end="url(#ah)"></path><text x="422" y="298" class="small t-muted">yes</text>
+<rect x="250" y="304" width="320" height="44" rx="8" class="pa"></rect><text x="410" y="332" class="c">dispatch on the first word</text>
+<path d="M300,350 L 105,378" class="line" marker-end="url(#ah)"></path>
+<path d="M355,350 L 240,378" class="line" marker-end="url(#ah)"></path>
+<path d="M410,350 L 375,378" class="line" marker-end="url(#ah)"></path>
+<path d="M465,350 L 525,378" class="line" marker-end="url(#ah)"></path>
+<path d="M520,350 L 695,378" class="line" marker-end="url(#ah)"></path>
+<rect x="40" y="380" width="130" height="52" rx="8" class="box"></rect><text x="105" y="402" class="c mono small">help</text><text x="105" y="424" class="c small">the commands</text>
+<rect x="180" y="380" width="120" height="52" rx="8" class="box"></rect><text x="240" y="402" class="c mono small">list</text><text x="240" y="424" class="c small">the tape</text>
+<rect x="310" y="380" width="130" height="52" rx="8" class="box"></rect><text x="375" y="402" class="c small">empty line</text><text x="375" y="424" class="c small">prompt again</text>
+<rect x="450" y="380" width="150" height="52" rx="8" class="box"></rect><text x="525" y="402" class="c small">anything else</text><text x="525" y="424" class="c mono small">unknown command</text>
+<rect x="610" y="380" width="170" height="52" rx="8" class="box"></rect><text x="695" y="402" class="c mono small">run NAME</text><text x="695" y="424" class="c small">start, wait for the end</text>
+<path d="M105,434 V 456" class="line"></path><path d="M240,434 V 456" class="line"></path><path d="M375,434 V 456" class="line"></path><path d="M525,434 V 456" class="line"></path><path d="M695,434 V 456" class="line"></path>
+<path d="M695,456 H 32 V 62 H 286" class="line" marker-end="url(#ah)"></path><text x="44" y="250" class="small t-muted" transform="rotate(-90 44 250)" text-anchor="middle">back to the prompt</text>
+<text x="830" y="30" class="small t-os">system calls into the OS</text>
+<path d="M532,128 H 820" class="line-os" style="stroke-dasharray:4 4"></path>
+<text x="830" y="134" class="small"><tspan class="mono t-os">getc</tspan>: a key, or −1</text>
+<path d="M532,194 H 820" class="line-os" style="stroke-dasharray:4 4"></path>
+<text x="830" y="200" class="small"><tspan class="mono t-os">write</tspan>: the key to the screen</text>
+<path d="M782,406 H 820" class="line-os" style="stroke-dasharray:4 4"></path>
+<text x="830" y="402" class="small"><tspan class="mono t-os">spawn</tspan>, then <tspan class="mono t-os">wait</tspan></text>
+<text x="830" y="428" class="small t-muted">for list: the system call <tspan class="mono">list</tspan></text>
+</svg>
+</div>
+<p>The shell is process 1, and its whole life is one loop that never ends. It prints a prompt and reads one key; it echoes the key, so that the user sees it; and it reads the next key until Enter arrives. Then it looks at the first word of the line and decides what to do: print the commands, list the tape, run a program, or say that it does not know the command. After that, the prompt again.</p>
+<p>The decision at the end is a <strong>dispatch</strong>: one value selects one of several branches. You know two dispatchers of this kind already, both in <code>kernel.c</code>:</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="456" viewbox="0 0 1180 456" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect x="20" y="20" width="360" height="330" rx="8" class="os"></rect>
+<text x="36" y="50" class="small t-os">trap_handler()   key: mcause</text>
+<text x="36" y="96" class="small">timer interrupt (7)</text><text x="364" y="96" class="r small">re-arm, next process</text>
+<text x="36" y="132" class="small">ecall (11)</text><text x="364" y="132" class="r small">handle_syscall()</text>
+<text x="36" y="168" class="small t-bad">anything else</text><text x="364" y="168" class="r small t-bad">end the process, −1</text>
+<text x="36" y="340" class="small t-muted">Lectures 5, 6</text>
+<path d="M380,128 H 408" class="line" marker-end="url(#ah)"></path>
+<rect x="410" y="20" width="360" height="330" rx="8" class="os"></rect>
+<text x="426" y="50" class="small t-os">handle_syscall()   key: a7</text>
+<text x="426" y="96" class="mono small">0 exit</text><text x="754" y="96" class="r small">FINISHED, status</text>
+<text x="426" y="132" class="mono small">2 write</text><text x="754" y="132" class="r small">bytes to the UART</text>
+<text x="426" y="168" class="mono small">3 getc</text><text x="754" y="168" class="r small t-os">today</text>
+<text x="426" y="204" class="mono small">4 spawn</text><text x="754" y="204" class="r small t-os">today</text>
+<text x="426" y="240" class="mono small">5 wait</text><text x="754" y="240" class="r small t-os">today</text>
+<text x="426" y="276" class="mono small">6 list</text><text x="754" y="276" class="r small t-os">today</text>
+<text x="426" y="312" class="small t-bad">anything else</text><text x="754" y="312" class="r small t-bad">end the process, −1</text>
+<text x="426" y="340" class="small t-muted">Lectures 5, 8, 9, 10</text>
+<rect x="800" y="20" width="360" height="330" rx="8" class="pa"></rect>
+<text x="816" y="50" class="small t-pa">the shell   key: first word</text>
+<text x="816" y="96" class="mono small">help</text><text x="1144" y="96" class="r small">print the commands</text>
+<text x="816" y="132" class="mono small">list</text><text x="1144" y="132" class="r small">the programs on the tape</text>
+<text x="816" y="168" class="mono small">run NAME</text><text x="1144" y="168" class="r small">spawn, then wait</text>
+<text x="816" y="204" class="small">empty line</text><text x="1144" y="204" class="r small">prompt again</text>
+<text x="816" y="240" class="small t-bad">anything else</text><text x="1144" y="240" class="r small t-bad">unknown command</text>
+<text x="816" y="340" class="small t-muted">today, Exercise 9</text>
+<text x="590" y="394" class="c">Look at one key, choose one branch, and answer every unknown key in a defined way.</text>
+</svg>
+</div>
+<p>The trap handler looks at <code>mcause</code> (Lectures 5 and 6): a timer interrupt re-arms the timer and lets the next process run, an <code>ecall</code> goes to the system-call handler, anything else ends the process. The system-call handler looks at <code>a7</code>: exit, write, and today <code>getc</code>, <code>spawn</code>, <code>wait</code> and <code>list</code>; an unknown number ends the process. The shell looks at the first word. The pattern is the same three times: one key, one branch per known value, and a defined answer for every unknown value. One difference matters: the first two run in the OS, with interrupts off, so each of their branches must finish at once. The shell is a process. It can take its time, the timer can preempt it, and it can wait by asking again.</p>
+<p>Each piece of the loop needs its own mechanism, and the rest of the chapter goes through them in order:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 28%">
+<col style="width: 54%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piece</th>
+<th>Question</th>
+<th>Mechanism</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>read</td>
+<td>How does a key reach the shell?</td>
+<td>UART receive register; system call <code>getc</code> that never waits</td>
+<td>OS</td>
+</tr>
+<tr class="even">
+<td>echo</td>
+<td>How does the key reach the screen?</td>
+<td>the shell writes it back with <code>write</code>; Backspace as <code>\b \b</code></td>
+<td>shell</td>
+</tr>
+<tr class="odd">
+<td>dispatch</td>
+<td>What does the line mean?</td>
+<td>Enter ends it; cut into words; compare the first word</td>
+<td>shell</td>
+</tr>
+<tr class="even">
+<td>run</td>
+<td>How does a program start?</td>
+<td><code>spawn</code>: the loader inside the trap handler</td>
+<td>OS</td>
+</tr>
+<tr class="odd">
+<td>wait</td>
+<td>When has it ended, and how?</td>
+<td><code>wait</code>: “still running”, or the exit status</td>
+<td>OS</td>
+</tr>
+<tr class="even">
+<td>free</td>
+<td>Is there room for the next one?</td>
+<td><code>wait</code> frees the slot; the next <code>spawn</code> reuses it</td>
+<td>OS</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="read-from-the-key-to-the-shell" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="read-from-the-key-to-the-shell"><span class="header-section-number">10.2</span> Read: from the key to the shell</h2>
+<section id="the-keyboard-side-of-the-uart" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="the-keyboard-side-of-the-uart"><span class="header-section-number">10.2.1</span> The keyboard side of the UART</h3>
+<p>The UART that prints all our output also receives. On QEMU <code>virt</code> its receive side is two registers of the same device at <code>0x10000000</code>: the <strong>receive buffer register</strong> (RBR, offset 0) holds the byte that arrived, and bit 0 of the <strong>line status register</strong> (LSR, offset 5), <em>data ready</em>, tells whether there is one. Reading RBR takes the byte and clears data ready; the next key sets it again.</p>
+<p>The provided <code>uart.c</code> of Checkpoint 3 adds one function:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> uart_getc_nonblocking<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">((</span>uart0<span class="op">[</span>UART_LSR<span class="op">]</span> <span class="op">&amp;</span> UART_LSR_DR<span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>                 <span class="co">/* nothing typed yet */</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> uart0<span class="op">[</span>UART_RBR<span class="op">];</span>        <span class="co">/* the byte; reading it clears data ready */</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With <code>-nographic</code>, QEMU puts the host terminal into raw mode: every key goes to the UART as one byte, Enter as <code>\r</code> (13), Backspace usually as <code>0x7f</code> (127), and the host echoes nothing. If a key arrives before the previous byte was read, QEMU holds it back until the receiver is empty, so no byte is lost; a real UART without a free place in its buffer would lose it (an <em>overrun</em>).</p>
+</section>
+<section id="getc-a-system-call-that-never-waits" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="getc-a-system-call-that-never-waits"><span class="header-section-number">10.2.2</span> <code>getc</code>: a system call that never waits</h3>
+<p>A process cannot read the UART itself in our design: it asks the OS with a system call <code>getc</code> (number 3), and the OS answers with the byte or with −1:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> SYS_GETC<span class="op">:</span>      <span class="co">/* in your trap_handler() */</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    frame<span class="op">-&gt;</span>regs<span class="op">[</span>REG_A0<span class="op">]</span> <span class="op">=</span> uart_getc_nonblocking<span class="op">();</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> frame<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="514" viewbox="0 0 1180 514" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="72" class="small t-pa">the shell</text>
+<text x="20" y="90" class="small t-pa" style="font-size:13px">in its time slices</text>
+<text x="20" y="156" class="small t-os">trap handler</text>
+<text x="20" y="240" class="small t-pb">another process</text>
+<text x="20" y="336" class="small t-dev">UART 0x10000000</text>
+<rect x="176" y="40" width="116" height="52" rx="4" class="pa"></rect><text x="234.0" y="62" class="c small mono" style="font-size:15px">getc()</text><text x="234.0" y="83" class="c small" style="font-size:15px">ecall</text>
+<path d="M282,92 L 312,122" class="line" marker-end="url(#ah)"></path>
+<rect x="302" y="124" width="116" height="52" rx="4" class="os"></rect><text x="360.0" y="146" class="c small" style="font-size:15px">LSR bit 0 = 0</text><text x="360.0" y="167" class="c small" style="font-size:15px">a0 = −1</text>
+<path d="M408,124 L 438,94" class="line" marker-end="url(#ah)"></path>
+<rect x="428" y="40" width="116" height="52" rx="4" class="pa"></rect><text x="486.0" y="62" class="c small" style="font-size:15px">−1: no key</text><text x="486.0" y="83" class="c small" style="font-size:15px">ask again</text>
+<path d="M534,92 L 564,122" class="line" marker-end="url(#ah)"></path>
+<rect x="554" y="124" width="116" height="52" rx="4" class="os"></rect><text x="612.0" y="146" class="c small" style="font-size:15px">LSR bit 0 = 0</text><text x="612.0" y="167" class="c small" style="font-size:15px">a0 = −1</text>
+<path d="M660,124 L 690,94" class="line" marker-end="url(#ah)"></path>
+<rect x="680" y="40" width="116" height="52" rx="4" class="pa"></rect><text x="738.0" y="62" class="c small" style="font-size:15px">−1: no key</text><text x="738.0" y="83" class="c small" style="font-size:15px">ask again</text>
+<rect x="806" y="208" width="116" height="52" rx="4" class="pb"></rect><text x="864.0" y="230" class="c small" style="font-size:15px">another</text><text x="864.0" y="251" class="c small" style="font-size:15px">process</text>
+<text x="864.0" y="277" class="c small t-pb" style="font-size:13px">if one is READY,</text><text x="864.0" y="292" class="c small t-pb" style="font-size:13px">else the shell again</text>
+<rect x="932" y="40" width="116" height="52" rx="4" class="pa"></rect><text x="990.0" y="62" class="c small mono" style="font-size:15px">getc()</text><text x="990.0" y="83" class="c small" style="font-size:15px">ecall</text>
+<path d="M1038,92 L 1068,122" class="line" marker-end="url(#ah)"></path>
+<rect x="1058" y="124" width="116" height="52" rx="4" class="os"></rect><text x="1116.0" y="146" class="c small" style="font-size:15px">LSR bit 0 = 1</text><text x="1116.0" y="167" class="c small" style="font-size:15px">a0 = 'r'</text>
+<path d="M801.0,34 V 266" class="line-bad" style="stroke-dasharray:5 4"></path>
+<path d="M927.0,34 V 266" class="line-bad" style="stroke-dasharray:5 4"></path>
+<text x="801.0" y="26" class="c small t-bad">timer</text><text x="927.0" y="26" class="c small t-bad">timer</text>
+<rect x="176" y="312" width="688.0" height="36" rx="4" class="dev" style="opacity:0.55"></rect><text x="520.0" y="336" class="c small">LSR bit 0 = 0: no byte in RBR</text>
+<rect x="868.0" y="312" width="306.0" height="36" rx="4" class="dev"></rect><text x="1019.0" y="336" class="c small">LSR bit 0 = 1, RBR = 'r'</text>
+<path d="M868.0,364 V 352" class="line-pb"></path><text x="868.0" y="382" class="c small t-pb">key r pressed</text>
+<path d="M1116.0,176 V 310" class="line-os" style="stroke-dasharray:4 4" marker-end="url(#ah-os)"></path>
+<text x="1124.0" y="238" class="small t-os">reads</text>
+<text x="20" y="420" class="small"><tspan class="t-os">−1 is not an error:</tspan> it means "no key yet, ask again". A key is a byte, 0 to 255, so −1 is never a key.</text>
+<text x="20" y="446" class="small"><tspan class="t-os">The handler looks once and answers at once:</tspan> interrupts are off in it. Waiting there would stop the whole system.</text>
+<text x="20" y="472" class="small"><tspan class="t-dev">UART registers:</tspan> the Receive Buffer Register RBR (offset 0) holds the byte; bit 0 of the Line Status Register LSR (offset 5) says whether there is one.</text>
+</svg>
+</div>
+<p>Why not wait in the handler until a key arrives? Since Lecture 6 you know that a trap clears <code>mstatus.MIE</code>: the handler runs with interrupts off, and <code>mret</code> turns them on again only on the way out. A handler that looped until a key arrived would take no timer interrupt while it waits. Nothing else would run, not even the idle process; the whole system would stand still until someone types. So the rule for every system call of Checkpoint 3 is: <strong>answer at once</strong>. −1 means “nothing yet”, and the process asks again. Between two questions it is an ordinary process, so the timer can switch to another one.</p>
+<p>How does the shell get its key, then? It never learns that a key was pressed. It asks, the <code>ecall</code> takes it into the trap handler, the handler looks once at bit 0 of the line status register and answers at once. −1 is not an error: it means “no key yet, ask again”, and because a key is a byte from 0 to 255, −1 can never be confused with a key (like <code>EOF</code> for C’s <code>getchar()</code>). A key that is pressed while another process runs waits in the UART’s receive register, with bit 0 set, until the shell’s next <code>getc</code> finds it.</p>
+<p>This is <strong>polling</strong> again, as <code>uart_putc()</code> polls the line status register before each character, only now a process polls through a system call. Real systems block the reader instead; Lecture 11 shows this on Linux.</p>
+</section>
+</section>
+<section id="echo-the-shell-draws-the-line" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="echo-the-shell-draws-the-line"><span class="header-section-number">10.3</span> Echo: the shell draws the line</h2>
+<section id="one-byte-four-cases" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="one-byte-four-cases"><span class="header-section-number">10.3.1</span> One byte, four cases</h3>
+<p>A line is the shell’s work, byte by byte. For every byte that <code>getc</code> returns, the shell has four cases:</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="466" viewbox="0 0 1180 466" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect x="20" y="170" width="200" height="80" rx="8" class="os"></rect><text x="120" y="204" class="c mono">int c = getc()</text><text x="120" y="230" class="c small">ask the OS</text>
+<path d="M222,210 C 260,210 260,60 300,60" class="line" marker-end="url(#ah)"></path>
+<path d="M222,210 C 270,210 270,160 300,160" class="line" marker-end="url(#ah)"></path>
+<path d="M222,210 C 270,210 270,260 300,260" class="line" marker-end="url(#ah)"></path>
+<path d="M222,210 C 260,210 260,360 300,360" class="line" marker-end="url(#ah)"></path>
+<rect x="302" y="30" width="250" height="60" rx="6" class="box"></rect><text x="318" y="67" class="small">−1: nothing typed</text>
+<rect x="302" y="130" width="250" height="60" rx="6" class="box"></rect><text x="318" y="167" class="small">a character</text>
+<rect x="302" y="230" width="250" height="60" rx="6" class="box"></rect><text x="318" y="254" class="small">Backspace key: 127 (DEL)</text><text x="318" y="278" class="small">or 8 (BS), by terminal</text>
+<rect x="302" y="330" width="250" height="60" rx="6" class="box"></rect><text x="318" y="354" class="small">Enter: 13 (<tspan class="mono">\r</tspan>) from a terminal,</text><text x="318" y="378" class="small">10 (<tspan class="mono">\n</tspan>) from a pipe</text>
+<path d="M554,60 H 600" class="line" marker-end="url(#ah)"></path><path d="M554,160 H 600" class="line" marker-end="url(#ah)"></path>
+<path d="M554,260 H 600" class="line" marker-end="url(#ah)"></path><path d="M554,360 H 600" class="line" marker-end="url(#ah)"></path>
+<rect x="602" y="30" width="320" height="60" rx="6" class="pa"></rect><text x="618" y="67" class="small">ask again</text>
+<rect x="602" y="130" width="320" height="60" rx="6" class="pa"></rect><text x="618" y="167" class="small">append to the line, <tspan class="t-pa">echo it</tspan></text>
+<rect x="602" y="230" width="320" height="60" rx="6" class="pa"></rect><text x="618" y="254" class="small">shorten the line; write <tspan class="mono">\b</tspan>, blank, <tspan class="mono">\b</tspan>:</text><text x="618" y="278" class="small">left, overwrite, left</text>
+<rect x="602" y="330" width="320" height="60" rx="6" class="pa"></rect><text x="618" y="367" class="small">write a newline, end with <tspan class="mono">'\0'</tspan></text>
+<text x="950" y="67" class="small t-muted">next key</text><text x="950" y="167" class="small t-muted">next key</text>
+<text x="950" y="267" class="small t-muted">next key</text><text x="950" y="367" class="small t-pa">to dispatch</text>
+</svg>
+</div>
+<p>Exercise 9, Task 1 gives you these four cases as a code skeleton, <code>read_line()</code>.</p>
+<p>Who prints the characters you type? Only the shell. The keyboard sends a byte, QEMU passes it on, and nobody else shows it: the character appears on the screen when the shell writes it back, the <strong>echo</strong>. Without the echo the command still works; the user just types blind. The blinking cursor is not ours either: the terminal window on the host draws it where the next byte will appear, and the shell moves it only through the bytes it writes. Backspace, too, is only a byte. The shell decides what it means: it shortens its line and removes the character from the screen with <code>"\b \b"</code> (move left, overwrite with a blank, move left again). Enter ends the line: the shell writes a newline and terminates the string with <code>'\0'</code>. The shell accepts both <code>\r</code> and <code>\n</code> as Enter, because a terminal sends <code>\r</code> and a pipe <code>\n</code>.</p>
+<p>On Linux the terminal driver does this work in its normal (canonical) mode, before a program sees the line (Lecture 11 shows it); a password prompt turns the echo off, and an editor turns the whole line editing off (raw mode, as QEMU does with your terminal).</p>
+</section>
+<section id="one-line-keystroke-by-keystroke" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="one-line-keystroke-by-keystroke"><span class="header-section-number">10.3.2</span> One line, keystroke by keystroke</h3>
+<p>The keystroke stepper of the lecture follows the input <code>run hellp</code>, Backspace, <code>o</code>, Enter through the reference <code>read_line()</code>. It is the same input that the recorded session ends with; the transcript shows the echo of the Backspace as <code>^H ^H</code>:</p>
+<pre class="text"><code>bvs1&gt; run hellp^H ^Ho
+Hello BVS1
+os: process 2 exited 0
+shell: hello exited 0</code></pre>
+<p>Before each step, predict what <code>getc</code> returns, what the screen shows and what <code>len</code> becomes.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure" data-steps="7" data-kind="steps">
+<div class="stepper" data-print-step="7">
+<span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span>
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="576" viewbox="0 0 1180 576" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect x="20" y="20" width="560" height="120" rx="8" class="mem"></rect>
+<text x="36" y="46" class="small t-muted">screen (<tspan class="mono">_</tspan>: the terminal's cursor)</text>
+<g data-step="0 1"><text x="36" y="100" class="mono">bvs1&gt; _</text></g>
+<g data-step="2"><text x="36" y="100" class="mono">bvs1&gt; r_</text></g>
+<g data-step="3"><text x="36" y="100" class="mono">bvs1&gt; run hellp_</text></g>
+<g data-step="4"><text x="36" y="100" class="mono">bvs1&gt; run hell_</text></g>
+<g data-step="5"><text x="36" y="100" class="mono">bvs1&gt; run hello_</text></g>
+<g data-from="6"><text x="36" y="90" class="mono">bvs1&gt; run hello</text><text x="36" y="122" class="mono">_</text></g>
+<rect x="620" y="20" width="540" height="120" rx="8" class="dev"></rect>
+<text x="636" y="46" class="small t-dev">UART: Receive Buffer Register (RBR)</text>
+<g data-step="0"><text x="636" y="88" class="small t-muted">empty: LSR bit 0 = 0, getc returns −1</text></g>
+<g data-step="1"><text x="636" y="88" class="small">'r' = 0x72 waits: LSR bit 0 = 1</text></g>
+<g data-step="2 3 4 5 6"><text x="636" y="88" class="small t-muted">empty again: getc has read the byte</text></g>
+<g data-step="7"><text x="636" y="88" class="small t-muted">empty: the shell no longer reads</text></g>
+<g data-step="1"><text x="636" y="118" class="small t-muted">the next getc will read it</text></g>
+<rect x="20" y="160" width="560" height="360" rx="8" class="cpu"></rect>
+<text x="36" y="186" class="small t-muted">the shell (process 1)</text>
+<text x="36" y="226" class="mono small">c    =</text>
+<g data-step="0 1"><text x="130" y="226" class="mono small">-1</text></g>
+<g data-step="2"><text x="130" y="226" class="mono small">114 'r'</text></g>
+<g data-step="3"><text x="130" y="226" class="mono small">112 'p'</text></g>
+<g data-step="4"><text x="130" y="226" class="mono small">127</text></g>
+<g data-step="5"><text x="130" y="226" class="mono small">111 'o'</text></g>
+<g data-from="6"><text x="130" y="226" class="mono small">13 '\r'</text></g>
+<text x="36" y="266" class="mono small">line =</text>
+<g data-step="0 1"><text x="130" y="266" class="mono small">""</text></g>
+<g data-step="2"><text x="130" y="266" class="mono small">"r"</text></g>
+<g data-step="3"><text x="130" y="266" class="mono small">"run hellp"</text></g>
+<g data-step="4"><text x="130" y="266" class="mono small">"run hell"</text></g>
+<g data-step="5"><text x="130" y="266" class="mono small">"run hello"</text></g>
+<g data-step="6"><text x="130" y="266" class="mono small">"run hello\0"</text></g>
+<g data-step="7"><text x="130" y="266" class="mono small">"run\0hello\0"</text></g>
+<text x="36" y="306" class="mono small">len  =</text>
+<g data-step="0 1"><text x="130" y="306" class="mono small">0</text></g>
+<g data-step="2"><text x="130" y="306" class="mono small">1</text></g>
+<g data-step="3"><text x="130" y="306" class="mono small">9</text></g>
+<g data-step="4"><text x="130" y="306" class="mono small">8</text></g>
+<g data-from="5"><text x="130" y="306" class="mono small">9</text></g>
+<g data-step="7"><text x="36" y="360" class="mono small">words[0] = "run"</text><text x="36" y="390" class="mono small">words[1] = "hello"   n = 2</text></g>
+<rect x="620" y="160" width="540" height="360" rx="8" class="box"></rect>
+<text x="636" y="186" class="small t-muted">the step</text>
+<g data-step="0"><text x="636" y="226" class="mono small">c = process_getc();</text><text x="636" y="262" class="small">Nobody has typed: −1. Ask again.</text><text x="636" y="290" class="small">The timer may preempt between two questions.</text></g>
+<g data-step="1"><text x="636" y="226" class="small">The user presses r.</text><text x="636" y="262" class="small">QEMU writes 0x72 into the UART.</text><text x="636" y="290" class="small">Predict: what does the next getc return?</text></g>
+<g data-step="2"><text x="636" y="226" class="mono small">line[len++] = c;  echo</text><text x="636" y="262" class="small">getc returns 114. Store it, then echo it:</text><text x="636" y="290" class="small">only now does r appear on the screen.</text></g>
+<g data-step="3"><text x="636" y="226" class="small">The same for u, n, blank, h, e, l, l, p.</text><text x="636" y="262" class="small">A typo: p instead of o.</text></g>
+<g data-step="4"><text x="636" y="226" class="mono small">--len;  print("\b \b");</text><text x="636" y="262" class="small">Backspace arrives as a byte like any other.</text><text x="636" y="290" class="small">Back, blank, back: the p disappears.</text></g>
+<g data-step="5"><text x="636" y="226" class="small">o: stored and echoed.</text></g>
+<g data-step="6"><text x="636" y="226" class="mono small">print("\n"); line[len] = '\0';</text><text x="636" y="262" class="small">Enter arrives as \r (13). The line ends.</text></g>
+<g data-step="7"><text x="636" y="226" class="mono small">n = split_words(line, words, MAX_WORDS);</text><text x="636" y="262" class="small">Provided: blanks become '\0', words[]</text><text x="636" y="290" class="small">points into line. The command is run.</text></g>
+</svg>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 20%">
+<col style="width: 6%">
+<col style="width: 27%">
+<col style="width: 6%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Input</th>
+<th><code>c</code></th>
+<th><code>line</code></th>
+<th style="text-align: right;"><code>len</code></th>
+<th>Screen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>nothing</td>
+<td>−1</td>
+<td><code>""</code></td>
+<td style="text-align: right;">0</td>
+<td><code>bvs1&gt;</code></td>
+</tr>
+<tr class="even">
+<td>1–2</td>
+<td><code>r</code></td>
+<td>114</td>
+<td><code>"r"</code></td>
+<td style="text-align: right;">1</td>
+<td><code>bvs1&gt; r</code> (by the echo)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>un hellp</code></td>
+<td>112</td>
+<td><code>"run hellp"</code></td>
+<td style="text-align: right;">9</td>
+<td><code>bvs1&gt; run hellp</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Backspace</td>
+<td>127</td>
+<td><code>"run hell"</code></td>
+<td style="text-align: right;">8</td>
+<td><code>bvs1&gt; run hell</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>o</code></td>
+<td>111</td>
+<td><code>"run hello"</code></td>
+<td style="text-align: right;">9</td>
+<td><code>bvs1&gt; run hello</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Enter</td>
+<td>13</td>
+<td><code>"run hello\0"</code></td>
+<td style="text-align: right;">9</td>
+<td>newline</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>split_words()</code></td>
+<td></td>
+<td><code>"run\0hello\0"</code></td>
+<td style="text-align: right;"></td>
+<td><code>words[]</code>: <code>"run"</code>, <code>"hello"</code>; n = 2</td>
+</tr>
+</tbody>
+</table>
+<p>The provided <code>split_words(line, words, max)</code> works in place: it turns each blank into <code>'\0'</code> and stores in <code>words[]</code> a pointer to the start of each word.</p>
+</section>
+</section>
+<section id="dispatch-from-words-to-action" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="dispatch-from-words-to-action"><span class="header-section-number">10.4</span> Dispatch: from words to action</h2>
+<section id="words-the-line-cut-in-place" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="words-the-line-cut-in-place"><span class="header-section-number">10.4.1</span> Words: the line cut in place</h3>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="366" viewbox="0 0 1180 366" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="40" class="small t-muted">after Enter</text>
+<rect x="200" y="20" width="58" height="50" rx="4" class="box"></rect><text x="229" y="52" class="c mono">r</text><rect x="262" y="20" width="58" height="50" rx="4" class="box"></rect><text x="291" y="52" class="c mono">u</text><rect x="324" y="20" width="58" height="50" rx="4" class="box"></rect><text x="353" y="52" class="c mono">n</text><rect x="386" y="20" width="58" height="50" rx="4" class="box"></rect><text x="415" y="52" class="c mono">␣</text><rect x="448" y="20" width="58" height="50" rx="4" class="box"></rect><text x="477" y="52" class="c mono">h</text><rect x="510" y="20" width="58" height="50" rx="4" class="box"></rect><text x="539" y="52" class="c mono">e</text><rect x="572" y="20" width="58" height="50" rx="4" class="box"></rect><text x="601" y="52" class="c mono">l</text><rect x="634" y="20" width="58" height="50" rx="4" class="box"></rect><text x="663" y="52" class="c mono">l</text><rect x="696" y="20" width="58" height="50" rx="4" class="box"></rect><text x="725" y="52" class="c mono">o</text><rect x="758" y="20" width="58" height="50" rx="4" class="box"></rect><text x="787" y="52" class="c mono">\0</text>
+<path d="M510,78 V 128" class="line" marker-end="url(#ah)"></path><text x="524" y="100" class="small"><tspan class="mono">split_words(line, words, MAX_WORDS)</tspan>   provided</text><text x="524" y="124" class="small t-muted"><tspan class="mono">MAX_WORDS</tspan> = 4: room for 4 pointers in <tspan class="mono">words[]</tspan></text>
+<text x="20" y="170" class="small t-muted">after the split</text>
+<rect x="200" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="229" y="182" class="c mono">r</text><rect x="262" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="291" y="182" class="c mono">u</text><rect x="324" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="353" y="182" class="c mono">n</text><rect x="386" y="150" width="58" height="50" rx="4" class="box" style="stroke-width:4"></rect><text x="415" y="182" class="c mono">\0</text><rect x="448" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="477" y="182" class="c mono">h</text><rect x="510" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="539" y="182" class="c mono">e</text><rect x="572" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="601" y="182" class="c mono">l</text><rect x="634" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="663" y="182" class="c mono">l</text><rect x="696" y="150" width="58" height="50" rx="4" class="pa"></rect><text x="725" y="182" class="c mono">o</text><rect x="758" y="150" width="58" height="50" rx="4" class="box"></rect><text x="787" y="182" class="c mono">\0</text>
+<path d="M229,270 V 206" class="line-pa" marker-end="url(#ah-pa)"></path><text x="200" y="296" class="mono small t-pa">words[0]</text>
+<path d="M477,270 V 206" class="line-pa" marker-end="url(#ah-pa)"></path><text x="448" y="296" class="mono small t-pa">words[1]</text>
+<text x="860" y="176" class="small"><tspan class="mono">n</tspan> = 2 words</text>
+<text x="860" y="222" class="small">A C string ends at <tspan class="mono">'\0'</tspan>: now</text><text x="860" y="246" class="small"><tspan class="mono">words[0]</tspan> reads <tspan class="mono">"run"</tspan>.</text><text x="860" y="282" class="small">No copy: <tspan class="mono">words[]</tspan> holds only</text><text x="860" y="306" class="small">pointers into <tspan class="mono">line</tspan>.</text>
+</svg>
+</div>
+<p>After Enter, the line is a C string such as <code>"run hello"</code>. The provided <code>split_words(line, words, max)</code> cuts it into words without copying: it turns every blank into <code>'\0'</code> and stores in <code>words[]</code> a pointer to the start of each word; it returns the number of words. A C string ends at the first <code>'\0'</code>, so each pointer now reads as a complete word. <code>max</code> is the size of <code>words[]</code>: the shell passes <code>MAX_WORDS</code> = 4, and <code>split_words()</code> stops after that many words. After the split, <code>words[0]</code> is <code>"run"</code> and <code>words[1]</code> is <code>"hello"</code>. The words live inside the line, so they are valid until the next line is read. An empty line gives no word at all: nothing to dispatch, the prompt again.</p>
+</section>
+<section id="the-command-table" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="the-command-table"><span class="header-section-number">10.4.2</span> The command table</h3>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="326" viewbox="0 0 1180 326" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect x="20" y="85" width="200" height="70" rx="8" class="pa"></rect><text x="120" y="116" class="c mono small">words[0], n</text><text x="120" y="140" class="c small">compare</text>
+<path d="M222,120 C 260,120 260,30 300,30" class="line" marker-end="url(#ah)"></path>
+<path d="M222,120 C 265,120 265,80 300,80" class="line" marker-end="url(#ah)"></path>
+<path d="M222,120 C 265,120 265,130 300,130" class="line" marker-end="url(#ah)"></path>
+<path d="M222,120 C 260,120 260,180 300,180" class="line" marker-end="url(#ah)"></path>
+<path d="M222,120 C 255,120 255,230 300,230" class="line" marker-end="url(#ah)"></path>
+<text x="310" y="36" class="mono small">n == 0</text><text x="560" y="36" class="small">prompt again</text>
+<text x="310" y="86" class="mono small">"help"</text><text x="560" y="86" class="small">print the commands</text>
+<text x="310" y="136" class="mono small">"list"</text><text x="560" y="136" class="small">the OS lists the programs on the tape</text>
+<text x="310" y="186" class="mono small">"run", n == 2</text><text x="560" y="186" class="small">start <tspan class="mono">words[1]</tspan> and wait for it: <tspan class="t-os">spawn, wait</tspan></text>
+<text x="310" y="236" class="small t-bad">anything else</text><text x="560" y="236" class="mono small t-bad">unknown command</text>
+</svg>
+</div>
+<p>The shell compares <code>words[0]</code> with its commands, one after the other. <code>help</code> prints the commands. <code>list</code> asks the OS with the system call <code>list</code> (number 6) to print the programs on the tape; no new process is created. <code>run</code> with one name starts that program and waits for it, with two new system calls (next section). Anything else is answered with <code>unknown command</code>; <code>run</code> without a name with <code>usage: run &lt;name&gt;</code>. Recorded with <code>SHOW=1 make check-cp3</code> (GCC 14.2.0+19, QEMU 8.2):</p>
+<pre class="text"><code>os: starting 1 process
+bvs1&gt; help
+commands: help, list, run &lt;name&gt;
+bvs1&gt; list
+tape: hello, 72 bytes, bss 0
+tape: count, 312 bytes, bss 32
+tape: greet, 224 bytes, bss 32
+tape: fault, 152 bytes, bss 0
+bvs1&gt; foo
+unknown command
+bvs1&gt; run
+usage: run &lt;name&gt;
+bvs1&gt; run nosuch
+shell: nosuch: not on the tape</code></pre>
+</section>
+<section id="the-shell-is-process-1" class="level3" data-number="10.4.3">
+<h3 data-number="10.4.3" class="anchored" data-anchor-id="the-shell-is-process-1"><span class="header-section-number">10.4.3</span> The shell is process 1</h3>
+<p>The provided <code>main.c</code> of Exercise 9 and Checkpoint 3 creates one process, the shell, as <code>main.c</code> in Checkpoint 2 created the spinners; nothing is loaded at start-up any more:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>process_create<span class="op">(&amp;</span>shell<span class="op">,</span> shell_main<span class="op">);</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>os_run<span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The shell is part of the OS image, but it talks to the OS only through system calls, like a tape program: <code>process_write()</code>, <code>process_getc()</code>, <code>process_spawn()</code>, <code>process_wait()</code> and <code>process_list()</code> in the provided <code>syscall.c</code> make the same <code>ecall</code>s with the same numbers as <code>bvs1.h</code>. Even <code>list</code> is a system call, although the shell could call <code>loader_list()</code> as a function: so the shell has no back door into the OS. What remains special is only that it is built into the OS image instead of being loaded from the tape. Why is the shell a process at all, and not a part of the trap handler? Because it waits: for keys and for programs. Only a process can wait, by asking again; the handler must answer at once. On Unix the first process is called <strong>init</strong>, and a shell is a later process, started by init or a login program (Lecture 11).</p>
+</section>
+</section>
+<section id="run-spawn-and-wait" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="run-spawn-and-wait"><span class="header-section-number">10.5</span> Run: <code>spawn</code> and <code>wait</code></h2>
+<section id="two-new-system-calls" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="two-new-system-calls"><span class="header-section-number">10.5.1</span> Two new system calls</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><code>a7</code></th>
+<th>Call</th>
+<th>Arguments</th>
+<th>Result in <code>a0</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td><code>spawn</code></td>
+<td><code>a0</code>: name</td>
+<td>process number, or −reason (<code>loader.h</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td><code>wait</code></td>
+<td><code>a0</code>: process number, <code>a1</code>: <code>&amp;status</code></td>
+<td>0: finished, status stored; 1: still running; −1: no such process</td>
+</tr>
+</tbody>
+</table>
+<p><code>spawn(name)</code> runs Lecture 9’s loader inside the trap handler. In the handler, interrupts are off: while the loader fills a slot of the process table and copies the program, no timer interrupt can switch to another process, so nobody sees a half-filled entry or half a program. The shell could not guarantee that, because it is preempted like every process. <code>spawn</code> returns the new process’s number, which is its slot in the process table counted from 1, or the negated reason why it refused. Besides the reasons of Lecture 9, two are new: <code>LOAD_BUSY</code> (the load region still holds a program that <code>wait</code> has not collected) and <code>LOAD_TABLE_FULL</code> (no free slot). Because they are reasons in <code>loader.h</code>, the shell can print every refusal with <code>loader_error()</code>.</p>
+<p><code>wait(pid, &amp;status)</code> never waits either. While the program runs, it answers 1, and the shell asks again. When the program has finished, it stores the exit status at the address in <code>a1</code>, frees the slot and the load region, and answers 0. The shell’s <code>run()</code> therefore has three steps: <code>spawn</code>, then <code>wait</code> until it answers 0, then the message with the exit status.</p>
+<p>Exercise 9, Task 2 gives you <code>run()</code> as a code skeleton.</p>
+</section>
+<section id="one-command-from-enter-to-the-next-prompt" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="one-command-from-enter-to-the-next-prompt"><span class="header-section-number">10.5.2</span> One command, from Enter to the next prompt</h3>
+<p>The run timeline of the lecture follows <code>run hello</code> in the reference implementation from Enter to the next prompt. Exercise 9, Task 3 asks you to write the same sequence down for your shell.</p>
+<p>Before each step, predict the next system call, its result, and what changes in the process table.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure" data-steps="10" data-kind="steps">
+<div class="stepper" data-print-step="10">
+<span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span>
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="536" viewbox="0 0 1180 536" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="71" class="small t-pa">the shell</text>
+<text x="20" y="143" class="small t-os">trap handler</text>
+<text x="20" y="215" class="small t-pb">hello</text>
+<text x="20" y="278" class="small t-muted">slot 1: shell</text><text x="20" y="316" class="small t-muted">slot 2</text><text x="20" y="364" class="small t-muted">screen</text>
+<g data-from="0"><rect x="150" y="40" width="84" height="52" rx="4" class="pa"></rect><text x="192.0" y="62" class="c small" style="font-size:13px">spawn</text><text x="192.0" y="81" class="c small" style="font-size:13px">("hello")</text><rect x="150" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="192.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="150" y="300" width="84" height="30" rx="3" class="box"></rect><text x="192.0" y="320" class="c small t-muted" style="font-size:13px">free</text></g>
+<g data-step="0"><rect x="146" y="36" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">1.</tspan> The shell: spawn("hello"), an ecall with a7 = 4, a0 = the address of the name.</text></g>
+<g data-from="1"><rect x="242" y="112" width="84" height="52" rx="4" class="os"></rect><text x="284.0" y="134" class="c small" style="font-size:13px">load hello</text><text x="284.0" y="153" class="c small" style="font-size:13px">a0 = 2</text><path d="M226,92 L 250,110" class="line" marker-end="url(#ah)"></path><rect x="242" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="284.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="242" y="300" width="84" height="30" rx="3" class="box"></rect><text x="284.0" y="320" class="c small " style="font-size:13px">READY</text></g>
+<g data-step="1"><rect x="238" y="108" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">2.</tspan> OS, interrupts off: the loader copies hello into the load region; slot 2 READY; a0 = 2 (or −reason).</text></g>
+<g data-from="2"><rect x="334" y="40" width="84" height="52" rx="4" class="pa"></rect><text x="376.0" y="62" class="c small" style="font-size:13px">wait(2)</text><text x="376.0" y="81" class="c small" style="font-size:13px">ecall</text><path d="M318,112 L 342,94" class="line" marker-end="url(#ah)"></path><rect x="334" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="376.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="334" y="300" width="84" height="30" rx="3" class="box"></rect><text x="376.0" y="320" class="c small " style="font-size:13px">READY</text></g>
+<g data-step="2"><rect x="330" y="36" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">3.</tspan> The shell: wait(2, &amp;status), a7 = 5. It asks whether process 2 has ended.</text></g>
+<g data-from="3"><rect x="426" y="112" width="84" height="52" rx="4" class="os"></rect><text x="468.0" y="134" class="c small" style="font-size:13px">not ended</text><text x="468.0" y="153" class="c small" style="font-size:13px">a0 = 1</text><path d="M410,92 L 434,110" class="line" marker-end="url(#ah)"></path><rect x="426" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="468.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="426" y="300" width="84" height="30" rx="3" class="box"></rect><text x="468.0" y="320" class="c small " style="font-size:13px">READY</text></g>
+<g data-step="3"><rect x="422" y="108" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">4.</tspan> OS: process 2 is READY, not FINISHED: a0 = 1 at once (−1 would mean: no such process).</text></g>
+<g data-from="4"><rect x="518" y="40" width="84" height="52" rx="4" class="pa"></rect><text x="560.0" y="62" class="c small" style="font-size:13px">wait(2)</text><text x="560.0" y="81" class="c small" style="font-size:13px">again</text><path d="M502,112 L 526,94" class="line" marker-end="url(#ah)"></path><rect x="518" y="112" width="84" height="52" rx="4" class="os"></rect><text x="560.0" y="134" class="c small" style="font-size:13px">a0 = 1</text><text x="560.0" y="153" class="c small" style="font-size:13px">again</text><path d="M552,92 V 110" class="line" marker-end="url(#ah)"></path><path d="M580,112 V 94" class="line" marker-end="url(#ah)"></path><text x="560.0" y="202" class="c small t-muted" style="font-size:13px">repeat until</text><text x="560.0" y="220" class="c small t-muted" style="font-size:13px">the timer</text><rect x="518" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="560.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="518" y="300" width="84" height="30" rx="3" class="box"></rect><text x="560.0" y="320" class="c small " style="font-size:13px">READY</text></g>
+<g data-step="4"><rect x="514" y="36" width="92" height="132" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">5.</tspan> Busy waiting: <tspan class="mono">while (process_wait(pid, &amp;status) == 1) { }</tspan> asks, gets 1, asks again, ... until the timer ends the time slice.</text></g>
+<g data-from="5"><rect x="610" y="184" width="84" height="52" rx="4" class="pb"></rect><text x="652.0" y="206" class="c small" style="font-size:13px">hello runs</text><text x="652.0" y="225" class="c small" style="font-size:13px">write</text><rect x="610" y="262" width="84" height="30" rx="3" class="box"></rect><text x="652.0" y="282" class="c small " style="font-size:13px">READY</text><rect x="610" y="300" width="84" height="30" rx="3" class="pb"></rect><text x="652.0" y="320" class="c small " style="font-size:13px">RUNNING</text><text x="652.0" y="364" class="c mono small" style="font-size:13px">Hello BVS1</text></g>
+<g data-step="5"><rect x="606" y="180" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">6.</tspan> Timer interrupt: round robin chooses slot 2. hello starts at 0x80400000 and writes its line.</text></g>
+<g data-from="6"><rect x="702" y="184" width="84" height="52" rx="4" class="pb"></rect><text x="744.0" y="206" class="c small" style="font-size:13px">return 0</text><text x="744.0" y="225" class="c small" style="font-size:13px">exit(0)</text><rect x="702" y="262" width="84" height="30" rx="3" class="box"></rect><text x="744.0" y="282" class="c small " style="font-size:13px">READY</text><rect x="702" y="300" width="84" height="30" rx="3" class="pb"></rect><text x="744.0" y="320" class="c small " style="font-size:13px">RUNNING</text></g>
+<g data-step="6"><rect x="698" y="180" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">7.</tspan> hello's main() returns 0; crt0.S makes the exit call: a7 = 0, a0 = 0.</text></g>
+<g data-from="7"><rect x="794" y="112" width="84" height="52" rx="4" class="os"></rect><text x="836.0" y="134" class="c small" style="font-size:13px">FINISHED</text><text x="836.0" y="153" class="c small" style="font-size:13px">status 0</text><path d="M778,184 L 802,166" class="line" marker-end="url(#ah)"></path><rect x="794" y="262" width="84" height="30" rx="3" class="box"></rect><text x="836.0" y="282" class="c small " style="font-size:13px">READY</text><rect x="794" y="300" width="84" height="30" rx="3" class="box"></rect><text x="836.0" y="320" class="c small " style="font-size:13px">FINISHED</text><text x="836.0" y="364" class="c mono small" style="font-size:13px">os: process 2</text><text x="836.0" y="382" class="c mono small" style="font-size:13px">exited 0</text></g>
+<g data-step="7"><rect x="790" y="108" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">8.</tspan> OS: exit_status = 0, FINISHED. (A fault would end hello too: the CP2 handler sets −1.) Next: the shell.</text></g>
+<g data-from="8"><rect x="886" y="40" width="84" height="52" rx="4" class="pa"></rect><text x="928.0" y="62" class="c small" style="font-size:13px">wait(2)</text><text x="928.0" y="81" class="c small" style="font-size:13px">ecall</text><path d="M870,112 L 894,94" class="line" marker-end="url(#ah)"></path><rect x="886" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="928.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="886" y="300" width="84" height="30" rx="3" class="box"></rect><text x="928.0" y="320" class="c small " style="font-size:13px">FINISHED</text></g>
+<g data-step="8"><rect x="882" y="36" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">9.</tspan> The shell asks again: wait(2, &amp;status).</text></g>
+<g data-from="9"><rect x="978" y="112" width="84" height="52" rx="4" class="os"></rect><text x="1020.0" y="134" class="c small" style="font-size:13px">*status = 0</text><text x="1020.0" y="153" class="c small" style="font-size:13px">slot 2 free</text><path d="M962,92 L 986,110" class="line" marker-end="url(#ah)"></path><rect x="978" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="1020.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="978" y="300" width="84" height="30" rx="3" class="box"></rect><text x="1020.0" y="320" class="c small t-muted" style="font-size:13px">free</text></g>
+<g data-step="9"><rect x="974" y="108" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">10.</tspan> OS: ended. It stores the exit status at &amp;status, frees slot 2 and the load region: a0 = 0.</text></g>
+<g data-from="10"><rect x="1070" y="40" width="84" height="52" rx="4" class="pa"></rect><text x="1112.0" y="62" class="c small" style="font-size:13px">exited 0</text><text x="1112.0" y="81" class="c small" style="font-size:13px">bvs1&gt;</text><path d="M1054,112 L 1078,94" class="line" marker-end="url(#ah)"></path><rect x="1070" y="262" width="84" height="30" rx="3" class="pa"></rect><text x="1112.0" y="282" class="c small " style="font-size:13px">RUNNING</text><rect x="1070" y="300" width="84" height="30" rx="3" class="box"></rect><text x="1112.0" y="320" class="c small t-muted" style="font-size:13px">free</text><text x="1112.0" y="364" class="c mono small" style="font-size:13px">shell: hello</text><text x="1112.0" y="382" class="c mono small" style="font-size:13px">exited 0</text></g>
+<g data-step="10"><rect x="1066" y="36" width="92" height="60" rx="6" style="fill:none;stroke:#eb811b;stroke-width:3"></rect><text x="20" y="440" class="small"><tspan class="t-os">11.</tspan> The shell prints "shell: hello exited 0" and the prompt. The next run finds slot 2 free again.</text></g>
+<g data-from="5"><path d="M606.0,30 V 330" class="line-bad" style="stroke-dasharray:5 4"></path><text x="606.0" y="24" class="c small t-bad">timer</text></g>
+<g data-from="8"><path d="M882.0,30 V 330" class="line" style="stroke-dasharray:3 4"></path><text x="882.0" y="24" class="c small t-muted">next: shell</text></g>
+<text x="20" y="480" class="small t-muted">One column per step; every orange box runs in the trap handler, with interrupts off.</text>
+</svg>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 16%">
+<col style="width: 56%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Who runs</th>
+<th>What happens</th>
+<th>Slot 1 (shell)</th>
+<th>Slot 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>shell</td>
+<td><code>spawn("hello")</code>: <code>ecall</code> with <code>a7</code> = 4, <code>a0</code> = the address of the name</td>
+<td>RUNNING</td>
+<td>free</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>OS, interrupts off</td>
+<td>the loader copies <code>hello</code> into the load region; slot 2 <code>READY</code>; <code>a0</code> = 2 (or −reason)</td>
+<td>RUNNING</td>
+<td>READY</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>shell</td>
+<td><code>wait(2, &amp;status)</code>: <code>a7</code> = 5</td>
+<td>RUNNING</td>
+<td>READY</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>OS</td>
+<td>not ended: <code>a0</code> = 1 (−1 would mean: no such process)</td>
+<td>RUNNING</td>
+<td>READY</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>shell</td>
+<td>asks again and again, until its time slice ends</td>
+<td>RUNNING</td>
+<td>READY</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>hello</code></td>
+<td>timer interrupt: round robin chooses slot 2; <code>hello</code> starts at <code>0x80400000</code> and writes <code>Hello BVS1</code></td>
+<td>READY</td>
+<td>RUNNING</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>hello</code></td>
+<td><code>main()</code> returns 0; <code>crt0.S</code> makes the <code>exit</code> call (<code>a7</code> = 0, <code>a0</code> = 0)</td>
+<td>READY</td>
+<td>RUNNING</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>OS</td>
+<td><code>exit_status</code> = 0, <code>FINISHED</code>; <code>os: process 2 exited 0</code>; next: the shell</td>
+<td>READY</td>
+<td>FINISHED</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>shell</td>
+<td>asks again: <code>wait(2, &amp;status)</code></td>
+<td>RUNNING</td>
+<td>FINISHED</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>OS</td>
+<td>ended: stores the exit status at <code>&amp;status</code>, frees slot 2 and the load region; <code>a0</code> = 0</td>
+<td>RUNNING</td>
+<td>free</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>shell</td>
+<td>prints <code>shell: hello exited 0</code> and the prompt</td>
+<td>RUNNING</td>
+<td>free</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-exit-status-from-return-0-to-the-shell" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="the-exit-status-from-return-0-to-the-shell"><span class="header-section-number">10.5.3</span> The exit status, from <code>return 0</code> to the shell</h3>
+<p>The exit status of a finished program lives in its <code>struct process</code> until <code>wait</code> copies it to the address the shell passed in <code>a1</code>. There are two ways into <code>exit_status</code>. A program that returns from <code>main()</code> or calls <code>exit()</code> makes the <code>exit</code> system call, and its value arrives. A program that faults never calls <code>exit()</code>: here the OS decides. The recorded <code>fault</code> executes the illegal instruction <code>.word 0</code>, the CPU traps with cause 2, and the unexpected-trap path of the CP2 handler ends the process with its own status (−1 in the reference):</p>
+<pre class="text"><code>bvs1&gt; run fault
+fault: about to execute an illegal instruction
+trap: cause 2 at 0x80400038 in process 2
+shell: fault exited -1</code></pre>
+<p>There is no <code>os: process 2 exited</code> line here, because that line belongs to the <code>exit</code> system call. The shell survives the fault: the faulting process ends, the shell’s process continues. That is not memory protection, though: a tape program could still overwrite the shell (see the limits below).</p>
+</section>
+<section id="what-waiting-costs" class="level3" data-number="10.5.4">
+<h3 data-number="10.5.4" class="anchored" data-anchor-id="what-waiting-costs"><span class="header-section-number">10.5.4</span> What waiting costs</h3>
+<p>The shell’s <code>wait</code> loop is <strong>busy waiting</strong>: a process that waits by asking again and again, and so stays <code>READY</code> and keeps getting time slices. Recorded with a tick report built into the reference kernel (<code>make ticks-cp3</code>, input <code>run count</code>):</p>
+<pre class="text"><code>bvs1&gt; run count
+os: tick 1 at 0x80000164 in process 1
+os: tick 2 at 0x80400054 in process 2
+os: tick 3 at 0x80000164 in process 1
+...
+os: tick 10 at 0x80400048 in process 2
+os: tick 11 at 0x80000164 in process 1
+count: 100000 100000 100000 100000
+os: process 2 exited 7
+shell: count exited 7</code></pre>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure">
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="236" viewbox="0 0 1180 236" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="24" class="small t-muted">run count, one box per time slice (10 ms), recorded; red: the timer interrupts</text>
+<rect x="20" y="40" width="50" height="50" rx="4" class="pa"></rect><text x="45" y="71" class="c small">shell</text>
+<rect x="74" y="40" width="96" height="50" rx="4" class="pb"></rect><text x="122" y="71" class="c small">count</text>
+<rect x="174" y="40" width="96" height="50" rx="4" class="pa"></rect><text x="222" y="71" class="c small">shell</text>
+<rect x="274" y="40" width="96" height="50" rx="4" class="pb"></rect><text x="322" y="71" class="c small">count</text>
+<rect x="374" y="40" width="96" height="50" rx="4" class="pa"></rect><text x="422" y="71" class="c small">shell</text>
+<rect x="474" y="40" width="96" height="50" rx="4" class="pb"></rect><text x="522" y="71" class="c small">count</text>
+<rect x="574" y="40" width="96" height="50" rx="4" class="pa"></rect><text x="622" y="71" class="c small">shell</text>
+<rect x="674" y="40" width="96" height="50" rx="4" class="pb"></rect><text x="722" y="71" class="c small">count</text>
+<rect x="774" y="40" width="96" height="50" rx="4" class="pa"></rect><text x="822" y="71" class="c small">shell</text>
+<rect x="874" y="40" width="96" height="50" rx="4" class="pb"></rect><text x="922" y="71" class="c small">count</text>
+<rect x="974" y="40" width="96" height="50" rx="4" class="pa"></rect><text x="1022" y="71" class="c small">shell</text>
+<rect x="1074" y="40" width="60" height="50" rx="4" class="pb"></rect><text x="1104" y="71" class="c small">count</text>
+<text x="72" y="110" class="c small t-bad">1</text><text x="172" y="110" class="c small t-bad">2</text><text x="272" y="110" class="c small t-bad">3</text><text x="372" y="110" class="c small t-bad">4</text><text x="472" y="110" class="c small t-bad">5</text><text x="572" y="110" class="c small t-bad">6</text><text x="672" y="110" class="c small t-bad">7</text><text x="772" y="110" class="c small t-bad">8</text><text x="872" y="110" class="c small t-bad">9</text><text x="972" y="110" class="c small t-bad">10</text><text x="1072" y="110" class="c small t-bad">11</text>
+<text x="20" y="150" class="small">11 timer interrupts: 5 slices for count, 6 for the shell, which only asks <tspan class="mono">wait</tspan> again and again.</text>
+<text x="20" y="180" class="small"><tspan class="mono">count</tspan> alone needs 5 slices. The waiting shell doubles the time.</text>
+</svg>
+</div>
+<p>Eleven timer interrupts: six in the shell, all at <code>0x80000164</code>, the instruction after the <code>ecall</code> in <code>process_wait()</code> (the pending timer interrupt is taken as soon as the handler’s <code>mret</code> turns interrupts on again), and five in <code>count</code>, in its counting loop (<code>0x80400048</code>, <code>0x80400054</code>). <code>count</code> alone needs five slices; the waiting shell doubles the time.</p>
+<p>What would the OS need so that a waiting shell does not get the CPU at all? A fourth state besides <code>READY</code>, <code>RUNNING</code> and <code>FINISHED</code>, often called <code>BLOCKED</code> (Linux: sleeping, <code>S</code> in <code>ps</code>), in which the scheduler does not choose a process. <code>wait</code> would put the shell into it, and the child’s <code>exit</code> would make the shell <code>READY</code> again; for <code>getc</code>, the UART’s receive interrupt would do the same. That needs an OS that can leave a system call unfinished and complete it later. Ours answers every system call at once. Exercise 9, Task 6 asks for exactly this argument; on Linux, <code>ps</code> shows a waiting bash in state <code>S</code> (Exercise 9, Task 7).</p>
+</section>
+<section id="after-wait-the-slot-is-free" class="level3" data-number="10.5.5">
+<h3 data-number="10.5.5" class="anchored" data-anchor-id="after-wait-the-slot-is-free"><span class="header-section-number">10.5.5</span> After <code>wait</code>, the slot is free</h3>
+<p>Up to Checkpoint 2, processes were created once, at start-up, and the process table only grew. A shell creates a process for every <code>run</code>. The table of the reference has four slots: the shell and three more. So <code>wait</code> has one more duty: when it has collected the exit status, the slot becomes free (in the reference, the entry becomes <code>NULL</code>), and the next <code>spawn</code> takes the first free slot. The process number is reused: every <code>run hello</code> in a row is process 2.</p>
+<p>What happens if <code>wait</code> forgets this? Exercise 9, Task 4 gives you a second kernel library with exactly this mistake. Recorded with it:</p>
+<pre class="text"><code>bvs1&gt; run hello
+Hello BVS1
+os: process 2 exited 0
+shell: hello exited 0
+bvs1&gt; run hello
+Hello BVS1
+os: process 3 exited 0
+shell: hello exited 0
+bvs1&gt; run hello
+Hello BVS1
+os: process 4 exited 0
+shell: hello exited 0
+bvs1&gt; run hello
+shell: hello: no free process slot</code></pre>
+<p>The numbers grow, because every finished program keeps its slot; after three programs, the table is full.</p>
+<p>Freeing slots has a consequence for your own code in Checkpoint 3: the table can now have holes. Every loop over it, the scheduler’s search for the next <code>READY</code> process and the check whether all processes have finished, must skip free slots.</p>
+</section>
+<section id="what-if-a-piece-is-missing" class="level3" data-number="10.5.6">
+<h3 data-number="10.5.6" class="anchored" data-anchor-id="what-if-a-piece-is-missing"><span class="header-section-number">10.5.6</span> What if a piece is missing?</h3>
+<p>Exercise 9, Task 5 gives you a second loader library, too: one that does not zero the bss. In Lecture 9 this bug needed a dirty load region prepared on purpose. With a shell it shows by itself, with <code>run count</code> twice:</p>
+<pre class="text"><code>bvs1&gt; run count
+count: 100000 100000 100000 100000
+os: process 2 exited 7
+shell: count exited 7
+bvs1&gt; run count
+count: 200000 200000 200000 200000
+os: process 2 exited 1
+shell: count exited 1</code></pre>
+<p>The second run finds the counters of the first in its bss. With the correct loader, both runs print <code>100000</code> four times and exit with 7.</p>
+</section>
+<section id="unix-who-collects-the-status" class="level3" data-number="10.5.7">
+<h3 data-number="10.5.7" class="anchored" data-anchor-id="unix-who-collects-the-status"><span class="header-section-number">10.5.7</span> Unix: who collects the status?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Our OS</th>
+<th>Unix / Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>spawn(name)</code>: load and start</td>
+<td><code>posix_spawn()</code>, or <code>fork()</code>, then <code>exec(path, argv)</code> in the child</td>
+</tr>
+<tr class="even">
+<td><code>wait(pid, &amp;status)</code> returns 1 while the program runs</td>
+<td><code>waitpid()</code> blocks until the child ends</td>
+</tr>
+<tr class="odd">
+<td>finished, status not yet collected</td>
+<td><strong>zombie</strong>: <code>ps</code> shows the state <code>Z</code></td>
+</tr>
+<tr class="even">
+<td><code>wait</code> frees the slot</td>
+<td>the parent’s <code>wait</code> removes the zombie</td>
+</tr>
+<tr class="odd">
+<td>the shell is process 1</td>
+<td>process 1 is <code>init</code> (<code>systemd</code>); it adopts <strong>orphans</strong>, children whose parent has ended, and collects their status</td>
+</tr>
+</tbody>
+</table>
+<p>Our <code>spawn</code> is not <code>fork()</code>: <code>fork()</code> copies the calling process, so that afterwards there are two shells, and only <code>exec()</code> in the copy replaces it with the new program. <code>spawn</code> loads a different program into a new process in one step, as POSIX <code>posix_spawn()</code> does.</p>
+<p>A <strong>zombie</strong> is a finished process whose entry stays until someone collects its exit status: in our OS, <code>hello</code> between steps 8 and 10 of the run timeline. On Unix, if the parent ends without collecting, init adopts its children and collects them. The broken kernel of Exercise 9 is worse than a zombie: even after <code>wait</code> has collected the status, the entry stays. Lecture 11 looks at fork, exec, init and zombies on Linux.</p>
+</section>
+</section>
+<section id="all-pieces-together" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="all-pieces-together"><span class="header-section-number">10.6</span> All pieces together</h2>
+<section id="every-file-of-the-checkpoint-3-system" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="every-file-of-the-checkpoint-3-system"><span class="header-section-number">10.6.1</span> Every file of the Checkpoint 3 system</h3>
+<p>A Checkpoint 3 tree contains every piece of the semester, from the start-up code of Lecture 2 to the shell of today. The map shows all of them, one row per layer, from QEMU’s hardware at the bottom to the programs on the tape at the top. Blue files are the ones you write for Checkpoint 3: <code>process.h</code>, <code>kernel.c</code> and <code>scheduler.c</code> from Checkpoint 2, extended; the loader; the shell of Exercise 9; and your own program. Each tile names the lecture that introduced the piece.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure deck-widget"><div class="w-fit"><div class="w-inner">
+<svg class="viz" id="sysmap" width="1180" height="452" viewbox="0 0 1180 452" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="46" class="small t-muted">programs on the tape</text>
+<g class="sysfile" data-name="crt0.S"><rect x="188" y="16" width="152" height="50" rx="6" class="box"></rect><text x="198" y="38" class="mono small">crt0.S</text><text x="198" y="58" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="program.ld"><rect x="350" y="16" width="152" height="50" rx="6" class="box"></rect><text x="360" y="38" class="mono small">program.ld</text><text x="360" y="58" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="bvs1.h"><rect x="512" y="16" width="152" height="50" rx="6" class="box"></rect><text x="522" y="38" class="mono small">bvs1.h</text><text x="522" y="58" class="small t-muted" style="font-size:13px">L9 L10</text></g>
+<g class="sysfile" data-name="hello count"><rect x="674" y="16" width="152" height="50" rx="6" class="box"></rect><text x="684" y="38" class="mono small">hello count</text><text x="684" y="58" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="greet fault"><rect x="836" y="16" width="152" height="50" rx="6" class="box"></rect><text x="846" y="38" class="mono small">greet fault</text><text x="846" y="58" class="small t-muted" style="font-size:13px">L10</text></g>
+<g class="sysfile" data-name="your program"><rect x="998" y="16" width="152" height="50" rx="6" class="pa"></rect><text x="1008" y="38" class="mono small">your program</text><text x="1008" y="58" class="small t-muted" style="font-size:13px">CP3</text></g>
+<text x="20" y="104" class="small t-muted">the shell, process 1</text>
+<g class="sysfile" data-name="main.c"><rect x="188" y="74" width="152" height="50" rx="6" class="box"></rect><text x="198" y="96" class="mono small">main.c</text><text x="198" y="116" class="small t-muted" style="font-size:13px">L10</text></g>
+<g class="sysfile" data-name="shell.c"><rect x="350" y="74" width="152" height="50" rx="6" class="pa"></rect><text x="360" y="96" class="mono small">shell.c</text><text x="360" y="116" class="small t-muted" style="font-size:13px">Ex 9</text></g>
+<g class="sysfile" data-name="words.c"><rect x="512" y="74" width="152" height="50" rx="6" class="box"></rect><text x="522" y="96" class="mono small">words.c</text><text x="522" y="116" class="small t-muted" style="font-size:13px">L10</text></g>
+<text x="20" y="162" class="small t-muted">loading</text>
+<g class="sysfile" data-name="loader.c"><rect x="188" y="132" width="152" height="50" rx="6" class="pa"></rect><text x="198" y="154" class="mono small">loader.c</text><text x="198" y="174" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="loader.h"><rect x="350" y="132" width="152" height="50" rx="6" class="box"></rect><text x="360" y="154" class="mono small">loader.h</text><text x="360" y="174" class="small t-muted" style="font-size:13px">L9 L10</text></g>
+<g class="sysfile" data-name="image.h"><rect x="512" y="132" width="152" height="50" rx="6" class="box"></rect><text x="522" y="154" class="mono small">image.h</text><text x="522" y="174" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="tape.c .h"><rect x="674" y="132" width="152" height="50" rx="6" class="box"></rect><text x="684" y="154" class="mono small">tape.c .h</text><text x="684" y="174" class="small t-muted" style="font-size:13px">L9</text></g>
+<text x="20" y="220" class="small t-muted">the OS</text>
+<g class="sysfile" data-name="kernel.c"><rect x="188" y="190" width="152" height="50" rx="6" class="pa"></rect><text x="198" y="212" class="mono small">kernel.c</text><text x="198" y="232" class="small t-muted" style="font-size:13px">L5–L7 L10</text></g>
+<g class="sysfile" data-name="process.h"><rect x="350" y="190" width="152" height="50" rx="6" class="pa"></rect><text x="360" y="212" class="mono small">process.h</text><text x="360" y="232" class="small t-muted" style="font-size:13px">L3 L7</text></g>
+<g class="sysfile" data-name="scheduler.c"><rect x="512" y="190" width="152" height="50" rx="6" class="pa"></rect><text x="522" y="212" class="mono small">scheduler.c</text><text x="522" y="232" class="small t-muted" style="font-size:13px">L7</text></g>
+<g class="sysfile" data-name="syscall.c .h"><rect x="674" y="190" width="152" height="50" rx="6" class="box"></rect><text x="684" y="212" class="mono small">syscall.c .h</text><text x="684" y="232" class="small t-muted" style="font-size:13px">L5 L10</text></g>
+<text x="20" y="278" class="small t-muted">traps</text>
+<g class="sysfile" data-name="trap.S"><rect x="188" y="248" width="152" height="50" rx="6" class="box"></rect><text x="198" y="270" class="mono small">trap.S</text><text x="198" y="290" class="small t-muted" style="font-size:13px">L5</text></g>
+<g class="sysfile" data-name="trap.h"><rect x="350" y="248" width="152" height="50" rx="6" class="box"></rect><text x="360" y="270" class="mono small">trap.h</text><text x="360" y="290" class="small t-muted" style="font-size:13px">L5</text></g>
+<g class="sysfile" data-name="riscv.h"><rect x="512" y="248" width="152" height="50" rx="6" class="box"></rect><text x="522" y="270" class="mono small">riscv.h</text><text x="522" y="290" class="small t-muted" style="font-size:13px">L5 L6</text></g>
+<text x="20" y="336" class="small t-muted">start-up and devices</text>
+<g class="sysfile" data-name="start.S"><rect x="188" y="306" width="152" height="50" rx="6" class="box"></rect><text x="198" y="328" class="mono small">start.S</text><text x="198" y="348" class="small t-muted" style="font-size:13px">L2</text></g>
+<g class="sysfile" data-name="linker.ld"><rect x="350" y="306" width="152" height="50" rx="6" class="box"></rect><text x="360" y="328" class="mono small">linker.ld</text><text x="360" y="348" class="small t-muted" style="font-size:13px">L2</text></g>
+<g class="sysfile" data-name="uart.c"><rect x="512" y="306" width="152" height="50" rx="6" class="box"></rect><text x="522" y="328" class="mono small">uart.c</text><text x="522" y="348" class="small t-muted" style="font-size:13px">L2 L6 L10</text></g>
+<text x="20" y="394" class="small t-muted">QEMU virt</text>
+<g class="sysfile" data-name="RV64 CPU, RAM"><rect x="188" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="198" y="386" class="small">RV64 CPU, RAM</text></g>
+<g class="sysfile" data-name="UART 0x10000000"><rect x="350" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="360" y="386" class="small">UART 0x10000000</text></g>
+<g class="sysfile" data-name="CLINT timer"><rect x="512" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="522" y="386" class="small">CLINT timer</text></g>
+<g class="sysfile" data-name="tape 0x84000000"><rect x="674" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="684" y="386" class="small">tape 0x84000000</text></g>
+<rect x="188" y="428" width="22" height="16" rx="3" class="pa"></rect><text x="218" y="441" class="small">yours in CP3</text><rect x="358" y="428" width="22" height="16" rx="3" class="box"></rect><text x="388" y="441" class="small">provided</text><rect x="498" y="428" width="22" height="16" rx="3" class="dev"></rect><text x="528" y="441" class="small">hardware, emulated by QEMU</text><text x="828" y="441" class="small t-muted">L: the lecture that introduced it</text>
+</svg>
+<div class="sysmap-info" id="sysmap-info">Click a file.</div>
+<style>
+.deck-widget .sysfile { cursor: pointer; }
+.deck-widget .sysfile.sel rect { stroke: #eb811b; stroke-width: 4; }
+.deck-widget .sysmap-info { font-size: 21px; min-height: 1.6em; margin-top: 0.2em; text-align: left; }
+.deck-widget .sysmap-info .n { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-weight: 600; }
+</style>
+<script>
+(function () {
+  var INFO = {"crt0.S": ["L9", "p", "_start of every program: calls main(), hands its return value to exit"], "program.ld": ["L9", "p", "places every program at 0x80400000, the load region"], "bvs1.h": ["L9 L10", "p", "the system calls for programs: exit, write, getc, spawn, wait, list"], "hello count": ["L9", "p", "the programs of Lecture 9 on the tape"], "greet fault": ["L10", "p", "greet reads a name with getchar(), fault ends with an illegal instruction"], "your program": ["CP3", "y", "useless or funny, on the tape, started with run"], "main.c": ["L10", "p", "creates the shell as process 1, then os_run()"], "shell.c": ["Ex 9", "y", "read, echo, dispatch: help, list, run"], "words.c": ["L10", "p", "split_words(): the line into words, in place"], "loader.c": ["L9", "y", "find, check, copy, zero the bss, create the process"], "loader.h": ["L9 L10", "p", "loader_load(), loader_list(), loader_error() and the load results"], "image.h": ["L9", "p", "the 56-byte image header in front of every program"], "tape.c .h": ["L9", "p", "reads the tape image at 0x84000000"], "kernel.c": ["L5–L7 L10", "y", "trap_handler(): dispatch on mcause and a7; process table, states, os_run()"], "process.h": ["L3 L7", "y", "struct process: frame, state READY / RUNNING / FINISHED, exit status"], "scheduler.c": ["L7", "y", "schedule(): which READY process runs next; skips free slots"], "syscall.c .h": ["L5 L10", "p", "the numbers 0, 2 to 6 and the OS-side ecall stubs"], "trap.S": ["L5", "p", "trap_entry saves all registers into the frame; os_start restores a frame and executes mret"], "trap.h": ["L5", "p", "struct trap_frame: 31 registers and the pc"], "riscv.h": ["L5 L6", "p", "CSR access, the mcause codes, timer_arm() on the CLINT"], "start.S": ["L2", "p", "after reset: set the stack pointer, call main()"], "linker.ld": ["L2", "p", "the OS layout from 0x80000000 and the OS stack"], "uart.c": ["L2 L6 L10", "p", "output since Lecture 2, its registers in Lecture 6, the receive side today"], "RV64 CPU, RAM": ["", "h", "the CPU starts at 0x80000000, where QEMU put the OS"], "UART 0x10000000": ["", "h", "keyboard in, screen out, one byte at a time"], "CLINT timer": ["", "h", "raises the timer interrupt when mtime reaches mtimecmp"], "tape 0x84000000": ["", "h", "the tape image, loaded by QEMU next to the OS"]};
+  var KIND = { p: "provided", y: "yours in CP3", h: "hardware" };
+  var box = document.getElementById("sysmap-info");
+  var map = document.getElementById("sysmap");
+  if (!box || !map) return;
+  map.querySelectorAll(".sysfile").forEach(function (g) {
+    g.addEventListener("click", function () {
+      map.querySelectorAll(".sysfile.sel").forEach(function (o) { o.classList.remove("sel"); });
+      g.classList.add("sel");
+      var n = g.getAttribute("data-name"), i = INFO[n];
+      box.innerHTML = '<span class="n">' + n + '</span> (' + KIND[i[1]] + (i[0] ? ', ' + i[0] : '') + '): ' + i[2];
+    });
+  });
+})();
+</script>
+</div></div></div>
+</section>
+<section id="from-reset-to-the-next-prompt" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="from-reset-to-the-next-prompt"><span class="header-section-number">10.6.2</span> From reset to the next prompt</h3>
+<p>All files take part when the system starts and runs one command. In the HTML version you can step through it over the map; the files of each step are highlighted.</p>
+<!-- Generated by build/deck-figures.py from the Lecture deck; do not edit. -->
+<div class="viz-figure" data-steps="10" data-kind="steps">
+<div class="stepper" data-print-step="10">
+<span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span>
+<svg class="viz" style="max-width: 1180px" preserveaspectratio="xMidYMid meet" width="1180" height="538" viewbox="0 0 1180 538" xmlns="http://www.w3.org/2000/svg" role="img">
+<text x="20" y="46" class="small t-muted">programs on the tape</text>
+<g class="sysfile" data-name="crt0.S"><rect x="188" y="16" width="152" height="50" rx="6" class="box"></rect><text x="198" y="38" class="mono small">crt0.S</text><text x="198" y="58" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="program.ld"><rect x="350" y="16" width="152" height="50" rx="6" class="box"></rect><text x="360" y="38" class="mono small">program.ld</text><text x="360" y="58" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="bvs1.h"><rect x="512" y="16" width="152" height="50" rx="6" class="box"></rect><text x="522" y="38" class="mono small">bvs1.h</text><text x="522" y="58" class="small t-muted" style="font-size:13px">L9 L10</text></g>
+<g class="sysfile" data-name="hello count"><rect x="674" y="16" width="152" height="50" rx="6" class="box"></rect><text x="684" y="38" class="mono small">hello count</text><text x="684" y="58" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="greet fault"><rect x="836" y="16" width="152" height="50" rx="6" class="box"></rect><text x="846" y="38" class="mono small">greet fault</text><text x="846" y="58" class="small t-muted" style="font-size:13px">L10</text></g>
+<g class="sysfile" data-name="your program"><rect x="998" y="16" width="152" height="50" rx="6" class="pa"></rect><text x="1008" y="38" class="mono small">your program</text><text x="1008" y="58" class="small t-muted" style="font-size:13px">CP3</text></g>
+<text x="20" y="104" class="small t-muted">the shell, process 1</text>
+<g class="sysfile" data-name="main.c"><rect x="188" y="74" width="152" height="50" rx="6" class="box"></rect><text x="198" y="96" class="mono small">main.c</text><text x="198" y="116" class="small t-muted" style="font-size:13px">L10</text></g>
+<g class="sysfile" data-name="shell.c"><rect x="350" y="74" width="152" height="50" rx="6" class="pa"></rect><text x="360" y="96" class="mono small">shell.c</text><text x="360" y="116" class="small t-muted" style="font-size:13px">Ex 9</text></g>
+<g class="sysfile" data-name="words.c"><rect x="512" y="74" width="152" height="50" rx="6" class="box"></rect><text x="522" y="96" class="mono small">words.c</text><text x="522" y="116" class="small t-muted" style="font-size:13px">L10</text></g>
+<text x="20" y="162" class="small t-muted">loading</text>
+<g class="sysfile" data-name="loader.c"><rect x="188" y="132" width="152" height="50" rx="6" class="pa"></rect><text x="198" y="154" class="mono small">loader.c</text><text x="198" y="174" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="loader.h"><rect x="350" y="132" width="152" height="50" rx="6" class="box"></rect><text x="360" y="154" class="mono small">loader.h</text><text x="360" y="174" class="small t-muted" style="font-size:13px">L9 L10</text></g>
+<g class="sysfile" data-name="image.h"><rect x="512" y="132" width="152" height="50" rx="6" class="box"></rect><text x="522" y="154" class="mono small">image.h</text><text x="522" y="174" class="small t-muted" style="font-size:13px">L9</text></g>
+<g class="sysfile" data-name="tape.c .h"><rect x="674" y="132" width="152" height="50" rx="6" class="box"></rect><text x="684" y="154" class="mono small">tape.c .h</text><text x="684" y="174" class="small t-muted" style="font-size:13px">L9</text></g>
+<text x="20" y="220" class="small t-muted">the OS</text>
+<g class="sysfile" data-name="kernel.c"><rect x="188" y="190" width="152" height="50" rx="6" class="pa"></rect><text x="198" y="212" class="mono small">kernel.c</text><text x="198" y="232" class="small t-muted" style="font-size:13px">L5–L7 L10</text></g>
+<g class="sysfile" data-name="process.h"><rect x="350" y="190" width="152" height="50" rx="6" class="pa"></rect><text x="360" y="212" class="mono small">process.h</text><text x="360" y="232" class="small t-muted" style="font-size:13px">L3 L7</text></g>
+<g class="sysfile" data-name="scheduler.c"><rect x="512" y="190" width="152" height="50" rx="6" class="pa"></rect><text x="522" y="212" class="mono small">scheduler.c</text><text x="522" y="232" class="small t-muted" style="font-size:13px">L7</text></g>
+<g class="sysfile" data-name="syscall.c .h"><rect x="674" y="190" width="152" height="50" rx="6" class="box"></rect><text x="684" y="212" class="mono small">syscall.c .h</text><text x="684" y="232" class="small t-muted" style="font-size:13px">L5 L10</text></g>
+<text x="20" y="278" class="small t-muted">traps</text>
+<g class="sysfile" data-name="trap.S"><rect x="188" y="248" width="152" height="50" rx="6" class="box"></rect><text x="198" y="270" class="mono small">trap.S</text><text x="198" y="290" class="small t-muted" style="font-size:13px">L5</text></g>
+<g class="sysfile" data-name="trap.h"><rect x="350" y="248" width="152" height="50" rx="6" class="box"></rect><text x="360" y="270" class="mono small">trap.h</text><text x="360" y="290" class="small t-muted" style="font-size:13px">L5</text></g>
+<g class="sysfile" data-name="riscv.h"><rect x="512" y="248" width="152" height="50" rx="6" class="box"></rect><text x="522" y="270" class="mono small">riscv.h</text><text x="522" y="290" class="small t-muted" style="font-size:13px">L5 L6</text></g>
+<text x="20" y="336" class="small t-muted">start-up and devices</text>
+<g class="sysfile" data-name="start.S"><rect x="188" y="306" width="152" height="50" rx="6" class="box"></rect><text x="198" y="328" class="mono small">start.S</text><text x="198" y="348" class="small t-muted" style="font-size:13px">L2</text></g>
+<g class="sysfile" data-name="linker.ld"><rect x="350" y="306" width="152" height="50" rx="6" class="box"></rect><text x="360" y="328" class="mono small">linker.ld</text><text x="360" y="348" class="small t-muted" style="font-size:13px">L2</text></g>
+<g class="sysfile" data-name="uart.c"><rect x="512" y="306" width="152" height="50" rx="6" class="box"></rect><text x="522" y="328" class="mono small">uart.c</text><text x="522" y="348" class="small t-muted" style="font-size:13px">L2 L6 L10</text></g>
+<text x="20" y="394" class="small t-muted">QEMU virt</text>
+<g class="sysfile" data-name="RV64 CPU, RAM"><rect x="188" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="198" y="386" class="small">RV64 CPU, RAM</text></g>
+<g class="sysfile" data-name="UART 0x10000000"><rect x="350" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="360" y="386" class="small">UART 0x10000000</text></g>
+<g class="sysfile" data-name="CLINT timer"><rect x="512" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="522" y="386" class="small">CLINT timer</text></g>
+<g class="sysfile" data-name="tape 0x84000000"><rect x="674" y="364" width="152" height="50" rx="6" class="dev"></rect><text x="684" y="386" class="small">tape 0x84000000</text></g>
+<g data-step="0"><rect x="185" y="361" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="671" y="361" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="347" y="303" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">1.</tspan> QEMU loads the OS where linker.ld placed it (0x80000000) and the tape image at 0x84000000. The CPU starts at 0x80000000.</text></g>
+<g data-step="1"><rect x="185" y="303" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">2.</tspan> start.S: set the stack pointer, call main().</text></g>
+<g data-step="2"><rect x="185" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="347" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">3.</tspan> main.c: process_create(&amp;shell, shell_main): slot 1, READY. Then os_run().</text></g>
+<g data-step="3"><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="245" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="245" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="361" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="303" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">4.</tspan> os_run(): mtvec = trap_entry, arm the timer, "os: starting 1 process".</text></g>
+<g data-step="4"><rect x="185" y="245" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="347" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">5.</tspan> schedule() chooses the shell; os_start restores its frame, mret: the shell runs.</text></g>
+<g data-step="5"><rect x="347" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="671" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="245" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="303" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="347" y="361" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">6.</tspan> Read and echo: getc and write are ecalls; trap_entry, trap_handler(), the UART.</text></g>
+<g data-step="6"><rect x="347" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">7.</tspan> Enter: split_words(); dispatch on words[0] = "run".</text></g>
+<g data-step="7"><rect x="347" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="129" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="129" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="671" y="129" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="671" y="361" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">8.</tspan> spawn: in the handler, the loader copies hello from the tape to 0x80400000: slot 2, READY.</text></g>
+<g data-step="8"><rect x="509" y="361" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="245" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="13" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="347" y="13" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="671" y="13" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">9.</tspan> Timer interrupt: schedule() chooses hello; mret to 0x80400000, crt0.S calls main().</text></g>
+<g data-step="9"><rect x="671" y="13" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="13" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="509" y="303" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">10.</tspan> hello: write "Hello BVS1", return 0; crt0.S makes the exit call: FINISHED.</text></g>
+<g data-step="10"><rect x="347" y="71" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="185" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><rect x="347" y="187" width="158" height="56" rx="8" style="fill:none;stroke:#eb811b;stroke-width:5"></rect><text x="20" y="472" class="small"><tspan class="t-os">11.</tspan> The shell's wait: status 0, slot 2 free. "shell: hello exited 0", the prompt again.</text></g>
+</svg>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 26%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Files</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>QEMU, <code>linker.ld</code></td>
+<td>QEMU loads the OS where <code>linker.ld</code> placed it (<code>0x80000000</code>) and the tape image at <code>0x84000000</code>; the CPU starts at <code>0x80000000</code>.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>start.S</code></td>
+<td>sets the stack pointer, calls <code>main()</code>.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>main.c</code>, <code>kernel.c</code>, <code>process.h</code></td>
+<td><code>process_create(&amp;shell, shell_main)</code>: slot 1, <code>READY</code>; then <code>os_run()</code>.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>kernel.c</code>, <code>trap.S</code>, <code>riscv.h</code>, <code>uart.c</code></td>
+<td><code>os_run()</code>: <code>mtvec</code> = <code>trap_entry</code>, arm the CLINT timer, <code>os: starting 1 process</code>.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>scheduler.c</code>, <code>trap.S</code>, <code>shell.c</code></td>
+<td><code>schedule()</code> chooses the shell; <code>os_start</code> restores its frame, <code>mret</code>: the shell runs.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>shell.c</code>, <code>syscall.c</code>, <code>trap.S</code>, <code>kernel.c</code>, <code>uart.c</code></td>
+<td>read and echo: <code>getc</code> and <code>write</code> are <code>ecall</code>s into the trap handler and on to the UART.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>shell.c</code>, <code>words.c</code></td>
+<td>Enter: <code>split_words()</code>; dispatch on <code>words[0]</code> = <code>"run"</code>.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>kernel.c</code>, <code>loader.c</code>, <code>image.h</code>, <code>tape.c</code></td>
+<td><code>spawn</code>: in the handler, the loader copies <code>hello</code> from the tape to <code>0x80400000</code>: slot 2, <code>READY</code>.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>kernel.c</code>, <code>scheduler.c</code>, <code>trap.S</code>, <code>crt0.S</code>, <code>program.ld</code></td>
+<td>timer interrupt: <code>schedule()</code> chooses <code>hello</code>; <code>mret</code> to <code>0x80400000</code>, <code>crt0.S</code> calls <code>main()</code>.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>hello.c</code>, <code>bvs1.h</code>, <code>kernel.c</code>, <code>uart.c</code></td>
+<td><code>hello</code> writes <code>Hello BVS1</code> and returns 0; <code>crt0.S</code> makes the <code>exit</code> call: <code>FINISHED</code>.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>shell.c</code>, <code>kernel.c</code>, <code>process.h</code></td>
+<td>the shell’s <code>wait</code>: status 0, slot 2 free; <code>shell: hello exited 0</code>, the prompt again.</td>
+</tr>
+</tbody>
+</table>
+<p>Steps 1 to 5 happen once, at start-up; steps 6 to 11 for every command. Telling these eleven steps without the table, with the file for each, is good preparation for Checkpoint 3.</p>
+</section>
+</section>
+<section id="limits-and-outlook" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="limits-and-outlook"><span class="header-section-number">10.7</span> Limits and outlook</h2>
+<p>Our shell is honest about what it cannot do:</p>
+<ul>
+<li><strong>One program in the foreground.</strong> There is one load region, and the shell waits for each program.</li>
+<li><strong>No arguments.</strong> <code>run count 5</code> is a usage error; passing a string into the program’s memory would need a convention like Unix’s <code>argv</code>.</li>
+<li><strong>Busy waiting.</strong> <code>getc</code> and <code>wait</code> never block; the shell burns its time slices.</li>
+<li><strong>No protection.</strong> The loaded program runs in M-mode, like the OS, and could overwrite the shell, the process table or the trap handler. Real systems run programs in a less privileged mode with memory protection (on RISC-V: U-mode with PMP or page tables), a subject after Checkpoint 3.</li>
+<li><strong>The shell is built into the OS image.</strong> A real OS loads its shell from disk like any other program. Ours would need a second load region (the one region is busy with the program the shell starts), programs linked for different addresses, and a loader that loads to the address in the image header.</li>
+</ul>
+<p>None of these is part of Checkpoint 3. Lecture 11 looks at a real system with the eyes of Checkpoint 3: <code>fork()</code> and <code>exec()</code> instead of <code>spawn</code>, a <code>waitpid()</code> that sleeps, init as process 1, and zombies.</p>
+</section>
+<section id="key-ideas" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="key-ideas"><span class="header-section-number">10.8</span> Key ideas</h2>
+<ul>
+<li><strong>The shell is a dispatcher:</strong> read a key, echo it, and at Enter dispatch on the first word, like the trap handler on <code>mcause</code> and <code>a7</code>.</li>
+<li><strong>Read by polling:</strong> <code>getc</code> answers at once, −1 if nothing was typed; the shell asks again.</li>
+<li><strong>Echo is the shell’s work:</strong> nothing appears on the screen unless the shell writes it back.</li>
+<li><strong>The shell is a process:</strong> it reads a line, splits it into words, and uses system calls like any program.</li>
+<li><strong><code>spawn</code></strong> runs the loader inside the trap handler and returns a process number.</li>
+<li><strong><code>wait</code></strong> reports “still running” or collects the exit status, and frees the slot.</li>
+<li><strong>Busy waiting costs time slices:</strong> a waiting process stays <code>READY</code>.</li>
+<li><strong>Checkpoint 3 is all pieces at once:</strong> from <code>start.S</code> to your own program on the tape.</li>
+</ul>
+</section>
+<section id="related-exercise-and-checkpoint" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="related-exercise-and-checkpoint">Related Exercise and Checkpoint</h2>
+<p>Exercise 9 (<em>The Shell</em>) lets you write <code>read_line()</code>, the commands and <code>run()</code> against a provided kernel and loader, trace one command from Enter to the next prompt, and diagnose two broken libraries. Checkpoint 3 (<em>The Shell</em>) asks for the whole system in your own code: the system calls <code>write</code>, <code>getc</code>, <code>spawn</code>, <code>wait</code> and <code>list</code>, the loader, free slots, the shell, and one useless or funny program of your own on the tape.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Arpaci-Dusseau and Arpaci-Dusseau: <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>, chapter <em>Process API</em> (<code>fork</code>, <code>exec</code>, <code>wait</code>, the shell).</li>
+<li>Linux man pages: <code>read(2)</code>, <code>wait(2)</code>, <code>strace(1)</code>, <code>ps(1)</code>.</li>
+<li>National Semiconductor / Texas Instruments: <em>PC16550D UART</em> data sheet, registers RBR and LSR.</li>
+<li>QEMU documentation: <a href="https://www.qemu.org/docs/master/system/riscv/virt.html"><em>‘virt’ Generic Virtual Platform</em></a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/09-loading-programs.html" class="pagination-link" aria-label="Loading Programs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Loading Programs</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/glossary.html" class="pagination-link" aria-label="Glossary">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Except where otherwise noted, © 2026 Stavros Kousidis.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
