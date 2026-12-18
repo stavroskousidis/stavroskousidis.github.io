@@ -267,7 +267,7 @@ The internal function through which a process is entered for the first time: <co
 </dd>
 <dt>Busy waiting</dt>
 <dd>
-Waiting by asking again and again, so that the waiting process stays <code>READY</code> and keeps getting time slices. Our shell busy-waits in <code>getc</code> (for a key) and in <code>wait</code> (for a program): with <code>run count</code>, the shell takes six of eleven time slices. A system that blocks the waiting process instead needs a further state, often called <code>BLOCKED</code>. <em>See also:</em> polling. (Lecture 10)
+Waiting by asking again and again, so that the waiting process stays <code>READY</code> and keeps getting time slices. Our shell busy-waits in <code>getc</code> (for a key) and in <code>wait</code> (for a program): with <code>run count</code>, the shell takes six time slices, <code>count</code> five and a short sixth. A system that blocks the waiting process instead needs a further state, often called <code>BLOCKED</code>. <em>See also:</em> polling. (Lecture 10)
 </dd>
 <dt>Caller and callee</dt>
 <dd>
